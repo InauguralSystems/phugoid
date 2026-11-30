@@ -1,0 +1,3 @@
+PASS: C6 actual write/floor retain identical numeric signals on all five bindings
+PASS: C6 actual missing-q-write plant rejected in write
+PASS: C6 actual missing-q-write plant rejected in floor

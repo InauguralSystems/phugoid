@@ -1,0 +1,10 @@
+{
+  "cmd": [
+    "python3",
+    "tests/swarm_work_check.py"
+  ],
+  "runtime": "/home/jon/src/wt/es-pc3/src/eigenscript",
+  "uptime_before": "08:19:41 up 5 days, 18:33,  1 user,  load average: 0.99, 1.60, 2.10",
+  "seconds": 81.36075149802491,
+  "rc": 0
+}

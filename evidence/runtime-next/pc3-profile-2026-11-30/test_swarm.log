@@ -1,0 +1,4 @@
+--- swarm_check (W1..W4) ---
+PASS: 60/60 rung-4 checks green
+P3CLAIMS OK rows=96 best_detect=100% (at unit=rad ac=0 sp=0.02 cad=104) rad_falseallclear_max=0% nonrad_max=0% (whole grid) fleet=803 803 803 803
+PASS: P3's 164 pinned rows reproduce (4 physics truth, 96 verdict over a uniform 3x2x2x8 grid, 12 phase cells, 6 equilibrium + 18 monotone + 24 noise controls, 4 N-axis)

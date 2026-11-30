@@ -1,0 +1,89 @@
+PASS: file_pin planted fault rejected (the real file_pin rejects a halved FRAMES)
+PASS: the unarmed control compiles unobserved (derived from EIGS_OBS_GATE_STATS)
+fixed cost (1 frame): 0.061s — subtracted from every arm before the ratio
+--- swarm cost curve (1500 frames; arms are minima of 5, ratios are medians of 5 PAIRED runs) ---
+   N   ceiling  disciplined    floor   unarmed ceil/floor
+  N=1 came in at 1.1569, inside the ambiguous band around 1.15 — retaining the historical three-median estimator (not a missing-work diagnosis)
+  N=1 re-measured: median of three is 1.1494
+HISTORICAL CF N=1 ratio=1.1494 old_required_gt=1.15 outcome=REFUTED retired_release_requirement
+   1     0.252        0.231    0.228     0.189      1.15
+  N=4 came in at 1.1119, inside the ambiguous band around 1.15 — retaining the historical three-median estimator (not a missing-work diagnosis)
+  N=4 re-measured: median of three is 1.1119
+HISTORICAL CF N=4 ratio=1.1119 old_required_gt=1.15 outcome=REFUTED retired_release_requirement
+   4     0.748        0.691    0.672     0.572      1.11
+  N=16 came in at 1.1320, inside the ambiguous band around 1.15 — retaining the historical three-median estimator (not a missing-work diagnosis)
+  N=16 re-measured: median of three is 1.1320
+HISTORICAL CF N=16 ratio=1.1320 old_required_gt=1.15 outcome=REFUTED retired_release_requirement
+  16     2.750        2.511    2.463     2.090      1.13
+minimum ceiling/floor across the ladder = 1.1119 (historical >1.15 requirement retired)
+PASS: ceiling/floor stays below 1.90 at EACH ladder point
+stored-work artifacts: /tmp/phugoid-work-bs608z_d
+PASS stored-work ceiling N=1 counts=[6000, 6000, 0, 0, 1, 1, 0, 0, 1500, 1500, 0, 0]
+PASS stored-work disciplined N=1 counts=[6000, 6000, 0, 0, 1, 1, 0, 0, 1500, 0, 1500, 0]
+PASS stored-work floor N=1 counts=[6000, 6000, 0, 0, 1, 1, 0, 0, 1500, 0, 1500, 0]
+PASS stored-work ceiling0 N=1 counts=[6000, 6000, 0, 0, 0, 0, 0, 0, 1500, 1500, 0, 0]
+PASS stored-work ceiling0pb N=1 counts=[6000, 6000, 0, 0, 0, 0, 0, 0, 1500, 0, 1500, 0]
+HISTORICAL qobs-elided-1: v0.48.0 entropy-fold required-red retired; R31 retains numeric history
+PASS calibration qobs-elided-1: full numeric signal equals observed ceiling
+PASS calibration integration-elided-1: semantic.integration-fold; disabled witness exposes missing enforcement
+PASS stored-work ceiling N=4 counts=[24000, 24000, 0, 0, 4, 4, 0, 0, 6000, 6000, 0, 0]
+PASS stored-work disciplined N=4 counts=[24000, 24000, 0, 0, 4, 4, 0, 0, 6000, 0, 6000, 0]
+PASS stored-work floor N=4 counts=[24000, 24000, 0, 0, 4, 4, 0, 0, 6000, 0, 6000, 0]
+PASS stored-work ceiling0 N=4 counts=[24000, 24000, 0, 0, 0, 0, 0, 0, 6000, 6000, 0, 0]
+PASS stored-work ceiling0pb N=4 counts=[24000, 24000, 0, 0, 0, 0, 0, 0, 6000, 0, 6000, 0]
+HISTORICAL qobs-elided-4: v0.48.0 entropy-fold required-red retired; R31 retains numeric history
+PASS calibration qobs-elided-4: full numeric signal equals observed ceiling
+PASS calibration integration-elided-4: semantic.integration-fold; disabled witness exposes missing enforcement
+PASS stored-work ceiling N=16 counts=[96000, 96000, 0, 0, 16, 16, 0, 0, 24000, 24000, 0, 0]
+PASS stored-work disciplined N=16 counts=[96000, 96000, 0, 0, 16, 16, 0, 0, 24000, 0, 24000, 0]
+PASS stored-work floor N=16 counts=[96000, 96000, 0, 0, 16, 16, 0, 0, 24000, 0, 24000, 0]
+PASS stored-work ceiling0 N=16 counts=[96000, 96000, 0, 0, 0, 0, 0, 0, 24000, 24000, 0, 0]
+PASS stored-work ceiling0pb N=16 counts=[96000, 96000, 0, 0, 0, 0, 0, 0, 24000, 0, 24000, 0]
+HISTORICAL qobs-elided-16: v0.48.0 entropy-fold required-red retired; R31 retains numeric history
+PASS calibration qobs-elided-16: full numeric signal equals observed ceiling
+PASS calibration integration-elided-16: semantic.integration-fold; disabled witness exposes missing enforcement
+PASS calibration numeric-boxed-1: semantic.numeric-values; disabled witness exposes missing enforcement
+PASS calibration qobs-frozen-1: semantic.qobs-fold; disabled witness exposes missing enforcement
+PASS calibration numeric-boxed-4: semantic.numeric-values; disabled witness exposes missing enforcement
+PASS calibration qobs-frozen-4: semantic.qobs-fold; disabled witness exposes missing enforcement
+PASS calibration numeric-boxed-16: semantic.numeric-values; disabled witness exposes missing enforcement
+PASS calibration qobs-frozen-16: semantic.qobs-fold; disabled witness exposes missing enforcement
+HISTORICAL gut-n<8-1: zero nominal hits cannot witness a missing query; positive companion required
+PASS calibration gut-n<8-4: semantic.query; disabled witness exposes missing enforcement
+PASS calibration gut-n>1-4: semantic.query; disabled witness exposes missing enforcement
+PASS calibration gut-n>1-16: semantic.query; disabled witness exposes missing enforcement
+PASS calibration disciplined-partial-observed-16: semantic.integration-fold; disabled witness exposes missing enforcement
+PASS calibration positive-false-1: semantic.query; disabled witness exposes missing enforcement
+PASS calibration positive-gut-n<8-1-1: semantic.query; disabled witness exposes missing enforcement
+PASS calibration positive-false-0: semantic.query; disabled witness exposes missing enforcement
+PASS calibration positive-gut-n<8-1-0: semantic.query; disabled witness exposes missing enforcement
+PASS stored-work complete: 15 ladder shapes, 17 required-red controls, 3 equivalence controls, 1 historical blind spot, 55 executions
+  ceiling/disciplined at N=16 : 1.1905  (historical retired minimum: > 1.20)
+HISTORICAL DU disciplined N=16 ratio=1.1905 old_required_gt=1.20 outcome=REFUTED retired_release_requirement
+  ceiling/unarmed     at N=16 : 1.3953  (historical retired minimum: > 1.20)
+HISTORICAL DU unarmed N=16 ratio=1.3953 old_required_gt=1.20 outcome=SUPPORTED retired_release_requirement
+PASS: both ceiling/DU ratios stay below 1.90 at N=16
+  disciplined/floor at N=1  : 1.0389  (band: 0.90..1.10)
+HISTORICAL residual disciplined N=1 ratio=1.0389 old_band=[0.90,1.10] outcome=SUPPORTED
+  disciplined/floor at N=4  : 0.9769  (band: 0.90..1.10)
+HISTORICAL residual disciplined N=4 ratio=0.9769 old_band=[0.90,1.10] outcome=SUPPORTED
+  disciplined/floor at N=16 : 1.0176  (band: 0.90..1.10)
+HISTORICAL residual disciplined N=16 ratio=1.0176 old_band=[0.90,1.10] outcome=SUPPORTED
+  unarmed    /floor at N=1  : 0.7771  (band: 0.90..1.10)
+HISTORICAL residual unarmed N=1 ratio=0.7771 old_band=[0.90,1.10] outcome=REFUTED
+  unarmed    /floor at N=4  : 0.8320  (band: 0.90..1.10)
+HISTORICAL residual unarmed N=4 ratio=0.8320 old_band=[0.90,1.10] outcome=REFUTED
+  unarmed    /floor at N=16 : 0.8315  (band: 0.90..1.10)
+HISTORICAL residual unarmed N=16 ratio=0.8315 old_band=[0.90,1.10] outcome=REFUTED
+PASS: disciplined/floor in [0.90,1.10] and unarmed/floor <=1.10 at each N
+PASS: residual comparator arithmetic rejects 1.2663 high and 0.80 low; accepts 1.00 (actual-arm calibration is separate)
+  ceiling0/floor at N=16 : 1.0608  (historical retired minimum: > 1.20)
+HISTORICAL P1 N=16 ratio=1.0608 old_required_gt=1.20 outcome=REFUTED retired_release_requirement
+PASS: zero-reader ratio stays below 1.90 (not a timing mechanism proof)
+PASS: driver and workload agree on the fleet (digest 559690091; arm-invariant, so not a discriminator)
+  ceiling0pb/floor (per-binding counterfactual) at N=16 : 0.9974
+PASS: actual entropy-elision counterfactual in integrity band (0.85,1.20] at 0.9974x; no timing mechanism verdict
+  ceilingmore/floor at N=4 : 3.4460  (must be >= the 1.90 bound)
+PASS: the ceiling-family upper bound rejects a REAL more-work arm (3.4460x, bound 1.90)
+PASS: historical DU/CF arithmetic still rejects 1.00; retired as release minima
+PASS: current swarm work, physics, and cost-budget contract complete

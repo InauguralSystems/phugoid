@@ -1,0 +1,17 @@
+{
+  "cmd": [
+    "python3",
+    "evidence/runtime-next/programs/measure_pc3_profiles.py",
+    "swarm",
+    "--old",
+    "/tmp/phugoid-pc3-baseline/src/eigenscript",
+    "--new",
+    "/home/jon/src/wt/es-pc3/src/eigenscript",
+    "--out",
+    "/tmp/phugoid-pc3-swarm-pairs.json"
+  ],
+  "runtime": null,
+  "uptime_before": "08:15:06 up 5 days, 18:28,  1 user,  load average: 1.15, 1.91, 2.33",
+  "seconds": 186.70153400703566,
+  "rc": 0
+}

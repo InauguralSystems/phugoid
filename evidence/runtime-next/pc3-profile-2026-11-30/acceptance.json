@@ -1,0 +1,55 @@
+{
+  "input_sha256": {
+    "tests/test_ap_profile.sh": "097092e16118bafde7e4e66ce8393e502da55b86524d5f556fe593543561d38d",
+    "tests/test_swarm_profile.sh": "415fbf100e238970b0c0dc32f4b98088145e6a40c6524f79d5302323c02b5cfb",
+    "tests/ap_work_check.py": "9c9dab440294225bf865bb6e87ed729beeef405311d8d333a3e2bf9f0128dd35",
+    "tests/swarm_work_check.py": "b539e5ba3eccfeec4356b94b51c221c5d24894abafca2ef3ccec65a676a7b215",
+    "tests/ap_profile.eigs": "9a90da55372c984d15e0d93d813dcdeb6c2f7d3b4469db1504c2d3f998b7d6d9",
+    "tests/swarm_profile.eigs": "dd0f2b8014d76554ce7d261016e716a712b17ef2397ac6a40424183067bd2253",
+    "swarm.eigs": "e201974bfbedddba7d4c274ce19c14ef9ffce25ca47d7d750639207a5d5dc14f",
+    "sim_core.eigs": "4ef10baaa41ec56e7dc8055549ac2a42ab4ddae51b4f5c09d14a74d689c6f270",
+    "/home/jon/src/wt/es-pc3/src/eigenscript": "7d80a22b50b04b49f465c7bf5e2b510cb7057f00c20aeccf6a486ee2609d094b"
+  },
+  "runs": [
+    {
+      "script": "ap",
+      "repetition": 1,
+      "rc": 0
+    },
+    {
+      "script": "swarm",
+      "repetition": 1,
+      "rc": 0
+    },
+    {
+      "script": "ap",
+      "repetition": 2,
+      "rc": 0
+    },
+    {
+      "script": "swarm",
+      "repetition": 2,
+      "rc": 0
+    },
+    {
+      "script": "ap",
+      "repetition": 3,
+      "rc": 0
+    },
+    {
+      "script": "swarm",
+      "repetition": 3,
+      "rc": 0
+    }
+  ],
+  "complete": true,
+  "failed_attempts": [
+    {
+      "script": "swarm",
+      "repetition": 3,
+      "rc": 1,
+      "log": "accept-swarm-3-attempt-1-failed.log",
+      "observation": "load1 observed 4.03 during final ratios; 4.96 immediately after failure; stored-work 55/55 completed"
+    }
+  ]
+}

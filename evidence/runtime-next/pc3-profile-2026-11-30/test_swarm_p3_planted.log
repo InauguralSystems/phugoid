@@ -1,0 +1,294 @@
+--- control: clean output satisfies every claim
+... c1
+... c1: mutated (176 lines)
+... c1: differs, grading
+... c1: graded rc=1
+--- c1 -> P3.truth.alive P3.truth.unit (2)
+... c2
+... c2: mutated (176 lines)
+... c2: differs, grading
+... c2: graded rc=1
+--- c2 -> P3.blind74 P3.noise P3.profile P3.unitdep (4)
+... c3
+... c3: mutated (176 lines)
+... c3: differs, grading
+... c3: graded rc=1
+--- c3 -> P3.unitdep (20)
+... c4
+... c4: mutated (176 lines)
+... c4: differs, grading
+... c4: graded rc=1
+--- c4 -> P3.unitdep P3.unitid (3)
+... c5
+... c5: mutated (176 lines)
+... c5: differs, grading
+... c5: graded rc=1
+--- c5 -> P3.nuisance (1)
+... c6
+... c6: mutated (176 lines)
+... c6: differs, grading
+... c6: graded rc=1
+--- c6 -> P3.nfleet (2)
+... c7
+... c7: mutated (175 lines)
+... c7: differs, grading
+... c7: graded rc=1
+--- c7 -> P3.truth.alive P3.truth.unit (4)
+... c8
+... c8: mutated (80 lines)
+... c8: differs, grading
+... c8: graded rc=1
+--- c8 -> P3.rows (1)
+... c9
+... c9: mutated (112 lines)
+... c9: differs, grading
+... c9: graded rc=1
+--- c9 -> P3.blind74 P3.profile P3.unitdep P3.unitid (12)
+... c10
+... c10: mutated (176 lines)
+... c10: differs, grading
+... c10: graded rc=1
+--- c10 -> P3.blind74 P3.noise (15)
+... c13
+... c13: mutated (176 lines)
+... c13: differs, grading
+... c13: graded rc=1
+--- c13 -> P3.phase (1)
+... c14
+... c14: mutated (170 lines)
+... c14: differs, grading
+... c14: graded rc=1
+--- c14 -> P3.phase (1)
+... c16
+... c16: mutated (176 lines)
+... c16: differs, grading
+... c16: graded rc=1
+--- c16 -> P3.unitdep P3.unitid (3)
+... c17
+... c17: mutated (172 lines)
+... c17: differs, grading
+... c17: graded rc=1
+--- c17 -> P3.unitdep P3.unitid (2)
+... c18
+... c18: mutated (176 lines)
+... c18: differs, grading
+... c18: graded rc=1
+--- c18 -> P3.truth.alive P3.truth.unit (2)
+... c19
+... c19: mutated (176 lines)
+... c19: differs, grading
+... c19: graded rc=1
+--- c19 -> P3.phase (1)
+... c20
+... c20: mutated (176 lines)
+... c20: differs, grading
+... c20: graded rc=1
+--- c20 -> P3.phase (1)
+... c21
+... c21: mutated (176 lines)
+... c21: differs, grading
+... c21: graded rc=1
+--- c21 -> P3.unitdep (41)
+... c22
+... c22: mutated (162 lines)
+... c22: differs, grading
+... c22: graded rc=1
+--- c22 -> P3.profile P3.unitdep P3.unitid (13)
+... c23
+... c23: mutated (176 lines)
+... c23: differs, grading
+... c23: graded rc=1
+--- c23 -> P3.profile P3.unitdep P3.unitid (13)
+... c24
+... c24: mutated (176 lines)
+... c24: differs, grading
+... c24: graded rc=1
+--- c24 -> P3.truth.alive (4)
+... c25
+... c25: mutated (176 lines)
+... c25: differs, grading
+... c25: graded rc=1
+--- c25 -> P3.control (1)
+... c26
+... c26: mutated (169 lines)
+... c26: differs, grading
+... c26: graded rc=1
+--- c26 -> P3.control (1)
+... c27
+... c27: mutated (176 lines)
+... c27: differs, grading
+... c27: graded rc=1
+--- c27 -> P3.unitdep (12)
+... c28
+... c28: mutated (174 lines)
+... c28: differs, grading
+... c28: graded rc=1
+--- c28 -> P3.unitdep (1)
+... c29
+... c29: mutated (176 lines)
+... c29: differs, grading
+... c29: graded rc=1
+--- c29 -> P3.monotone (1)
+... c30
+... c30: mutated (174 lines)
+... c30: differs, grading
+... c30: graded rc=1
+--- c30 -> P3.monoclass P3.monotone (2)
+... c31
+... c31: mutated (176 lines)
+... c31: differs, grading
+... c31: graded rc=1
+--- c31 -> P3.monoclass (1)
+... c32
+... c32: mutated (176 lines)
+... c32: differs, grading
+... c32: graded rc=1
+--- c32 -> P3.monoclass (1)
+... c33
+... c33: mutated (176 lines)
+... c33: differs, grading
+... c33: graded rc=1
+--- c33 -> P3.noise P3.profile (2)
+... c34
+... c34: mutated (168 lines)
+... c34: differs, grading
+... c34: graded rc=1
+--- c34 -> P3.noise (1)
+... c35
+... c35: mutated (176 lines)
+... c35: differs, grading
+... c35: graded rc=1
+--- c35 -> P3.noise P3.profile (3)
+... c36
+... c36: mutated (176 lines)
+... c36: differs, grading
+... c36: graded rc=1
+--- c36 -> P3.blind74 P3.noise P3.profile P3.unitdep P3.unitid (6)
+... c37
+... c37: mutated (176 lines)
+... c37: differs, grading
+... c37: graded rc=1
+--- c37 -> P3.profile P3.unitdep P3.unitid (11)
+... c15
+... c15: mutated (176 lines)
+... c15: differs, grading
+... c15: graded rc=1
+--- c15 -> P3.partition P3.unitdep (2)
+... c11
+... c11: mutated (176 lines)
+... c11: differs, grading
+... c11: graded rc=1
+--- c11 -> P3.tail P3.unitdep (2)
+... c12
+... c12: mutated (176 lines)
+... c12: differs, grading
+... c12: graded rc=1
+--- c12 -> P3.tail P3.unitdep (2)
+... u1
+--- u1 -> P3.truth.unit (4)
+... u2
+--- u2 -> P3.truth.unit (4)
+... u3
+--- u3 -> P3.nfleet P3.truth.unit (2)
+... u4
+--- u4 -> P3.truth.unit (1)
+... u5
+--- u5 -> P3.truth.unit (4)
+--- enrollment: every claim ID p3claims.sh can emit has a plant
+--- enrollment: the declared ID list matches the emitted one
+--- ordering: claims at line 36 precede the row pins at line 359
+... u6
+--- u6 -> P3.truth.unit (1)
+... u7
+--- u7 -> P3.truth.unit (1)
+... u8
+--- u8 -> P3.truth.unit (1)
+... u9
+--- u9 -> P3.truth.unit (1)
+... u10
+--- u10 -> P3.truth.unit (1)
+... u11
+--- u11 -> P3.truth.unit (1)
+... u12
+... u12: mutated (176 lines)
+... u12: differs, grading
+... u12: graded rc=1
+--- u12 -> P3.truth.unit (2)
+--- witness enrollment: all 10 tagged witnesses are red by some plant
+... n1
+... n1: mutated (176 lines)
+... n1: differs, grading
+... n1: graded rc=1
+--- n1 -> P3.truth.alive P3.truth.unit (2)
+... n2
+... n2: mutated (176 lines)
+... n2: differs, grading
+... n2: graded rc=1
+--- n2 -> P3.truth.alive P3.truth.unit (2)
+... n3
+... n3: mutated (176 lines)
+... n3: differs, grading
+... n3: graded rc=1
+--- n3 -> P3.truth.alive P3.truth.unit (3)
+... n4
+... n4: mutated (176 lines)
+... n4: differs, grading
+... n4: graded rc=1
+--- n4 -> P3.unitdep (2)
+... n6
+... n6: mutated (176 lines)
+... n6: differs, grading
+... n6: graded rc=1
+--- n6 -> P3.nuisance P3.partition P3.profile P3.unitdep P3.unitid (6)
+... n7
+... n7: mutated (176 lines)
+... n7: differs, grading
+... n7: graded rc=1
+--- n7 -> P3.phase (1)
+... n8
+... n8: mutated (176 lines)
+... n8: differs, grading
+... n8: graded rc=1
+--- n8 -> P3.monoclass P3.monotone (2)
+... n9
+... n9: mutated (176 lines)
+... n9: differs, grading
+... n9: graded rc=1
+--- n9 -> P3.noise P3.profile (7)
+... n10
+... n10: mutated (168 lines)
+... n10: differs, grading
+... n10: graded rc=1
+--- n10 -> P3.noise P3.profile (2)
+... n11
+... n11: mutated (174 lines)
+... n11: differs, grading
+... n11: graded rc=1
+--- n11 -> P3.monoclass P3.monotone (3)
+... n12
+... n12: mutated (176 lines)
+... n12: differs, grading
+... n12: graded rc=1
+--- n12 -> P3.control (6)
+... n13
+... n13: mutated (164 lines)
+... n13: differs, grading
+... n13: graded rc=1
+--- n13 -> P3.tail P3.unitdep P3.unitid (3)
+... n14
+... n14: mutated (175 lines)
+... n14: differs, grading
+... n14: graded rc=1
+--- n14 -> P3.nfleet (1)
+... n16
+... n16: mutated (176 lines)
+... n16: differs, grading
+... n16: graded rc=1
+--- n16 -> P3.monotone P3.noise P3.profile (3)
+... n15
+... n15: mutated (176 lines)
+... n15: differs, grading
+... n15: graded rc=1
+--- n15 -> P3.nfleet (3)
+--- site enrollment: all 72 assertion sites fire under some plant
+PASS: all 64 P3 claim plants red exactly their own claim set and count, every tagged witness has a plant, and the claims precede the row pins

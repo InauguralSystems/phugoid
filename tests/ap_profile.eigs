@@ -9,7 +9,7 @@
 # The three variants isolate it:
 #   read  — observed writes + 4 verdict reads per frame (the autopilot)
 #   write — observed writes only (what rungs 0-2 did)
-#   floor — everything inside `unobserved:` (no observer at all)
+#   floor — `unobserved:` (numeric history retained on R31; bare alias skipped)
 
 cli is args of null
 mode is "read"

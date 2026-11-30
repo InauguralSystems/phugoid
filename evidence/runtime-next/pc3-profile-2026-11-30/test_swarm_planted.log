@@ -1,0 +1,19 @@
+--- W1: fleet dispersion collapsed (a swarm that is one trajectory) ---
+    reds: 1
+--- W2: one arm integrates fewer frames (a variant that measures LESS) ---
+    reds: 6
+--- W3: the pinned trim literals drift from the solver ---
+    reds: 6
+--- W4: the verdict stream read through ONE shared binding again ---
+    reds: 9
+--- W5: the digest saturates to a constant ---
+    reds: 1
+--- W6: the fleet the W4 checks read drifts from the trim state ---
+    reds: 24
+    reds: 1
+    reds: 4
+    reds: 8
+    reds: 4
+    reds: 4
+    reds: 4
+PASS: all 12 rung-4 plants flip exactly their declared checks, and every check is red under some plant

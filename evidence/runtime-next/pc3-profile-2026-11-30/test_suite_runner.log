@@ -1,0 +1,15 @@
+--- R0: clean stub tree -> green, pool parallel, timing gates alone ---
+ok  R0 (rc=0)
+--- R1: one pool script fails -> red, named with its rc, the rest still run ---
+ok  R1 (rc=1)
+--- R2: a timing gate fails -> red, named ---
+ok  R2 (rc=1)
+--- R3: a pool script dies with its wrapper (no rc record) -> NOT RUN, red ---
+ok  R3 (rc=1)
+--- R4: a script dropped from the glob -> the count pin is red ---
+ok  R4 (rc=1)
+--- R5: a timing gate renamed (count kept) -> red, not silently pooled ---
+ok  R5 (rc=1)
+--- R6: a pool script still running when the timing gates start -> red ---
+ok  R6 (rc=1)
+PASS: run_suite.sh: 7 verdicts (1 green, 6 planted reds)

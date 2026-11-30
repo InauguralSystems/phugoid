@@ -1,0 +1,17 @@
+{
+  "cmd": [
+    "python3",
+    "evidence/runtime-next/programs/measure_pc3_profiles.py",
+    "ap",
+    "--old",
+    "/tmp/phugoid-pc3-baseline/src/eigenscript",
+    "--new",
+    "/home/jon/src/wt/es-pc3/src/eigenscript",
+    "--out",
+    "/tmp/phugoid-pc3-ap-pairs.json"
+  ],
+  "runtime": null,
+  "uptime_before": "08:11:08 up 5 days, 18:24,  1 user,  load average: 1.47, 2.29, 2.52",
+  "seconds": 54.544753968017176,
+  "rc": 0
+}

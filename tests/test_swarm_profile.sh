@@ -582,6 +582,8 @@ echo "minimum ceiling/floor across the ladder = $WORST (historical >$CF_BOUND re
 echo "PASS: ceiling/floor stays below $CEIL_HI at EACH ladder point"
 # Untimed actual-source work checks; never inject readers into timed arms or
 # the genuinely unarmed compilation control. Failure is mandatory here.
+# Retained numeric histories are equality controls; actual missing samples
+# and queries must still be rejected, including the positive N1 companion.
 python3 tests/swarm_work_check.py
 
 # Both original DU measurements remain reported with their old verdicts.

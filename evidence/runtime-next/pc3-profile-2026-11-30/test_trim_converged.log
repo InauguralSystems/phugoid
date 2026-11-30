@@ -1,0 +1,6 @@
+W1_ALLOWANCES state=[1.3483047912929655e-18, 2.4777631209357493e-14, 0.0, 8.877689446808423e-17] de=8.606614783041909e-17 thrust=3.715368906803044e-11
+PASS: W1 covers the 1e-15 converged solve
+PASS: run-parameter set matches manifest under W1 allowance
+PASS: AP input identity accepts the 1e-15 converged solve
+W1_ALLOWANCES state=[2.6965923445214807e-18, 4.95549456369609e-14, 0.0, 1.7755265392450758e-16] de=1.7211034553082454e-16 thrust=5.2937278675833204e-11
+PASS: W1 covers the [-0.05, 0.01, 1000] start

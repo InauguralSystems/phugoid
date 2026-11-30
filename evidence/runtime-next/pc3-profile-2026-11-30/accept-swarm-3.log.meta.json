@@ -1,0 +1,12 @@
+{
+  "cmd": [
+    "bash",
+    "tests/test_swarm_profile.sh"
+  ],
+  "runtime": "/home/jon/src/wt/es-pc3/src/eigenscript",
+  "uptime_before": "08:50:32 up 5 days, 19:04,  1 user,  load average: 0.26, 1.64, 1.82",
+  "seconds": 460.9497831420158,
+  "rc": 0,
+  "preflight_max_load": 0.75,
+  "preflight_stable_seconds": 60.0
+}

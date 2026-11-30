@@ -1,0 +1,37 @@
+stored-work artifacts: /tmp/phugoid-work-iu79a2hr
+PASS stored-work ceiling N=1 counts=[6000, 6000, 0, 0, 1, 1, 0, 0, 1500, 1500, 0, 0]
+PASS stored-work disciplined N=1 counts=[6000, 6000, 0, 0, 1, 1, 0, 0, 1500, 0, 1500, 0]
+PASS stored-work floor N=1 counts=[6000, 6000, 0, 0, 1, 1, 0, 0, 1500, 0, 1500, 0]
+PASS stored-work ceiling0 N=1 counts=[6000, 6000, 0, 0, 0, 0, 0, 0, 1500, 1500, 0, 0]
+PASS stored-work ceiling0pb N=1 counts=[6000, 6000, 0, 0, 0, 0, 0, 0, 1500, 0, 1500, 0]
+DECISION calibration.required-red.qobs-elided-1: numeric history unchanged; legacy semantic.qobs-fold fault was not rejected
+PASS calibration integration-elided-1: semantic.integration-fold; disabled witness exposes missing enforcement
+PASS stored-work ceiling N=4 counts=[24000, 24000, 0, 0, 4, 4, 0, 0, 6000, 6000, 0, 0]
+PASS stored-work disciplined N=4 counts=[24000, 24000, 0, 0, 4, 4, 0, 0, 6000, 0, 6000, 0]
+PASS stored-work floor N=4 counts=[24000, 24000, 0, 0, 4, 4, 0, 0, 6000, 0, 6000, 0]
+PASS stored-work ceiling0 N=4 counts=[24000, 24000, 0, 0, 0, 0, 0, 0, 6000, 6000, 0, 0]
+PASS stored-work ceiling0pb N=4 counts=[24000, 24000, 0, 0, 0, 0, 0, 0, 6000, 0, 6000, 0]
+DECISION calibration.required-red.qobs-elided-4: numeric history unchanged; legacy semantic.qobs-fold fault was not rejected
+PASS calibration integration-elided-4: semantic.integration-fold; disabled witness exposes missing enforcement
+PASS stored-work ceiling N=16 counts=[96000, 96000, 0, 0, 16, 16, 0, 0, 24000, 24000, 0, 0]
+PASS stored-work disciplined N=16 counts=[96000, 96000, 0, 0, 16, 16, 0, 0, 24000, 0, 24000, 0]
+PASS stored-work floor N=16 counts=[96000, 96000, 0, 0, 16, 16, 0, 0, 24000, 0, 24000, 0]
+PASS stored-work ceiling0 N=16 counts=[96000, 96000, 0, 0, 0, 0, 0, 0, 24000, 24000, 0, 0]
+PASS stored-work ceiling0pb N=16 counts=[96000, 96000, 0, 0, 0, 0, 0, 0, 24000, 0, 24000, 0]
+DECISION calibration.required-red.qobs-elided-16: numeric history unchanged; legacy semantic.qobs-fold fault was not rejected
+PASS calibration integration-elided-16: semantic.integration-fold; disabled witness exposes missing enforcement
+PASS calibration numeric-boxed-1: semantic.numeric-values; disabled witness exposes missing enforcement
+PASS calibration qobs-frozen-1: semantic.qobs-fold; disabled witness exposes missing enforcement
+PASS calibration numeric-boxed-4: semantic.numeric-values; disabled witness exposes missing enforcement
+PASS calibration qobs-frozen-4: semantic.qobs-fold; disabled witness exposes missing enforcement
+PASS calibration numeric-boxed-16: semantic.numeric-values; disabled witness exposes missing enforcement
+PASS calibration qobs-frozen-16: semantic.qobs-fold; disabled witness exposes missing enforcement
+DECISION calibration.required-red.gut-n<8-1: numeric history unchanged; legacy semantic.qobs-fold fault was not rejected
+PASS calibration gut-n<8-4: semantic.query; disabled witness exposes missing enforcement
+PASS calibration gut-n>1-4: semantic.query; disabled witness exposes missing enforcement
+PASS calibration gut-n>1-16: semantic.query; disabled witness exposes missing enforcement
+PASS calibration disciplined-partial-observed-16: semantic.integration-fold; disabled witness exposes missing enforcement
+PASS calibration positive-false-1: semantic.query; disabled witness exposes missing enforcement
+PASS calibration positive-false-0: semantic.query; disabled witness exposes missing enforcement
+DECISION stored-work complete: 15 ladder shapes, 19 required-red controls, 53 executions
+DECISION: 4 legacy required-red stored-work calibrations need a new contract

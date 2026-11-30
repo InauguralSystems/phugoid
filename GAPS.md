@@ -55,8 +55,11 @@ predicates classify over a window of the last **10 observed samples**
 (docs/PREDICATES.md), with no per-binding control. A mode slower than ~10
 samples of the consumer's cadence cannot fold inside the window, so the
 verdict is not merely insensitive — it is **confidently wrong**: the
-phugoid (T = 46.9 s) replayed at 1 Hz reads `diverging` on its rising
-quarter-cycles, `stable`/`improving` elsewhere (measured; the pinned
+phugoid (T = 46.9 s) replayed at 1 Hz reads `diverging` on stretches of
+its rising and of its falling quarter-cycles, and `stable` or `equilibrium`
+elsewhere; it never reads `oscillating` (on the next runtime, of 176 samples
+from t = 105 s: 55 `diverging`, 83 `stable`, 38 `equilibrium`). (O.ph1s.t280:
+OLD improving, NEW stable; the pinned
 divergence rows in `tests/observer_check.eigs`). The same signal decimated
 to 5 s cadence (9.4 samples/cycle) reads `oscillating` correctly at every
 probe point. `dynamics` already documents the entropy-channel cadence
@@ -72,6 +75,11 @@ adaptively? A time-aware window (seconds, not samples) matches how flight
 modes are specified. Local mitigation: the O checks pin today's misreads
 as `divergence`-class rows so an upstream windowing change flips them
 loudly and rung 1 re-grades.
+
+Current next-runtime pin: O.ph1s.t280 is `stable`, class `divergence`.
+The recent ten one-second steps satisfy the documented <1% step band,
+but the aircraft still executes its analytically live 46.9 s oscillation;
+D2 sees no recent running lower best.
 
 ### G5 — value-channel verdicts are unit-dependent below |v| ≈ 1
 **Upstreamed: EigenScript#1045 (2026-08-24); original unit-triplet defect
@@ -118,6 +126,17 @@ the honest fix is upstream.
 Upstreamed as **EigenScript#1047**.
 
 ### G7 — #915's write-path gate arms PER-INTERPRETER-STATE and monotonically; a bare string arms it
+**2026-11-30 status on phase2-consumers-3 / eeaa3d12:** the state-wide
+gate remains; this gap is not closed. The entropy cost attribution below
+is **HISTORICAL v0.41.0 / 301026d**. Phase2 d5104997 removed scalar numeric
+entropy updates and shares one numeric value recorder between observed
+and `unobserved:` assignments. This is already present at
+phase2-consumers-2 / f9f3e49b; it is not a PC2→PC3 semantic regression.
+C6 now checks retained numeric signals and paired costs. Write/floor near
+1 does not prove missing samples or finer arming. Current measurements,
+noise and bars are in ORACLE.md's “PC3 profile contract” section and
+`evidence/runtime-next/pc3-profile-2026-11-30.md`.
+
 Found at rung-3 blind-critic round 10, corrected at round 11, 2026-08-25,
 `eigenscript` v0.41.0 / EigenScript@301026d. Upstreamed as
 **EigenScript#1046**.
@@ -191,8 +210,14 @@ ORACLE current-runtime ledger):
   formula's 81.6/18.4. Read it as "roughly three-quarters", not to a digit.
   What does NOT survive is the 22% "writes" first published, or the "94/6"
   that briefly replaced it.
-- Pinned live as `write/noread > 1.15` with a planted fault, so the day
-  upstream scopes arming, C6 fails and says to re-attribute and close G7.
+- LIVE (still enforced in `tests/test_ap_profile.sh`, `WA_BOUND`): pinned as
+  `write/noread > 1.15` with a planted fault, so the day upstream scopes
+  arming, C6 fails and says to re-attribute and close G7. On
+  `phase2-consumers-3` (EigenScript eeaa3d12) the gate's paired estimator
+  reads 1.19, 1.20 and 1.21 locally and 1.214 in CI (calibration median
+  1.3031, single-pair IQR .1708): a margin of 0.04-0.06, less than one IQR.
+  The one re-measure before failing is the only mitigation; if it flakes on
+  CI, re-justify or widen the bound from a measurement, never silently.
 
 What a fix has to cover, which is more than "make it per-binding": the
 single `EigsState` bit, `obs_gate_resolve_static_loads`'s eager
@@ -318,3 +343,14 @@ workaround for G7/#1046 (any import arms the observer, so it is the only
 elision tool available) — and the recommended mitigation is not
 verdict-preserving. A consumer wrapping setup for speed silently changes
 what the observer later says, with no diagnostic.
+
+### Next-runtime regrade note (2026-11-19)
+The O2 spiral unit triplet now reads improving in every unit (agree): a
+positive exponential decay makes significant running lower bests at every
+sample, which D2 recognizes. Numeric why now reports raw displacement,
+so the scalar mirror calibration is +5→-5 = -10.0; the older entropy-zero
+measurement above remains historical. The reported P3.unitdep diagnostics came from c3’s deliberately corrupted
+output: D2 changed its donor-bucket population, so its expected diagnostic
+count was stale. The clean producer and direct unit probes pass the
+unchanged guard; the derivation is in `evidence/runtime-next/regrade-2026-11-19.md`
+(section 2) and `evidence/runtime-next/p3-derived-rows.txt`.

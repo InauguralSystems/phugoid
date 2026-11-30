@@ -560,7 +560,7 @@ verdicts against a mode-structure oracle:
   cadence (9.4 samples/cycle) → `oscillating` at every probe point,
   bare-word and named form.
 - **divergence (3):** phugoid replay at 1 s cadence (47 samples/cycle,
-  window 10 samples) → `stable` / `diverging` / `improving` at the three
+  window 10 samples) → `stable` / `diverging` / `stable` at the three
   probe points, physics truth `oscillating` at all three. The verdict is
   confidently wrong on quarter-cycles of a mode slower than the window —
   the multi-timescale prediction landing at the observer layer, upstreamed
@@ -1126,7 +1126,9 @@ cadences `C5.sp.{c010,c020,c040,c102}` (round 18: this enumeration was written a
   and that is now stated rather than left to look like a USE witness. This is the repack class round 3 closed for `C5.p4`'s onset and
   round 4 for `C4.ph`'s horizon, never applied to the one stream that IS
   the result.
-- **C6 — read-path profile (a RATIO gate, not an absolute budget):** the shipped gate asserts
+- **C6 — read-path profile (a RATIO gate, not an absolute budget):**
+  **HISTORICAL v0.41.0 / 301026d**; the current PC3 contract is below.
+  The then-shipped gate asserted
   three ratio FLOORS — read/write, write/floor, and (since round 10)
   write/noread — plus a CEILING on write/floor (3.0). No µs/read and no
   µs/frame is asserted anywhere; the absolutes below are context, not
@@ -1657,7 +1659,10 @@ churn ~20 pins and is deferred, not forgotten.
 
 **Margin note (round 12).** Two arms ship with sub-15% headroom on a
 shared runner: `write/floor` (bound 1.15, measured 0.98 once under load at
-round 7) and `write/noread` (bound 1.15, measured 1.21–1.59). Each gets
+round 7; retired on phase2-consumers-3, see the table below) and
+`write/noread` (bound 1.15, measured 1.21–1.59 on v0.41; on
+phase2-consumers-3 / eeaa3d12 the gate reads 1.19–1.21 locally and 1.214
+in CI, a 0.04–0.06 margin). Each gets
 exactly one re-measure before failing. `read/write` was given no ceiling
 because load inflates it; these two floors are the mirror risk and the
 retry is the whole mitigation. If either flakes on CI, the fix is to widen
@@ -3451,6 +3456,12 @@ current premise. Source shapes and costs must be reported separately:
 the zero-reader/counterfactual timings no longer straddle 1.20 reliably,
 so they are neither a P1 timing mechanism proof nor a rejected plant.
 
+(The paragraphs from here to the end of this section describe the checker
+as it was through v0.48.0. On the next runtime a numeric binding has no
+entropy history, and the checker reads retained numeric values and container
+folds: "Next-runtime autopilot and stored-work regrade (2026-11-19)" below
+is the present contract.)
+
 `tests/swarm_work_check.py`, called by the mandatory profile gate, derives
 untimed copies of the exact pinned source. It reads stored qobs
 `last_entropy`/`dh` after the final-frame actual read and local derivative
@@ -3516,3 +3527,254 @@ is not those receipts. The released runtime pin remains v0.43.0. Testing
 coordinated future-runtime sources does not establish published-pin
 compatibility or authorize a release, consumer closure or a 16-consumer
 acceptance waiver.
+
+## Next-runtime profile remeasurement (2026-11-19)
+
+This is a measurement record, not a changed release bar.  It compares the
+v0.48.0 pin with EigenScript `045c8a1c37c17b7709300386c765920e884c7fdb`
+using five interleaved runs of each runtime; the raw runs, estimator and
+host-noise spreads are in `evidence/runtime-next/profile-2026-11-19.md`.
+
+- **C6:** the literal `read/write > 1.5` claim is false on the next runtime:
+  the paired-run median is 1.457 (range 1.341--1.487), versus 1.679
+  (1.623--1.776) on v0.48.0.  The narrower, measured statement is that this
+  workload's read-bearing arm remains more expensive than its write-only arm,
+  by about 1.46x here.  No bound is changed in this measurement task.  If that
+  narrower statement is adopted in a later contract change, a `> 1.25` floor
+  would sit below every next-runtime sample with 6.8% margin to the observed
+  minimum; that is a proposal, not a repair applied here.
+- **Swarm stored work:** the direct, uninstrumented counters and fleet digests
+  are identical on both runtimes at N=1, 4 and 16: hits are 0, 5974 and 21126;
+  reads/evaluations are 1500, 6000 and 24000.  The stored-work claim remains
+  true.  The checker that instruments numeric trajectories could not complete
+  on the next runtime as it stood at this measurement: it compared the numeric
+  `last_entropy` field, which is null there (the next runtime documents that
+  numeric observation uses the value channel, not entropy).  It has since been
+  rewritten to read retained numeric values and container folds ("Next-runtime
+  autopilot and stored-work regrade" below); it completes its 53 executions
+  there and reports four legacy calibrations as decisions.
+- **Swarm cost curves:** at N=1, 4 and 16, next-runtime ceiling/floor medians
+  were 1.080, 1.087 and 1.085; disciplined/floor medians were 1.006, 1.046 and
+  0.995.  Thus the current upper-cost and residual-band claims remain true,
+  while the already-retired historical `>1.15` slowdown is again refuted.
+  The old-runtime ratio spreads (max minus min) were respectively
+  0.067/0.166, 0.176/0.078 and 0.048/0.068, quantifying this host's noise.
+
+## Next-runtime trim comparison (2026-11-19)
+
+W1 resolves drift between the root computed by this run and the unchanged
+historical stored root.  For solve coordinates, its local bound is
+
+`2 * (abs(J(x_run)^-1 r(x_run)) + stored_correction)`.
+
+The fixed `stored_correction` is pinned in `tests/trim_allowance.eigs`
+(`trim_pinned_correction`; not in `swarm_unarmed.eigs`, which holds the stored
+constants and whose code lines `tests/test_swarm_profile.sh` pins by a hash) and is
+`[4.438787974791476e-17, 4.302209886930405e-17,
+1.491252458565451e-11]` for `[alpha, de, thrust]`.  It is not evaluated from
+the constants at run time.  It was derived on both runtimes with (from the
+repository's root: `load_file` resolves beside the program's own file):
+
+```sh
+cat >stored-root.eigs <<'EOF'
+load_file of "data/b747_approach.eigs"
+load_file of "sim.eigs"
+load_file of "swarm_unarmed.eigs"
+load_file of "tests/trim_allowance.eigs"
+P is sim_params of [b747_approach of null, ctl_nominal of null]
+x is [0.0-5.441621027333612e-05, 5.274186534184886e-05, 51919.293822831365]
+print of (trim_root_correction of [x,P])
+EOF
+NEW/src/eigenscript stored-root.eigs
+OLD/src/eigenscript stored-root.eigs
+rm stored-root.eigs
+```
+
+NEW printed `[-4.4387879747914757e-17, 4.302209886930404e-17,
+-1.4912524585654507e-11]`; OLD printed
+`[-4.4387879747914744e-17, 4.3022098869303963e-17,
+-1.4912524585654507e-11]`.  The only safety factor is **2**.  The first copy
+is the two explicit root-distance terms.  The added copy is the combined
+budget for residual/Jacobian evaluation-floor error and the local nonlinear
+remainder: respectively `4.438787974791476e-17`, `4.302209886930405e-17`
+and `1.491252458565451e-11` plus this run's printed corrections in the three
+solve coordinates.  Thus the margin is numerical and component-wise rather
+than an assumption that the current solve stopped farther from the root.
+Alpha is propagated through `[u0*cos(alpha),u0*sin(alpha),0,alpha]`.
+
+The resulting allowance and the smallest drift certain to be caught in either
+direction are below.  The latter is `allowance + baseline difference` in the
+bad direction; the cross-runtime guarantee is the larger runtime value.
+
+| field | NEW allowance | OLD allowance | certain drift (either runtime/direction) |
+|---|---:|---:|---:|
+| trim0 | 2.6965751076599745e-18 | 2.696575107660662e-18 | 2.696575107660662e-18 |
+| trim1 | 4.9554628877203205e-14 | 4.955462887720334e-14 | 5.338663303563597e-14 |
+| trim2 | 0 | 0 | 0 |
+| trim3 | 1.7755151899165856e-16 | 1.7755151899165903e-16 | 1.9128022900075626e-16 |
+| de | 1.7208839547720646e-16 | 1.7208839547721603e-16 | 1.8539697714446602e-16 |
+| thrust | 6.058523279913398e-11 | 5.965009834261804e-11 | 6.786119041331741e-11 |
+
+The bidirectional plant matrix catches exactly 32 of 36 plants on each
+runtime.  The `1e-16` twelfth-digit plants for `trim3` and `de` are UNDER in
+both directions: `1e-16` is below their cross-runtime resolutions
+`1.9128022900075626e-16` and `1.8539697714446602e-16`.  Every plant prints
+the same allowance as its clean control, demonstrating that a changed stored
+constant cannot enlarge its own bound.  The older `w3` displacement of
+`1e-6` remains six W1 failures.
+
+## Next-runtime observer regrade (2026-11-19)
+
+O.ph1s.t280 pins `stable` (OLD `improving`) and retains class `divergence`.
+The 1 Hz window is ten seconds, shorter than a quarter of the analytically
+46.9 s phugoid. Its recent steps fit the documented <1% stable band;
+it sets no recent running lower best, so D2 does not say improving.
+The live decaying oscillation is still oscillating by the aircraft model.
+G4 and tests/observer_check.eigs name the same stable pin. The three
+O2.units probes now pin improving/agree: the positive spiral angle decays
+with t-half≈14.9s, setting a significant lower best at every one-second
+sample. OLD's contraction-only test abstained (moving); D2's documented
+lower-is-better convention recognizes this decay. Numeric `why` is now
+raw displacement; the +5→-5 calibration pins -10.0, replacing the OLD
+entropy identity pin of zero. The frozen plant consequently reddens that
+calibration as well as the other twelve O2 checks (13 in total).
+
+## Next-runtime autopilot and stored-work regrade (2026-11-19)
+
+The AP regression bank now has258 checks: the original250 plus eight
+improving-count checks keeping the distributions closed on C4.ph, the
+inner stream, both phugoid edge streams and the four P4 streams. An
+independent implementation of the documented predicates and the controlled
+flight equations/RK4 reproduces all10,620 actual samples across17 baseline
+streams. It derives the51 changed count/order fingerprints and each
+plant’s new observer-derived red set; non-observer numeric fault families
+retain their analytical expectations. SP fingerprints remain BELOW-FLOOR,
+not physics grades. In the independent predicate model, unit conversions of the phugoid
+tapes preserve their complete new distributions; all unit sensitivity remains in already
+qualified SP rows. No aerodynamic reference or physical tolerance moves.
+
+AP ROW tokens retain every original declaration. Only their final four
+solved state components admit W1’s conditioned rounding allowances
+[2e-13,1e-11,0,4e-14]: mode_ic adds the identical clean modal vector to
+the trim state. Controls/cadences/populations remain exact numeric identities;
+int/double spellings compare as Decimal. The embedded comparator rejects
+1e-6 displacement in every input and missing/duplicate/non-finite rows;
+the original live parameter-corruption plant remains mandatory.
+
+The reported P3.unitdep diagnostics were c3’s deliberate corruption,
+printed when its expected diagnostic count drifted. D2 changes which
+rows have a moving donor: c3 has19 eligible radian rows plus one identity
+failure (20, formerly21); c21 has40 eligible non-radian/non-74 rows plus
+identity (41, formerly49). c31 now corrupts improving, still exactly one
+monoclass failure. Clean96-row unit identity and zero-false-clear guards
+are unchanged. Independent equations/RK4 plus predicates reproduce all96
+rows and all42 synthetic controls; all64 claim plants cover all72 sites.
+
+Numeric bindings now expose value history rather than entropy. The
+actual-source N1 probes retain all6,000 fresh derivative V values and the
+full10-step/11-value qobs window in both ceiling and floor. The checker
+requires that work at every N1/4/16 ladder shape. RK4 also stores the
+non-numeric k1 list once per step: its last_entropy is positive only for
+observed integration, zero inside unobserved. This existing container
+channel witnesses the integration fold independently of numeric history.
+Hooks inspect the actual bindings and add no line-qualified history reader
+(which would enable additional storage). Physics, populations, VM/JIT and
+constant-false-query witnesses remain live. Boxing only V while reading
+its sole value in arithmetic preserves physics but loses its numeric
+channel; freezing qobs preserves integration but loses its sample window.
+Both new faults must be rejected, at every ladder N, and removing their
+named guard must expose the lost enforcement.
+
+**HISTORICAL phase2-consumers-1 / b9881574 (superseded by the PC3 profile
+contract below):** Four legacy required-red controls remain mandatory red DECISIONs:
+qobs-elided at N1/4/16 and qobs/predicate gutting at N1. Numeric history
+survives unobserved, and the N1 nominal query hits are already zero, so
+these controls no longer remove the work the old checker required. They
+are not made green or removed. Integration-elided at all three N and the
+partial-observed disciplined plant still remove/change real container
+folds and must be rejected. The checker records all19 controls and53
+executions, returns nonzero for the four policy decisions, and the profile
+gate preserves that result while measuring its original cost curves.
+No cost bound or historical cost figure is changed or adopted as a new bar.
+Each moved expectation’s reason is beside it in the tests; the derivations
+behind the counts and the red sets are in `evidence/runtime-next/`
+(`regrade-2026-11-19.md` says which file holds which).
+
+## PC3 profile contract (2026-11-30)
+
+Runtime under test: **phase2-consumers-3 / eeaa3d12**. Baseline:
+**phase2-consumers-2 / f9f3e49b**, rebuilt from a source archive with the
+same release flags, without copying a binary or altering an existing
+runtime checkout. Both original failures reproduce on the baseline:
+C6 exits 1 at write/floor; stored-work exits 2 with the same four
+DECISIONs. The old pin's GitHub run 44830918275 is also failed; its
+log download returned no content, so the failing CI checks are unverified.
+
+The cause predates both pins: phase2 **d510499771060246cadcbf15561d4f967bb04caf**
+(squashed onto main by **f685b613 / #1758**) routes numeric assignments to
+`observer_slot_record_num`. Observed updates add age/alias maintenance;
+elided updates call the same recorder. Neither computes scalar entropy.
+Numeric samples, steps and running-best state survive `unobserved:`;
+non-numeric entropy/equality work can still be elided. The relevant
+observer functions are byte-identical across f9f3e49b→eeaa3d12. No semantic
+regression or within-interval timing cause was established, so no runtime
+regression repro is claimed. G7's state-wide gate remains open as a gap.
+
+Seven counterbalanced, adjacent pairs per comparison, no concurrent local
+heavy job; preflight `uptime` load1 <1.5. Raw outputs/timestamps, runtime
+hashes and commands are retained in `evidence/runtime-next/pc3-profile-2026-11-30/`;
+the complete tables and method are in the sibling `.md` report. IQRs use
+inclusive quartiles. This box remains noisy after a quiet preflight:
+unchanged write/write on PC3 has median 1.0339 and IQR .0549 (PC2 .3244);
+swarm N16 floor/floor has median 1.0186 and IQR .0646. Differences inside
+these floors are unresolved, not evidence of zero work or a speedup.
+
+| PC3 comparison | Paired median | IQR | Current requirement |
+|---|---:|---:|---|
+| AP read/write | 1.7001 | .4279 | unchanged >1.5 |
+| AP write/floor | 1.0106 | .1199 | [.70,1.50] integrity band; old >1.15 is HISTORICAL v0.41.0/301026d |
+| AP write/noread | 1.3031 | .1708 | unchanged >1.15 (live); gate readings 1.19–1.21 local, 1.214 CI: margin 0.04–0.06, under one IQR |
+| AP forced write/noread | .9875 | .2952 | attribution control, not a new bound |
+| swarm ceiling/floor N1/4/16 | 1.1586 / 1.1112 / 1.0658 | .0421 / .0215 / .0589 | unchanged <1.90 each |
+| swarm disciplined/floor N1/4/16 | .9645 / 1.0084 / 1.0088 | .0396 / .1153 / .1410 | unchanged [.90,1.10] each |
+| swarm unarmed/floor N1/4/16 | .7942 / .8456 / .8406 | .0807 / .0615 / .0509 | unchanged <=1.10 each; .90 minimum already retired |
+
+The new AP W/F band clears its measured median by .3106 below and .4894
+above (>2.5 and >4 measured IQRs); its real work is checked separately.
+The retained 3.0 ceiling is unchanged. Equality is valid for numeric
+history, so the old “observed writes must cost >15% more” requirement
+and ~75%/25% entropy attribution are superseded, not fitted to another
+positive slowdown. Old comparator plants remain archival checks. New
+band controls reject .50 and 2.00 and accept 1.00. The unchanged >1.5 and
+>1.15 bounds are not newly justified at precision finer than this noise;
+the three full acceptance repetitions are separate holdout runs.
+
+AP's untimed checker derives hooks from the actual pinned write/floor
+functions. All five bindings must retain the same complete numeric
+signals, and the 11 values are checked against the independently computed
+generator/counter. Holding q constant must fail by name in BOTH arms.
+Timed workloads are unchanged; only their comments move. Asserted AP
+ratios now use five adjacent AB/BA pairs instead of separate medians.
+
+Swarm retains every original execution. The three qobs-elided controls
+wrap numeric assignment without removing numeric work or predicates;
+they now require equality of all retained numeric values/relative/raw
+steps/exact flags/best/since with the ordinary ceiling. Frozen qobs and
+boxed V remain mandatory red at every ladder N; integration-elision,
+partial-observed and above-N1 missing-query faults remain mandatory red.
+The original N1 gutting is retained as a HISTORICAL zero-hit blind spot;
+the EXACT SAME mutation additionally must fail `semantic.query` on the
+positive N1 companion, on VM and JIT, with all 150 physical rows unchanged.
+Removing the named guard must accept that same retained output. This is
+**55 executions, 17 required-red controls, 3 equality controls and 1
+historical blind-spot execution**. All costs and digests keep their old
+bars. The unarmed program lacks the armed floor's numeric history, so its
+.79–.85 ratios do not imply lost required work.
+
+Local PC3 acceptance: AP **3/3**, swarm **3/3 successful runs**, all six
+preflight loads <1.5 and gated input hashes unchanged. One additional
+swarm attempt failed at D/F N1=.7828 after load rose above 4; its failure
+is retained, and the unchanged retry used load <.75 for 60 seconds. All
+remaining **20/20** scripts passed serially (all 22 script families
+covered). Full commands/result lines, spreads and limitations are in the
+evidence report above. No hosted/ASan or second-machine validation is claimed.

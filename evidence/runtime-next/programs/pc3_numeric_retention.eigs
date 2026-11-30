@@ -1,0 +1,17 @@
+# Numeric state must survive unobserved; the public numeric fields agree.
+# A growing control prevents an always-converged observer from passing.
+define sample(silent, factor) as:
+    local q is 1.0
+    local i is 0
+    loop while i < 32:
+        if silent:
+            unobserved:
+                q is q * factor
+        else:
+            q is q * factor
+        i is i + 1
+    local t is trajectory of q
+    print of (json_encode of [silent, factor, t.numeric, t.entropy, t.last_entropy, t.values, t.raw, t.best, t.since, converged of q])
+sample of [false, 0.5]
+sample of [true, 0.5]
+sample of [true, 1.25]

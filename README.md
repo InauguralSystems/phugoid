@@ -73,17 +73,20 @@ a closed-loop autopilot, with the observer as its supervisory layer:
   characteristic scale. They are excluded from physics-graded verdict
   claims. See [ORACLE.md](ORACLE.md) for physical variation results.
 - **`tests/ap_profile.eigs`** — the observer's READ path, which no
-  consumer had put under load. The whole read-bearing program costs
-  1.75–2.50× the write-only one on this shape; for a program that reads
-  verdicts at all, ~75% of the observer cost is the reads themselves and
-  ~25% is per-assignment write bookkeeping the reads keep armed. And the rung's second upstream find:
-  EigenScript#915's write-path gate arms **per interpreter state** and
-  monotonically, so one verdict read anywhere in a program — in a function
+  consumer had put under load. On phase2-consumers-3 / eeaa3d12 the gate
+  checks paired costs and actual retained numeric histories; see
+  [the current contract and measurements](ORACLE.md#pc3-profile-contract-2026-11-30).
+  Numeric history survives `unobserved:` and scalar entropy is no longer
+  computed. **HISTORICAL v0.41.0 / 301026d:** the read-bearing program
+  cost 1.75–2.50× the write-only one, with a ~75% read / ~25% write
+  attribution. That split does not describe the current numeric path.
+  The rung's second upstream find remains: EigenScript#915's gate arms
+  **per interpreter state** and monotonically. One read — in a function
   that is never called, in a different file, or as a bare string constant
-  — arms bookkeeping for every assignment in every module (+43–48% measured on dead
-  code across three independent reproductions; GAPS.md G7,
-  EigenScript#1046). It cannot help an autopilot
-  by construction.
+  — arms bookkeeping for every assignment in every module. The historical
+  v0.41.0 / 301026d dead-code penalty was +43–48% across three independent
+  reproductions (GAPS.md G7, EigenScript#1046); the current cost ledger
+  supersedes that attribution.
 
 Rung 2 (shipped 2026-08-24) is the lateral model — three timescales and
 the level-set stress:
@@ -94,10 +97,11 @@ the level-set stress:
   Dutch roll T within 0.1%, ζ 0.01%; roll and spiral t½ within 0.1%.
 - **`tests/observer_lat_check.eigs`** — the level-set grading: the value
   channel correctly reads zero-symmetric motion the entropy channel is
-  provably blind to (the mirror pin: a +5 → −5 assignment registers
-  `why == 0` exactly). The original radian/degree/milliradian unit
+  provably blind to (the original entropy mirror identity; numeric `why` now measures
+  raw displacement, so +5 → −5 registers −10.0). The original radian/degree/milliradian unit
   split (GAPS.md G5, EigenScript#1045) is fixed on main: the spiral
-  triplet now reads `moving` in all three units. Below the remaining
+  triplet now reads `improving` in all three units under the documented
+  running-best convention. Below the remaining
   characteristic floor, verdicts still depend on the numerical unit
   unless the floor is converted too; that policy was deliberately chosen
   upstream.
@@ -116,10 +120,10 @@ bash tests/test_observer.sh    # 11 observer-verdict checks + 2 plants
 bash tests/test_latsim.sh      # 76 rung-2 model checks vs the rung-0 chain
 bash tests/test_latsim_planted.sh # 22 rung-2 plants, exact red sets + manifest
 bash tests/test_observer_lat.sh   # 13 rung-2 observer checks + 2 plants
-bash tests/test_ap.sh          # 250 rung-3 closed-loop and input-history checks
+bash tests/test_ap.sh          # 258 rung-3 closed-loop and input-history checks
 bash tests/test_ap_planted.sh  # 20 rung-3 plants, exact red sets + manifest
 bash tests/test_ap_profile.sh  # the observer read-path ratio gate
-bash tests/run_suite.sh 20     # what CI runs: every tests/test_*.sh, count-pinned;
+bash tests/run_suite.sh 22     # what CI runs: every tests/test_*.sh, count-pinned;
                                # non-timing scripts in parallel, timing gates alone
 ```
 

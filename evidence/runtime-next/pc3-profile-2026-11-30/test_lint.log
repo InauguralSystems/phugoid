@@ -1,0 +1,4 @@
+--- --lint over 27 .eigs files ---
+PASS: all 27 .eigs files lint clean
+--- planted fault: an unused variable ---
+PASS: planted fault (unused variable) is caught

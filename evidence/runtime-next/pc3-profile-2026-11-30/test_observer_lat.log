@@ -1,0 +1,7 @@
+--- observer_lat_check (O2) ---
+PASS: 13/13 rung-2 observer checks green
+--- O1: replay frozen at first sample -> all 13 checks red: the raw-displacement calibration also changes ---
+PASS: O1 red pattern exact
+--- O2: unequal-magnitude alternation -> the 6 non-oscillating pins red ---
+PASS: O2-plant red pattern exact
+PASS: rung-2 observer layer graded; both plants flip exactly their declared checks
