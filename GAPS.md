@@ -210,8 +210,14 @@ ORACLE current-runtime ledger):
   formula's 81.6/18.4. Read it as "roughly three-quarters", not to a digit.
   What does NOT survive is the 22% "writes" first published, or the "94/6"
   that briefly replaced it.
-- HISTORICAL: pinned as `write/noread > 1.15` with a planted fault, so the day
-  upstream scopes arming, C6 fails and says to re-attribute and close G7.
+- LIVE (still enforced in `tests/test_ap_profile.sh`, `WA_BOUND`): pinned as
+  `write/noread > 1.15` with a planted fault, so the day upstream scopes
+  arming, C6 fails and says to re-attribute and close G7. On
+  `phase2-consumers-3` (EigenScript eeaa3d12) the gate's paired estimator
+  reads 1.19, 1.20 and 1.21 locally and 1.214 in CI (calibration median
+  1.3031, single-pair IQR .1708): a margin of 0.04-0.06, less than one IQR.
+  The one re-measure before failing is the only mitigation; if it flakes on
+  CI, re-justify or widen the bound from a measurement, never silently.
 
 What a fix has to cover, which is more than "make it per-binding": the
 single `EigsState` bit, `obs_gate_resolve_static_loads`'s eager

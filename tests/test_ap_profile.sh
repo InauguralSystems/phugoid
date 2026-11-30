@@ -343,7 +343,9 @@ WA=$(paired_ratio write noread)
 NF_=$(awk -v n="$NR" -v f="$F" 'BEGIN{ if (f<=0) f=0.001; printf "%.2f", n/f }')
 echo "noread=${NR}s   write/noread = ${WA}  (bound: > ${WA_BOUND})   noread/floor = ${NF_}"
 # Same treatment write/floor gets: this pair is the noisiest in the gate
-# (measured 1.21-1.59 across five quiet rounds, and the two modules are
+# (measured 1.21-1.59 across five quiet rounds on v0.41; on
+# phase2-consumers-3 / eeaa3d12 the gate reads 1.19-1.21 locally and 1.214
+# in CI, a 0.04-0.06 margin under one IQR (.1708), and the two modules are
 # separate processes), so a first failure re-measures and the second
 # reading decides. The planted fault below is deterministic and reds
 # through both.

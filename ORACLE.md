@@ -1659,7 +1659,10 @@ churn ~20 pins and is deferred, not forgotten.
 
 **Margin note (round 12).** Two arms ship with sub-15% headroom on a
 shared runner: `write/floor` (bound 1.15, measured 0.98 once under load at
-round 7) and `write/noread` (bound 1.15, measured 1.21–1.59). Each gets
+round 7; retired on phase2-consumers-3, see the table below) and
+`write/noread` (bound 1.15, measured 1.21–1.59 on v0.41; on
+phase2-consumers-3 / eeaa3d12 the gate reads 1.19–1.21 locally and 1.214
+in CI, a 0.04–0.06 margin). Each gets
 exactly one re-measure before failing. `read/write` was given no ceiling
 because load inflates it; these two floors are the mirror risk and the
 retry is the whole mitigation. If either flakes on CI, the fix is to widen
@@ -3730,7 +3733,7 @@ these floors are unresolved, not evidence of zero work or a speedup.
 |---|---:|---:|---|
 | AP read/write | 1.7001 | .4279 | unchanged >1.5 |
 | AP write/floor | 1.0106 | .1199 | [.70,1.50] integrity band; old >1.15 is HISTORICAL v0.41.0/301026d |
-| AP write/noread | 1.3031 | .1708 | unchanged >1.15 |
+| AP write/noread | 1.3031 | .1708 | unchanged >1.15 (live); gate readings 1.19–1.21 local, 1.214 CI: margin 0.04–0.06, under one IQR |
 | AP forced write/noread | .9875 | .2952 | attribution control, not a new bound |
 | swarm ceiling/floor N1/4/16 | 1.1586 / 1.1112 / 1.0658 | .0421 / .0215 / .0589 | unchanged <1.90 each |
 | swarm disciplined/floor N1/4/16 | .9645 / 1.0084 / 1.0088 | .0396 / .1153 / .1410 | unchanged [.90,1.10] each |
