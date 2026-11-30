@@ -1,0 +1,20 @@
+--- ap_profile (C6: observer read-path cost) ---
+PASS: C6 file_pin planted fault rejected (the real file_pin rejects a halved N)
+PASS: C6 actual write/floor retain identical numeric signals on all five bindings
+PASS: C6 actual missing-q-write plant rejected in write
+PASS: C6 actual missing-q-write plant rejected in floor
+read=0.477s  write=0.281s  floor=0.283s  (120k frames, median of 5)
+read/write ratio = 1.6554  (bound: > 1.5)
+PASS: the read-bearing program costs 1.6554x the write-only one (paired); no entropy read/write split inferred
+write/floor ratio = 1.0059  (current integrity band: 0.70..1.50)
+HISTORICAL v0.41.0/301026d write/floor >1.15: REFUTED on current runtime; retired entropy-overhead requirement
+PASS: write/floor in measured integrity band; both arms retain numeric work
+PASS: current W/F band rejects .50 and 2.00; accepts 1.00
+PASS: current W/F band rejects REAL reduced-write work at 0.0509
+PASS: current W/F band rejects REAL reduced-floor work at 19.9505
+PASS: C6 read/write planted fault rejected (ratio 1.00 <= 1.5)
+PASS: HISTORICAL C6 write/floor comparator plant rejected (ratio 1.00 <= 1.15; equality is valid under R31)
+PASS: C6 write/floor ceiling planted fault rejected (ratio 10.00 >= 3.0)
+noread=0.231s   write/noread = 1.1911  (bound: > 1.15)   noread/floor = 0.82
+PASS: C6 armed/unarmed numeric-write ratio 1.1911x (G7 still state-wide; no entropy attribution)
+PASS: C6 arming planted fault rejected (ratio 1.00 <= 1.15)

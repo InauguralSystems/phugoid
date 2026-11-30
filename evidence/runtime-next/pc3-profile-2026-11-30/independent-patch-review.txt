@@ -1,0 +1,93 @@
+Independent patch review, incremental status
+Read current uncommitted diff against a1bd6d8 and new ap_work_check.py, measure_pc3_profiles.py, pc3_numeric_retention.eigs. No EigenScript process, build, suite, gate or timing loop executed.
+
+The original largest gap is addressed in source: swarm_work_check.py now retains qobs-elided equality controls and nominal gut N1 history, and applies the exact gut(n<8) mutation on the positive companion for both VM/JIT, with named semantic.query failure and identical physical STATE rows required. Pending execution is not a pass.
+
+Candidate remaining gap under review: the NEW C6 [.70,1.50] integrity band only receives literal .50/2.00 comparator plants, with no retained execution showing the new band rejects an actual added/removed-work artifact. tests/ap_work_check.py adds meaningful real missing-q-write semantic plants, but these do not measure the timing fault class. The code references evidence/runtime-next/pc3-profile-2026-11-30.md and an ORACLE PC3 section which do not yet exist; ORACLE.md and GAPS.md currently have no diff. Numerical/provenance checks against retained JSON are next.
+
+Final largest actionable gap (P2): the new C6 cost integrity band has no actual-work fault calibration.
+
+Location: tests/test_ap_profile.sh:277-284. The only new negative inputs to [.70,1.50] are literals .50 and2.00 passed directly to in_band. They prove comparator arithmetic, not that the measured arm/runner rejects a real change in work. Deleting only the live `in_band "$WF" ...` acceptance at line277 leaves every new plant untouched and still able to print PASS; values in(1.50,3.0) would then evade the old retained3.0 ceiling as well. I checked this source deletion statically only, without executing a profile process. The added ap_work_check.py missing-q-write plants are useful semantic checks but cannot establish timing-band detection of added cost, which preserves the same final numeric values and printed populations. This is the exact literal-versus-real-artifact distinction in mechanical-gates reference/plants-and-selftests.md sections100-101 (the latter's corollary was bought in phugoid).
+
+Required resolution before calling the new band validated: either keep the freshly measured ratio as diagnostic and retain only established cost enforcement, or calibrate the proposed band through the REAL paired measurement path against a fixed actual-function added-work artifact and an actual reduced-work artifact, preserving the declared physics/output witnesses. Record the raw paired results, require the appropriate side to reject, and show deleting the live band makes that calibration fail. Do not select or tune extra work after seeing the threshold result. The current literal plants should be labelled comparator arithmetic only. This does not justify widening the band or changing any physics tolerance.
+
+Evidence checked independently:
+- Python AST parsing succeeds for ap_work_check.py, swarm_work_check.py and measure_pc3_profiles.py.
+- /tmp/phugoid-pc3-ap-pairs.json contains140 serial non-overlapping process records,10 comparison rows,7 pairs each, all rc0. Its retained repository copy is byte-identical.
+- Every pair ratio and all median/IQR summary arithmetic recompute from retained elapsed values. load_before[0]=1.47412109375 satisfies the stated<1.5 preflight.
+- NEW W/F median1.0106007548, IQR.1199200290; NEW A/A median1.0339483369, IQR.0548712622. OLD W/F median1.0403570346, IQR.2218476854; OLD A/A median1.0158755339, IQR.3243839911. The .0297562798 W/F endpoint median difference is below both endpoint noise spreads, so a new PC2->PC3 W/F performance regression is unresolved, not an attributed change. Patch correctly identifies R31 as already in PC2 instead.
+- The proposed .70/1.50 bounds are indeed .3106007548/.4893992452 from the candidate median, about2.59/4.08 candidate W/F IQRs. These arithmetic margins alone do not validate a cost-fault class. Candidate individual pair min.6927654982 lies just below.70; the live gate uses a median so that does not itself falsify the median criterion.
+- /tmp/phugoid-pc2-work-red.log reports the same four legacy DECISIONs before this patch, plus successful real numeric-boxed, frozen-qobs, integration-elided, non-N1 gut and partial-observed controls. This supports retained historical provenance and disproves a PC3-only semantic-policy cause.
+- The swarm patch source repairs the earlier genuine missing-predicate concern: same gut(n<8) transform is applied to the positive companion under both VM/JIT, requires semantic.query rejection, repeats verdict with only query disabled, and checks all150 STATE rows byte-identical. Control/run totals21/55 are consistent with replacing3 obsolete required-red entries with equality controls, retaining1 nominal blind spot and adding2 positive-gut controls.
+
+Explicitly unverified/pending:
+1. No changed/new EigenScript or profile gate was executed by this reviewer. The exact positive-gut, new AP trajectory and missing-q-write controls need actual receipts; static review is not a pass.
+2. Required three quiet FULL runs of EACH profile script remain unverified here; parent owns the sole heavy lane. No commit should infer them from the7-pair diagnostic.
+3. No runtime regression was found; source function equality from the first report still applies. No semantic differential repro is established or claimed.
+4. At initial review ORACLE.md and GAPS.md had no patch and the referenced pc3-profile-2026-11-30.md did not exist. Raw evidence was subsequently present under the same-named directory. Final prose must retain the historical numbers and state which bounds were retired, the new median/noise evidence, the unchanged gate scope and the actual-fault coverage; this reviewer has not approved prose written afterward.
+5. I did not inspect or execute any later edits, reruns, commits or external state. No repository edits, network writes or pushes performed.
+
+Follow-up review of reduced-frame amendment
+Reviewed tests/test_ap_profile.sh SHA256097092e16118bafde7e4e66ce8393e502da55b86524d5f556fe593543561d38d. No runtime process, gate or timing run executed.
+
+The amendment closes the source-level actual-artifact gap. Lines284-291 derive two real drivers from the pinned source, replacing exactly one run_write or run_floor invocation's N with N/100. Static reconstruction confirms the opposite arm invocation remains N and reversing the one replacement exactly restores the original source. Lines294-296 require the reduced arm to self-report1200 and the unaffected arm120000 before timing. Line297 routes both artifacts through the same paired_ratio implementation used by live W/F, with its new optional driver argument; line298 invokes the same in_band comparator. Lines299-302 additionally require reduced-write to fail LOW and reduced-floor to fail HIGH, so a crash/negative interval/wrong-side outcome cannot be passed off as a valid plant.
+
+Shared comparator removal/no-op is transverse at the function boundary: changing in_band to unconditional success would make the existing literal and new real controls fail. As with any reused helper, deleting only the live call-site is a separate source mutation; this review does not claim the control proves the existence of every caller. That earlier deletion observation should not be presented as an unresolved runtime/cost-artifact issue once both actual drivers exercise the shared estimator/comparator.
+
+No remaining SOURCE-LEVEL BLOCKER found in this amendment. bash -n and parsing the embedded Python succeeded. Keep the claim as rejection of actual reduced work in either ratio arm; these controls do not establish a precise observer overhead, a PC2->PC3 performance change, or sensitivity to small added-work costs.
+
+Execution remains pending/unverified here: both exact reports, paired controls' measured low/high outcomes, all new semantic controls, and three quiet full runs of each profile script. Accept only actual receipts from the frozen reviewed code. I did not read acceptance results or approve any later edit. No repository edits or pushes performed.
+
+Retained evidence/prose audit after AP acceptance1
+No runtime/suite/timing invocation. Audited repository evidence files and current ORACLE/GAPS amendments; no source files changed by this reviewer.
+
+Independently verified:
+- stored-work-receipt.json has55 unique runs, every rc0;21 unique controls partition exactly into17 caught required-red,3 agreed numeric-retention equality controls,1 historical zero-hit blind spot. accepted/complete/source_unchanged are true. Current checker SHA256b539e5ba3eccfeec4356b94b51c221c5d24894abafca2ef3ccec65a676a7b215 and every recorded original source hash match the files read.
+- positive-plain-{1,0}.stdout.txt each has150 finite four-component STATE rows. Each is byte-identical to its same-tier positive-gut-n<8-1-{1,0} rows; all150 rows also agree across VM/JIT. Healthy bank is `ceiling 1 150 1 280833547 150 150`; exact gut mutant is `ceiling 1 150 0 280833547 150 150`. Both retain exact WORK `[600,600,0,0,1,1,0,0,150,150,0,0]`.
+- Fed EACH retained positive-gut stdout to the unchanged Python verdict function without invoking runtime: it rejects precisely semantic.query; disabling only query accepts the SAME output and exact WORK counts. This independently confirms the claimed named guard-removal property for the original missing-predicate fault.
+- N1 retained healthy/elided QOBS six-field signals match exactly. N4/N16 retained elided snapshots have populations4/16 and11 values/10 relative,raw,exact entries each. Full N4/N16 equality rests on successful checker execution plus the frozen reviewed comparison source; corresponding healthy stdout was not retained beside this report.
+- AP acceptance1 log and metadata record rc0, load1=1.25, live W/F1.0059, R/W1.6554 and W/NR1.1911. Actual reduced-write ratio.0509 is below.70; reduced-floor19.9505 is above1.50. Both missing-q-write semantic plants are logged rejected. All acceptance.json frozen file/binary hashes match the present files, including reviewed AP script097092e16118bafde7e4e66ce8393e502da55b86524d5f556fe593543561d38d.
+- Swarm raw JSON has145 serial non-overlapping rc0 runs,10 rows of7 pairs,5 overhead runs. Independently recomputed every overhead-adjusted pair ratio, median and inclusive-quartile IQR; all match stored summaries. Overhead minimum.020210396; load_before[0]=1.15234375. AP raw arithmetic was independently verified earlier.
+
+Prose assessment: no remaining material source/prose blocker found. The new report and ORACLE correctly retain old results as historical, identify d5104997 as predating both compared pins, avoid attributing the below-noise PC2->PC3 difference or claiming a speedup, distinguish equality from missing work, preserve G7's state-wide status, and explicitly mark full acceptance pending. The current evidence supports the targeted semantic/control claims and AP acceptance1; it does not establish all-six-run acceptance.
+
+Explicit remaining verification limits:
+1. At this audit acceptance.json contains only AP repetition1 rc0 and complete=false. Swarm1 and the remaining four profile acceptance runs are not yet reviewed. Commit still requires all3 AP and3 swarm full quiet runs on matching frozen hashes; do not infer them from targeted55-run success or pair census.
+2. AP acceptance's actual-work control log retains final paired medians, not all individual timestamps/ratios (the live estimator deletes its temporary sample file). I verified the printed side-of-band outcomes and reviewed estimator source, but cannot independently recompute those two medians from retained raw endpoints.
+3. The semantic probe's one retained numeric.out shows observed/unobserved equality after excluding the intentional silent flag, numeric null entropy, halving convergence and non-converging growth. A single unlabelled common output does not independently prove execution on both binaries; the cross-pin byte-equality claim additionally relies on the builder's execution record and independently established unchanged runtime functions.
+4. I did not verify GitHub run status/log claims through the network. Their documented unavailable-log limitation is appropriately explicit. I did not rerun lint or other suite scripts; their reported/pending state is not an independent PASS from this review.
+
+Final profile acceptance-manifest audit (supersedes earlier AP-only/pending profile status)
+No runtime process, build, suite or timing invocation performed. Read the completed acceptance.json, all6 success logs+metadata, retained failed attempt+metadata, and host-load-observations.json.
+
+The retained evidence now verifies the requested3 AP and3 successful swarm FULL profile runs. acceptance.json complete=true contains exactly(ap,1..3) and(swarm,1..3), all rc0. All9 current source/runtime hashes in input_sha256 agree with the frozen manifest. Metadata commands invoke the actual full profile scripts on the same candidate runtime path. Every success log contains no FAIL line; each swarm success reaches its final complete-contract line and logs all15 ladder shapes,17 required-red+3 equality controls,1 blind spot,55 executions, including both positive-gut VM/JIT named rejections.
+
+Success receipts:
+AP1: preflight load1.25; R/W1.6554; W/F1.0059; W/NR1.1911; actual reduced write/floor ratios.0509/19.9505.
+AP2: preflight1.42; R/W1.7046; W/F1.0026; W/NR1.1956; actual controls.0509/19.2812.
+AP3: preflight1.16; R/W1.7073; W/F1.0045; W/NR1.2055; actual controls.0522/19.6108.
+Every AP success retains both named missing-q-write semantic rejections. All reported normal/actual-control ratios fall on the required side of unchanged/proposed bars.
+Swarm1: preflight1.18; D/F N1/4/16=1.0322/1.0173/1.0397; REAL more-work3.5763>=1.90; full rc0.
+Swarm2: preflight1.45; D/F=1.0079/1.0116/.9963; REAL more-work3.4341>=1.90; full rc0.
+Swarm3 successful retry: preflight.26; D/F=1.0389/.9769/1.0176; REAL more-work3.4460>=1.90; full rc0. Retry metadata records maximum preflight load.75 with60 seconds stable.
+
+The extra failed attempt is preserved correctly, not relabelled or dropped: acceptance.json failed_attempts names swarm repetition3 attempt1, rc1, accept-swarm-3-attempt-1-failed.log. Metadata agrees rc1, starting load1.22. The retained log first completes all55 stored-work executions and both positive-gut controls, then ends exactly `FAIL: disciplined/floor at N=1 is 0.7828, outside [0.90,1.10]`. Host observations retain load1=3.00 at08:43:45,4.03 at08:44:50 and4.96 at08:45:35, followed by declining observations to.40 at08:50:09; retry begins08:50:32 at.26. The high load coincides with the failed timing section and the unchanged retry passes. These observations do not, by themselves, prove that host load was the sole cause; final prose should preserve the failed timing outcome and use observational wording.
+
+Remaining verification limits are narrower now:
+- Profile acceptance itself is no longer pending. Report it as6 successful full executions PLUS1 explicit failed attempt, not6/6 attempts or an unconditional noiseless result.
+- The remaining20 suite scripts and final generated documentation are outside this audit and were still running in the parent lane. No full22-script verdict is asserted here.
+- Preflight loads for all6 success runs are independently read and below1.5. Continuous load throughout every successful run is not recorded. The retry's60-second stability is asserted in retained metadata rather than a retained per-sample time series.
+- Prior limits still apply to independently recomputing AP live actual-control medians from raw endpoints and to one common semantic-probe output. Neither limit undermines the retained profile exit/status/hash evidence; do not inflate these into precision timing or broader runtime claims.
+
+No remaining material blocker found in the audited PROFILE evidence, subject to preserving the failed attempt and accurately limiting the final claims. No source changes or pushes by this reviewer.
+
+Final completed-documentation audit
+Reviewed report SHA256441aeed0d084a777623fe746a6999f11fe83abf246aad710d283d45b8aa3d936 and ORACLE SHA25658260e7a5e47e3b18acb1f16a9610909c26019d43839b97e88317cbb8e017a42. Read-only log/JSON/source inspection only; no runtime or suite invocation.
+
+other-suite.json is complete=true,20 unique rc0 rows. Independently enumerated the current tests/test_*.sh population: exactly22 families; subtracting the two profile scripts yields precisely the20 manifest entries. Every one of the20 documented command/result rows matches its retained log's EXACT final PASS line. Thus the final report's all22-family coverage is supported by20 other successes plus the previously audited three AP/three successful swarm executions.
+
+Independently matched all6 final profile table rows against their metadata and logs: command/runtime path, repetition, preflight load, rounded duration, rc0 and exact final result line all agree. All9 frozen acceptance input/runtime hashes still match. The separate swarm3 attempt1 rc1/D/F.7828 failure, observed load4.03/4.96, unchanged retry and60-second below.75 preflight are explicitly preserved in both the detailed report and ORACLE tail. The text does not relabel that failure as success or claim that all7 attempts passed.
+
+Final limits remain explicit: no hosted run, sanitizer runtime suite, second platform or new absolute speedup; individual live gate pair samples are not retained, while calibration JSONs support independent recomputation. The one-common-probe-output limitation remains recorded in this review; byte-identical runtime observer functions provide independent source evidence. No claim beyond the retained local receipts is required to accept this patch.
+
+NO MATERIAL DOCUMENTATION BLOCKER. The requested local test coverage and final reported counts are supported by retained evidence. Earlier pending20-script/profile limitations in this report are superseded by this completed audit. No source edits or pushes by this reviewer.

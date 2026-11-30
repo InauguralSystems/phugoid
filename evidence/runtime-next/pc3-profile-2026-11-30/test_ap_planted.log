@@ -1,0 +1,64 @@
+--- S1: gain sign flipped -> pitch rows + every zeta + the gain witnesses ---
+    reds: 68
+PASS: S1 red pattern exact
+--- S2: gain never reaches the dynamics (inert controller) ---
+    reds: 70
+PASS: S2 red pattern exact
+--- S3: integrator RK4 -> Euler -> periods + dt invariance + supervisory toggles ---
+    reds: 36
+PASS: S3 red pattern exact
+--- S4: trim offset -> C1 + parity + every graded mode ---
+    reds: 132
+PASS: S4 red pattern exact
+--- S5: linearity witness made vacuous (rerun at the base amplitude) -> exactly 1 ---
+    reds: 1
+PASS: S5 red pattern exact
+--- S6: grading dt dilated x1.02 -> the period rows + the dt-invariance rows ---
+    reds: 6
+PASS: S6 red pattern exact
+--- S7: verdict stream frozen to 'stable' (supervisory inert) ---
+    reds: 143
+PASS: S7 red pattern exact
+--- S8: zeta->0.05 and T->5.0 with identity carried -> the numeric rows ---
+    reds: 13
+PASS: S8 red pattern exact
+--- S9: dataset broadly poisoned -> parity + graded modes + verdicts ---
+    reds: 136
+PASS: S9 red pattern exact
+--- S10: dt-rerun grading separator -> exactly C3.dt.T ---
+    reds: 1
+PASS: S10 red pattern exact
+--- S11: zeta slots swapped -> the zeta rows and their identity pins ---
+    reds: 16
+PASS: S11 red pattern exact
+--- S12: verdicts forced to 'oscillating' (the dual of S7) ---
+    reds: 139
+PASS: S12 red pattern exact
+--- S13: below/relabs values displaced 1.1x their executed tolerance -> C1 + plantable C0 ---
+    reds: 21
+PASS: S13 red pattern exact
+--- S14: check_rel values displaced 1.1x their executed arm -> the tolerance rows ---
+    reds: 19
+PASS: S14 red pattern exact
+--- S15: the phugoid DFT slot aliased to period_peaks -> exactly the 2 Tdft rows ---
+    reds: 2
+PASS: S15 red pattern exact (round-1 review: as_td/as_tp were dead armor with only one period estimator; the phugoid window supports a DFT, so the accessors are now live)
+--- S16: the phugoid extrema slot fed by the DFT (mirror of S15) -> exactly C2.ph.T ---
+    reds: 1
+PASS: S16 red pattern exact (round-3 review: as_tp was the one accessor with no plant driving its refusal arm — gutting it passed 73/73 and all 15 plants)
+--- S17: fabricated zero initial pitch rate ---
+    reds: 67
+--- S18: alternating false all-clears (converged/equilibrium) ---
+    reds: 161
+--- S19: verdicts forced to improving ---
+    reds: 134
+--- S20: exact-comparator result displaced by one (fixed counts included) ---
+    reds: 218
+--- streamfam: row-family x verdict-stream coverage (round 20, rebuilt rounds 21-23) ---
+PASS: streamfam peer-rule planted fault rejected by the real rule (a sibling-only index family is caught, the clean line is not)
+PASS: all 25 verdict streams declare their row families, every declared family has its manifest rows, and every peer index family is carried or explicitly skipped
+PASS: input identity: exact controls, bounded trim, missing/duplicate/nonfinite controls
+--- manifest: identity + rowparams + coverage + class vocabulary ---
+PASS: all five manifest-enforcement arms rejected an in-class planted fault
+PASS: manifest identity holds; all 258 assertion sites fire under some plant (no exemptions)
+PASS: all 20 rung-3 plants flip exactly their declared checks

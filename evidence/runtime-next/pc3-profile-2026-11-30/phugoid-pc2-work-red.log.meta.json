@@ -1,0 +1,10 @@
+{
+  "cmd": [
+    "python3",
+    "/tmp/phugoid-pc3-original/tests/swarm_work_check.py"
+  ],
+  "runtime": "/tmp/phugoid-pc3-baseline/src/eigenscript",
+  "uptime_before": "08:13:24 up 5 days, 18:27,  1 user,  load average: 1.44, 2.19, 2.46",
+  "seconds": 82.53012760303682,
+  "rc": 2
+}

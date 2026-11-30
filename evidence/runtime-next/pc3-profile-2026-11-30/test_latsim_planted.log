@@ -1,0 +1,48 @@
+--- R1: Cnb x1.05 (weathercock) -> DR + ctl frequency rows + spiral (7) ---
+PASS: R1 red pattern exact
+--- R2: Ixz dropped in the sim copy (the lateral fold-drop) -> primed rows + DR incl. ctl + roll (14) ---
+PASS: R2 red pattern exact
+--- R3: integrator RK4 -> Euler -> DR damping (incl. ctl) + roll + their dt-invariances (5) ---
+PASS: R3 red pattern exact
+--- R4: every state offset from the origin -> T1 (all 6) + parity + ctl + gain rows + spillovers (23) ---
+PASS: R4 red pattern exact
+--- R5: Clb x1.3 (dihedral) -> spiral + DR incl. ctl + roll + a bin flip (12) ---
+PASS: R5 red pattern exact
+--- R6: grading dt dilated x1.02 -> the 6 sim period/t-half checks; zeta green ---
+PASS: R6 red pattern exact
+--- R7: M2X generator dilated x1.05 -> bridge periods, t-halves, count pins + the 4 gen.s1 identities (12) ---
+PASS: R7 red pattern exact
+--- R8: zeta -> 0.05 (n_ratios carried) and t_half -> 1.0 -> the 8 result checks, NUMERIC arm ---
+PASS: R8 red pattern exact
+--- R9: dataset broadly poisoned (zeros made nonzero, theta0 tilted) -> parity + sim modes incl. the control run (19) ---
+PASS: R9 red pattern exact
+--- R10: re-run gradings corrupted (dt x1.02, zeta/t-half x1.03, fields carried) -> the 13 graded T3 comparisons, NUMERIC arm ---
+PASS: R10 red pattern exact
+--- R11: the Td slot fed by period_peaks -> k-pins + accessor-refused Td rows incl. ctl (9) ---
+PASS: R11 red pattern exact
+--- R12: the Tp slot fed by period_dft -> n-pins + accessor-refused Tp rows incl. ctl (9) ---
+PASS: R12 red pattern exact
+--- R13: the zeta slot fed by zeta_envelope -> nr-pins + accessor-refused z rows incl. ctl (9) ---
+PASS: R13 red pattern exact
+--- R14: t_half result x1.05 at the true call site -> exactly the 4 aperiodic rows ---
+PASS: R14 red pattern exact
+--- R15: every check_below/check_relabs value displaced 1.1x its own executed tolerance -> the 6 T1 + 11 plantable T0 checks (17) ---
+PASS: R15 red pattern exact (round-1 review: check_below's executed tolerance was widenable x1e6 with every suite green; this pins each comparator at its own scale — rung-0's P15/P17 class inherited)
+--- R17: the generator BODY corrupted (a1 nudged 1.1e-9, contaminant dropped, one sample short) -> exactly the 12 wiring identities ---
+PASS: R17 red pattern exact (round-4 review: the ROW token pins the PRINT, not the USE — a body-level decontamination survived; the gen.s0/s1/len identities see the body)
+--- R18: aileron reversed and geared x2, rudder yaw reversed -> exactly the 3 control-wiring pins ---
+PASS: R18 red pattern exact (round-5 review shipped reversed 1000x-geared controls through every suite: no graded run deflected a surface; the doublet run + sign/amplitude pins see the wiring, the x1.5 gain row measures the scaling reaching the dynamics)
+--- R19: the ctl run's grading dt alone dilated x1.02 -> exactly the 2 ctl period rows ---
+PASS: R19 red pattern exact (round-6 review rewired the ctl period rows to the mode-pure run's results; this is the plant that separates the two runs, so a rewired row goes green here and the count breaks)
+--- R20: the M2X.drs grading alone corrupted -> exactly the 3 drs rows ---
+PASS: R20 red pattern exact (round-7 review fed the drs rows from the agreeing single-mode grading; this separates the pair)
+--- R21: the dt-rerun gradings alone corrupted -> exactly the 5 T3.dt rows ---
+PASS: R21 red pattern exact (round-7: a T3 row fed the wrong rerun's agreeing grading survived every symmetric plant; self-compares are r10's, cross-rerun swaps are this plant's)
+--- R22: the amp rerun's arguments forced to base -> exactly the 3 amp gain rows ---
+PASS: R22 red pattern exact (round 8's run-USE class: the gain rows pin that the halved amplitude reaches the dynamics)
+--- R16: every check_rel value displaced 1.1x its own executed rel arm, direction of the honest discrepancy -> all 34 tolerance rows ---
+PASS: R16 red pattern exact (round-2 review: check_rel — the third comparator — had no displacement plant; a single-site x10 executed widening survived every suite)
+--- manifest: identity + full red-set coverage + class vocabulary ---
+PASS: all five manifest-enforcement arms rejected an in-class planted fault
+PASS: manifest identity holds; all plantable checks proven able to fail
+PASS: all 22 rung-2 plants flip exactly their declared checks

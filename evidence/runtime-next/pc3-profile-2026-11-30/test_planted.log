@@ -1,0 +1,40 @@
+--- P1: Cma sign flip -> full longitudinal chain red (15), rest green ---
+PASS: P1 red pattern exact
+--- P2: lateral quartic c1 +1% -> only solver-alone lateral red (3) ---
+PASS: P2 red pattern exact
+--- P3: solver gutted -> every root-dependent check red (40), L1-L3 + unit green ---
+PASS: P3 red pattern exact
+--- P6: Mwdot folding dropped -> longitudinal A/quartic/roots red (12), L1 + lat green ---
+PASS: P6 red pattern exact
+--- P4: generator time-dilated +5% -> all period + t_half checks red (42, incl. minspans through the refusal arm: the dilated window drops below 3 extrema), damping green ---
+PASS: P4 red pattern exact
+--- P5: damping estimate replaced by constant 0.05 -> all zeta checks red (19) ---
+PASS: P5 red pattern exact
+--- P7: refusal results forced to ok=1 -> all 13 M3 checks red, rest green ---
+PASS: P7 red pattern exact
+--- P8: every input poisoned -> every data-derived check red (136), structural + pub-literal green ---
+PASS: P8 red pattern exact
+--- P9: solver roots nudged 3e-8 -> exactly the 12 exact-arm checks red ---
+PASS: P9 red pattern exact
+--- P10: every DFT result forced into a refusal -> the 18 dft checks red via the refusal arm ---
+PASS: P10 red pattern exact
+--- P13: time dilation x1.0011 (~1.1x the 0.1% arm) -> exactly the 18 peaks checks red ---
+PASS: P13 red pattern exact
+--- P14: zeta inflated x1.0055 (~1.1x the 0.5% arm) -> exactly the 18 logdec checks red ---
+PASS: P14 red pattern exact
+--- P15: unit inputs x(1+1.1e-9) (~1.1x the 1e-9 arm) -> the 51 tight-arm checks red ---
+PASS: P15 red pattern exact
+--- P17: check_abs values displaced 1.1x their site tolerance -> the 24 nonzero-abs-arm checks red ---
+PASS: P17 red pattern exact
+--- P18: check_pub values displaced 1.1x the effective bound -> all 81 published-chain checks red ---
+PASS: P18 red pattern exact
+--- P16: M0.gen checked value x(1+1.1e-9) (~1.1x its 1e-9 arm) -> all 51 wiring checks red ---
+PASS: P16 red pattern exact
+--- P12: generator phase+dc zeroed -> the 20 nonzero-wiring M0.gen/M0.gen1 checks red ---
+PASS: P12 red pattern exact
+--- P11: expect() fed two deliberately-wrong pairs -> both must FAIL ---
+PASS: P11 red pattern exact
+--- manifest: identity + full red-set coverage + class vocabulary ---
+PASS: all manifest-enforcement arms rejected an in-class planted fault
+PASS: manifest identity holds; all plantable checks proven able to fail
+PASS: all 18 plants flip exactly their declared checks

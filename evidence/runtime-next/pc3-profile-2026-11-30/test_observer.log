@@ -1,0 +1,7 @@
+--- observer_check (O) ---
+PASS: 11/11 observer checks green
+--- O1: replay frozen at first sample -> the 10 motion-expecting checks red ---
+PASS: O1 red pattern exact
+--- O2: replay replaced by a large alternation -> the 5 non-oscillating pins red ---
+PASS: O2 red pattern exact
+PASS: observer layer graded; both plants flip exactly their declared checks

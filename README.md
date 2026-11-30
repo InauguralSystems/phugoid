@@ -73,17 +73,20 @@ a closed-loop autopilot, with the observer as its supervisory layer:
   characteristic scale. They are excluded from physics-graded verdict
   claims. See [ORACLE.md](ORACLE.md) for physical variation results.
 - **`tests/ap_profile.eigs`** — the observer's READ path, which no
-  consumer had put under load. The whole read-bearing program costs
-  1.75–2.50× the write-only one on this shape; for a program that reads
-  verdicts at all, ~75% of the observer cost is the reads themselves and
-  ~25% is per-assignment write bookkeeping the reads keep armed. And the rung's second upstream find:
-  EigenScript#915's write-path gate arms **per interpreter state** and
-  monotonically, so one verdict read anywhere in a program — in a function
+  consumer had put under load. On phase2-consumers-3 / eeaa3d12 the gate
+  checks paired costs and actual retained numeric histories; see
+  [the current contract and measurements](ORACLE.md#pc3-profile-contract-2026-11-30).
+  Numeric history survives `unobserved:` and scalar entropy is no longer
+  computed. **HISTORICAL v0.41.0 / 301026d:** the read-bearing program
+  cost 1.75–2.50× the write-only one, with a ~75% read / ~25% write
+  attribution. That split does not describe the current numeric path.
+  The rung's second upstream find remains: EigenScript#915's gate arms
+  **per interpreter state** and monotonically. One read — in a function
   that is never called, in a different file, or as a bare string constant
-  — arms bookkeeping for every assignment in every module (+43–48% measured on dead
-  code across three independent reproductions; GAPS.md G7,
-  EigenScript#1046). It cannot help an autopilot
-  by construction.
+  — arms bookkeeping for every assignment in every module. The historical
+  v0.41.0 / 301026d dead-code penalty was +43–48% across three independent
+  reproductions (GAPS.md G7, EigenScript#1046); the current cost ledger
+  supersedes that attribution.
 
 Rung 2 (shipped 2026-08-24) is the lateral model — three timescales and
 the level-set stress:

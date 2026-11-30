@@ -1,0 +1,27 @@
+C6: (0.243s - 0.169s) / (120000 x 5 assignments) = 0.123 us per observed write
+PASS archive P2.banked: all six sweep rows match ORACLE's published table
+PASS archive P2.slope: observer marginal cost is 45.0 µs/aircraft-frame (fit of ceiling−floor, not floor)
+PASS archive P2.floorfit: the floor arm still fits 0.27231 N — the number ORACLE must NOT use for the observer verdict
+PASS archive P2.obsfit: the observer arm fits 0.13499 N -0.10485 with R²=0.99751 — and round 45: this sentence used to say a fit this good is what makes the +26% drift a DRIFT rather than the fit being wrong, which inverts its own logic. The better the straight line, the LESS of the drift it supports; R² this high is evidence the arm is close to linear, and the superlinearity such as it is lives in the residual structure, not in the fit. The exponent check above is the statistic that speaks to clause 1
+PASS archive P2.exponent: the observer arm scales as N^1.067 against the floor's N^0.979 — superlinear, and more so than the floor
+PASS archive P2.c6miss: measured slope 45.0 µs vs C6-derived 18.4 µs = 2.45x — clause 2 of P2's refutation FIRES
+PASS archive P2.published: ORACLE's slope bullet states the whole chain this gate computes (45.0 µs / 0.123 µs / 18.4 µs / 2.45×)
+PASS archive P2.published: every site stating 'µs per aircraft-frame' carries 45.0
+PASS archive P2.published: every site stating 'µs per observed scalar write' carries 0.123
+PASS archive P2.c6inputs: C6_HI/C6_LO match ORACLE's rung-3 measurement line
+PASS archive P2.superlinear: observer per-aircraft cost drifts 26% from N=8 to N=32 — clause 1 of P2's refutation FIRES
+PASS archive P2.drift: the observer arm drifts 26% against the floor's 10% — the arm ORACLE fitted understates it by >=2x
+PASS archive P1.word: all 2 verdict site(s) say CONFIRMED adjacent to the lead
+PASS archive P2.word: all 1 verdict site(s) say REFUTED adjacent to the lead
+PASS archive P3.word: all 2 verdict site(s) say CONFIRMED adjacent to the lead
+PASS archive P4.word: all 1 verdict site(s) say CONFIRMED adjacent to the lead
+PASS archive P4cond.word: all 1 verdict site(s) say VACUOUS adjacent to the lead
+PASS archive P1.banked: ORACLE publishes the read share as a RANGE over interleaved replicates, not a spliced triple
+PASS archive P1.verdict: ORACLE states which half of P1's mechanism resolves
+PASS archive P1.premise: the retracted impossibility argument stays retracted
+PASS archive P1.producer: the false 'no committed producer' justification is gone
+PASS archive P1.reproduce: the unreproducible +29.8% figure is retracted
+PASS archive P1.item8: P1's registered condition is recorded as defective (exit gate item 8)
+PASS plant p1: clause 2 stops firing (1.22x)
+PASS plant p2: clause 1 stops firing (1%)
+PASS: ARCHIVE ONLY: historical P2 arithmetic/real table mutations and P1 verdict text agree; no fresh current-runtime scientific claim

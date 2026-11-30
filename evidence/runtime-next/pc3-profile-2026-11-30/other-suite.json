@@ -1,0 +1,105 @@
+{
+  "runs": [
+    {
+      "script": "test_ap.sh",
+      "rc": 0,
+      "seconds": 10.621255807986017
+    },
+    {
+      "script": "test_ap_planted.sh",
+      "rc": 0,
+      "seconds": 244.9571517840377
+    },
+    {
+      "script": "test_comparator.sh",
+      "rc": 0,
+      "seconds": 0.06944363296497613
+    },
+    {
+      "script": "test_latsim.sh",
+      "rc": 0,
+      "seconds": 2.6315479370532557
+    },
+    {
+      "script": "test_latsim_planted.sh",
+      "rc": 0,
+      "seconds": 59.87858326395508
+    },
+    {
+      "script": "test_lint.sh",
+      "rc": 0,
+      "seconds": 1.0244997490081005
+    },
+    {
+      "script": "test_measure.sh",
+      "rc": 0,
+      "seconds": 5.091017747996375
+    },
+    {
+      "script": "test_modes.sh",
+      "rc": 0,
+      "seconds": 0.11886737297754735
+    },
+    {
+      "script": "test_observer.sh",
+      "rc": 0,
+      "seconds": 2.477782822039444
+    },
+    {
+      "script": "test_observer_lat.sh",
+      "rc": 0,
+      "seconds": 2.1806533120106906
+    },
+    {
+      "script": "test_planted.sh",
+      "rc": 0,
+      "seconds": 49.331363518955186
+    },
+    {
+      "script": "test_sim.sh",
+      "rc": 0,
+      "seconds": 3.638168038043659
+    },
+    {
+      "script": "test_sim_planted.sh",
+      "rc": 0,
+      "seconds": 81.9932984560146
+    },
+    {
+      "script": "test_suite_runner.sh",
+      "rc": 0,
+      "seconds": 3.8489704899839126
+    },
+    {
+      "script": "test_swarm.sh",
+      "rc": 0,
+      "seconds": 158.48634602996754
+    },
+    {
+      "script": "test_swarm_p3_planted.sh",
+      "rc": 0,
+      "seconds": 192.49978908599587
+    },
+    {
+      "script": "test_swarm_planted.sh",
+      "rc": 0,
+      "seconds": 508.0000098599703
+    },
+    {
+      "script": "test_trim_converged.sh",
+      "rc": 0,
+      "seconds": 11.284660663979594
+    },
+    {
+      "script": "test_trim_planted.sh",
+      "rc": 0,
+      "seconds": 5.501209570036735
+    },
+    {
+      "script": "test_verdicts.sh",
+      "rc": 0,
+      "seconds": 1.2293974880012684
+    }
+  ],
+  "complete": true
+}

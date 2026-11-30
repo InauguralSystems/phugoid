@@ -1126,7 +1126,9 @@ cadences `C5.sp.{c010,c020,c040,c102}` (round 18: this enumeration was written a
   and that is now stated rather than left to look like a USE witness. This is the repack class round 3 closed for `C5.p4`'s onset and
   round 4 for `C4.ph`'s horizon, never applied to the one stream that IS
   the result.
-- **C6 — read-path profile (a RATIO gate, not an absolute budget):** the shipped gate asserts
+- **C6 — read-path profile (a RATIO gate, not an absolute budget):**
+  **HISTORICAL v0.41.0 / 301026d**; the current PC3 contract is below.
+  The then-shipped gate asserted
   three ratio FLOORS — read/write, write/floor, and (since round 10)
   write/noread — plus a CEILING on write/floor (3.0). No µs/read and no
   µs/frame is asserted anywhere; the absolutes below are context, not
@@ -3680,7 +3682,8 @@ channel; freezing qobs preserves integration but loses its sample window.
 Both new faults must be rejected, at every ladder N, and removing their
 named guard must expose the lost enforcement.
 
-Four legacy required-red controls remain mandatory red DECISIONs:
+**HISTORICAL phase2-consumers-1 / b9881574 (superseded by the PC3 profile
+contract below):** Four legacy required-red controls remain mandatory red DECISIONs:
 qobs-elided at N1/4/16 and qobs/predicate gutting at N1. Numeric history
 survives unobserved, and the N1 nominal query hits are already zero, so
 these controls no longer remove the work the old checker required. They
@@ -3693,3 +3696,82 @@ No cost bound or historical cost figure is changed or adopted as a new bar.
 Each moved expectation’s reason is beside it in the tests; the derivations
 behind the counts and the red sets are in `evidence/runtime-next/`
 (`regrade-2026-11-19.md` says which file holds which).
+
+## PC3 profile contract (2026-11-30)
+
+Runtime under test: **phase2-consumers-3 / eeaa3d12**. Baseline:
+**phase2-consumers-2 / f9f3e49b**, rebuilt from a source archive with the
+same release flags, without copying a binary or altering an existing
+runtime checkout. Both original failures reproduce on the baseline:
+C6 exits 1 at write/floor; stored-work exits 2 with the same four
+DECISIONs. The old pin's GitHub run 44830918275 is also failed; its
+log download returned no content, so the failing CI checks are unverified.
+
+The cause predates both pins: phase2 **d510499771060246cadcbf15561d4f967bb04caf**
+(squashed onto main by **f685b613 / #1758**) routes numeric assignments to
+`observer_slot_record_num`. Observed updates add age/alias maintenance;
+elided updates call the same recorder. Neither computes scalar entropy.
+Numeric samples, steps and running-best state survive `unobserved:`;
+non-numeric entropy/equality work can still be elided. The relevant
+observer functions are byte-identical across f9f3e49b→eeaa3d12. No semantic
+regression or within-interval timing cause was established, so no runtime
+regression repro is claimed. G7's state-wide gate remains open as a gap.
+
+Seven counterbalanced, adjacent pairs per comparison, no concurrent local
+heavy job; preflight `uptime` load1 <1.5. Raw outputs/timestamps, runtime
+hashes and commands are retained in `evidence/runtime-next/pc3-profile-2026-11-30/`;
+the complete tables and method are in the sibling `.md` report. IQRs use
+inclusive quartiles. This box remains noisy after a quiet preflight:
+unchanged write/write on PC3 has median 1.0339 and IQR .0549 (PC2 .3244);
+swarm N16 floor/floor has median 1.0186 and IQR .0646. Differences inside
+these floors are unresolved, not evidence of zero work or a speedup.
+
+| PC3 comparison | Paired median | IQR | Current requirement |
+|---|---:|---:|---|
+| AP read/write | 1.7001 | .4279 | unchanged >1.5 |
+| AP write/floor | 1.0106 | .1199 | [.70,1.50] integrity band; old >1.15 is HISTORICAL v0.41.0/301026d |
+| AP write/noread | 1.3031 | .1708 | unchanged >1.15 |
+| AP forced write/noread | .9875 | .2952 | attribution control, not a new bound |
+| swarm ceiling/floor N1/4/16 | 1.1586 / 1.1112 / 1.0658 | .0421 / .0215 / .0589 | unchanged <1.90 each |
+| swarm disciplined/floor N1/4/16 | .9645 / 1.0084 / 1.0088 | .0396 / .1153 / .1410 | unchanged [.90,1.10] each |
+| swarm unarmed/floor N1/4/16 | .7942 / .8456 / .8406 | .0807 / .0615 / .0509 | unchanged <=1.10 each; .90 minimum already retired |
+
+The new AP W/F band clears its measured median by .3106 below and .4894
+above (>2.5 and >4 measured IQRs); its real work is checked separately.
+The retained 3.0 ceiling is unchanged. Equality is valid for numeric
+history, so the old “observed writes must cost >15% more” requirement
+and ~75%/25% entropy attribution are superseded, not fitted to another
+positive slowdown. Old comparator plants remain archival checks. New
+band controls reject .50 and 2.00 and accept 1.00. The unchanged >1.5 and
+>1.15 bounds are not newly justified at precision finer than this noise;
+the three full acceptance repetitions are separate holdout runs.
+
+AP's untimed checker derives hooks from the actual pinned write/floor
+functions. All five bindings must retain the same complete numeric
+signals, and the 11 values are checked against the independently computed
+generator/counter. Holding q constant must fail by name in BOTH arms.
+Timed workloads are unchanged; only their comments move. Asserted AP
+ratios now use five adjacent AB/BA pairs instead of separate medians.
+
+Swarm retains every original execution. The three qobs-elided controls
+wrap numeric assignment without removing numeric work or predicates;
+they now require equality of all retained numeric values/relative/raw
+steps/exact flags/best/since with the ordinary ceiling. Frozen qobs and
+boxed V remain mandatory red at every ladder N; integration-elision,
+partial-observed and above-N1 missing-query faults remain mandatory red.
+The original N1 gutting is retained as a HISTORICAL zero-hit blind spot;
+the EXACT SAME mutation additionally must fail `semantic.query` on the
+positive N1 companion, on VM and JIT, with all 150 physical rows unchanged.
+Removing the named guard must accept that same retained output. This is
+**55 executions, 17 required-red controls, 3 equality controls and 1
+historical blind-spot execution**. All costs and digests keep their old
+bars. The unarmed program lacks the armed floor's numeric history, so its
+.79–.85 ratios do not imply lost required work.
+
+Local PC3 acceptance: AP **3/3**, swarm **3/3 successful runs**, all six
+preflight loads <1.5 and gated input hashes unchanged. One additional
+swarm attempt failed at D/F N1=.7828 after load rose above 4; its failure
+is retained, and the unchanged retry used load <.75 for 60 seconds. All
+remaining **20/20** scripts passed serially (all 22 script families
+covered). Full commands/result lines, spreads and limitations are in the
+evidence report above. No hosted/ASan or second-machine validation is claimed.

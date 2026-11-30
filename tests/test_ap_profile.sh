@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
-# Rung-3 C6: the observer READ-path profile (ORACLE.md).
+# Rung-3 C6: current numeric read/write profile (ORACLE.md PC3 regrade).
+# Numeric observed and unobserved writes share the value recorder after
+# d5104997 (already in PC2 f9f3e49b; main squash f685b613). Neither computes
+# numeric entropy. Stored histories witness work; paired ratios witness cost.
+# HISTORICAL v0.41.0/301026d attribution follows, not a current cost split.
 #
 # Claim under test: on the autopilot shape the observer's cost is
 # dominated by the READ path (verdict polling), not the WRITE path
@@ -64,6 +68,29 @@ med_file() {  # median of 5 for a single-variant file
         awk -v a="$t0" -v b="$t1" 'BEGIN{ printf "%.3f\n", (b-a)/1000000000 }'
     done | sort -n | sed -n 3p
 }
+# Median of five adjacent pairs, alternating AB/BA. Raw seven-pair/A/A
+# calibration is in evidence/runtime-next/pc3-profile-2026-11-30.md.
+paired_ratio() {
+    local a="$1" b="$2" driver="${3:-tests/ap_profile.eigs}" tf t0 t1 av bv rep arm
+    tf=$(mktemp)
+    for rep in 1 2 3 4 5; do
+        local order="$a $b"
+        [ $((rep % 2)) -ne 0 ] || order="$b $a"
+        for arm in $order; do
+            t0=$(date +%s%N)
+            if [ "$arm" = noread ]; then
+                "$EIGS" tests/ap_profile_noread.eigs >/dev/null 2>&1 || { rm -f "$tf"; return 1; }
+            else
+                "$EIGS" "$driver" "$arm" >/dev/null 2>&1 || { rm -f "$tf"; return 1; }
+            fi
+            t1=$(date +%s%N)
+            if [ "$arm" = "$a" ]; then av=$((t1-t0)); else bv=$((t1-t0)); fi
+        done
+        awk -v a="$av" -v b="$bv" 'BEGIN{if(b<=0)exit 1; printf "%.4f\n",a/b}' >> "$tf" || { rm -f "$tf"; return 1; }
+    done
+    sort -n "$tf" | sed -n 3p
+    rm -f "$tf"
+}
 expect_out_file() {
     got=$("$EIGS" "$1" $2)
     [ "$got" = "$3" ] || { echo "FAIL: $1 did not execute its declared work"; echo "  expected: $3"; echo "  got:      $got"; exit 1; }
@@ -76,6 +103,12 @@ expect_out_file() {
 # validates it must share the constant.
 RW_BOUND=1.5
 WF_BOUND=1.15
+# HISTORICAL >1.15 remains reported with its comparator plant. Current
+# seven-pair W/F median=1.0106, IQR=.1199. [.70,1.50] clears that median by
+# .3106/.4894 (>2.5/>4 IQR). Numeric bookkeeping is present on BOTH sides;
+# an entropy cost split is not identifiable from this difference.
+WF_LO=0.70
+WF_HI=1.50
 # A CEILING on write/floor, added at round 8. The read/write ratio
 # deliberately has none (load INFLATES it -- 3.38 measured on unmutated
 # code), but load DEFLATES write/floor (0.98 measured at round 7), so a
@@ -111,6 +144,8 @@ WA_BOUND=1.15
 [ "$WA_BOUND" = "1.15" ] || { echo "FAIL: WA_BOUND is $WA_BOUND, declared 1.15 — a widened bound must be re-justified in ORACLE.md, not edited in place"; exit 1; }
 [ "$WF_CEIL" = "3.0" ]   || { echo "FAIL: WF_CEIL is $WF_CEIL, declared 3.0 — a widened bound must be re-justified in ORACLE.md, not edited in place"; exit 1; }
 [ "$WF_BOUND" = "1.15" ] || { echo "FAIL: WF_BOUND is $WF_BOUND, declared 1.15 — a widened bound must be re-justified in ORACLE.md, not edited in place"; exit 1; }
+[ "$WF_LO $WF_HI" = "0.70 1.50" ] || { echo "FAIL: current W/F band changed; re-measure and justify in ORACLE.md"; exit 1; }
+in_band() { awk -v x="$1" -v lo="$2" -v hi="$3" 'BEGIN{exit !(x>=lo && x<=hi)}'; }
 
 # below_ceiling <value> <ceiling> -> 0 if value < ceiling. Shared by the
 # real check and its planted fault: round 4's rule is that a gate and the
@@ -214,37 +249,61 @@ expect_out_file tests/ap_profile_noread.eigs "" "noread 120000"
 expect_out read  "read 76552 480000"
 expect_out write "write 120000"
 expect_out floor "floor 120000"
+python3 tests/ap_work_check.py
 R=$(med read); W=$(med write); F=$(med floor); NR=$(med_file tests/ap_profile_noread.eigs)
 echo "read=${R}s  write=${W}s  floor=${F}s  (120k frames, median of 5)"
-RATIO=$(awk -v r="$R" -v w="$W" 'BEGIN{ if (w<=0) w=0.001; printf "%.2f", r/w }')
+RATIO=$(paired_ratio read write)
 echo "read/write ratio = ${RATIO}  (bound: > ${RW_BOUND})"
 check_ratio read/write "$RATIO" "$RW_BOUND" || {
     echo "FAIL: the read path no longer dominates (ratio ${RATIO} <= ${RW_BOUND})."
     echo "      If reads were made O(1) this is EXPECTED — re-measure, update"
     echo "      ORACLE.md's C6 numbers, and re-justify the bound."
     exit 1; }
-echo "PASS: the read-bearing program costs ${RATIO}x the write-only one — #915's write-path gate cannot help this shape (for a verdict-reading program: reads-direct ~75%, observed-write bookkeeping ~25% — see GAPS G7)"
+echo "PASS: the read-bearing program costs ${RATIO}x the write-only one (paired); no entropy read/write split inferred"
 
-# The observed WRITE path must cost something too, or `floor` is a number
-# nobody reads and the "78% reads / 22% writes" split is unsupported.
-WF=$(awk -v w="$W" -v f="$F" 'BEGIN{ if (f<=0) f=0.001; printf "%.2f", w/f }')
-echo "write/floor ratio = ${WF}  (bound: > ${WF_BOUND})"
-# Round-7 review measured write/floor = 0.98 on UNMUTATED code while
-# tests/test_ap_planted.sh ran concurrently — one observation, not
-# reproducible with CPU spinners, but enough to show this ratio can be
-# deflated toward 1.0 by load the same way read/write is inflated by it
-# (3.38 measured). A fault is deterministic and a loaded runner is not, so
-# a first failure re-measures once and the SECOND reading decides. Both
-# planted faults below are verified to still red through this path.
-if ! check_ratio write/floor "$WF" "$WF_BOUND"; then
-    echo "NOTE: write/floor ${WF} <= ${WF_BOUND} on the first reading — re-measuring once (a loaded runner deflates this ratio; a real regression will not)"
-    W=$(med write); F=$(med floor)
-    WF=$(awk -v w="$W" -v f="$F" 'BEGIN{ if (f<=0) f=0.001; printf "%.2f", w/f }')
-    echo "write/floor ratio = ${WF}  (re-measured, decisive)"
-    check_ratio write/floor "$WF" "$WF_BOUND" || { echo "FAIL: observed writes now cost no more than the unobserved floor (${WF} on both readings) — re-measure and re-justify the read/write attribution"; exit 1; }
-fi
+# Numeric work is present on both sides; the historical entropy split is
+# superseded. The independent actual-source checker above witnesses samples.
+WF=$(paired_ratio write floor)
+echo "write/floor ratio = ${WF}  (current integrity band: ${WF_LO}..${WF_HI})"
+# R31 deliberately removed scalar entropy cost; equality is not a fault.
+# Retain the previous policy's verdict explicitly, naming its runtime epoch.
+if check_ratio historical "$WF" "$WF_BOUND"; then old_wf=SUPPORTED; else old_wf=REFUTED; fi
+echo "HISTORICAL v0.41.0/301026d write/floor >${WF_BOUND}: $old_wf on current runtime; retired entropy-overhead requirement"
+in_band "$WF" "$WF_LO" "$WF_HI" || { echo "FAIL: paired write/floor $WF outside [$WF_LO,$WF_HI]"; exit 1; }
 below_ceiling "$WF" "$WF_CEIL" || { echo "FAIL: write/floor is ${WF}, above the ${WF_CEIL} ceiling — either the unobserved floor collapsed or the write path inflated; both read identically here and both are measurement faults, not speedups"; exit 1; }
-echo "PASS: observed write path costs ${WF}x the unobserved floor"
+echo "PASS: write/floor in measured integrity band; both arms retain numeric work"
+for plant in 0.50 2.00; do
+    in_band "$plant" "$WF_LO" "$WF_HI" && { echo "FAIL: current W/F band accepted planted ratio $plant"; exit 1; }
+done
+in_band 1.00 "$WF_LO" "$WF_HI" || { echo "FAIL: numeric-retention band rejected equality"; exit 1; }
+echo "PASS: current W/F band rejects .50 and 2.00; accepts 1.00"
+# Actual-work controls through the SAME paired estimator and comparator.
+# Reduce only one call's frame budget 100x; source identity and exact
+# self-reports establish the mutation before its timing carries a verdict.
+CP_TMP=$(mktemp -d); trap 'rm -rf "$CP_TMP"' EXIT
+python3 - "$CP_TMP" <<'PY'
+from pathlib import Path
+import sys
+src = Path('tests/ap_profile.eigs').read_text()
+for arm in ('write', 'floor'):
+    needle = f'    run_{arm} of (N)\n'
+    assert src.count(needle) == 1, 'cost plant must apply exactly once'
+    Path(sys.argv[1], arm + '.eigs').write_text(src.replace(needle, f'    run_{arm} of (N / 100)\n'))
+PY
+for arm in write floor; do
+    expect_out_file "$CP_TMP/$arm.eigs" "$arm" "$arm 1200"
+    other=write; [ "$arm" != write ] || other=floor
+    expect_out_file "$CP_TMP/$arm.eigs" "$other" "$other 120000"
+    actual=$(paired_ratio write floor "$CP_TMP/$arm.eigs")
+    in_band "$actual" "$WF_LO" "$WF_HI" && { echo "FAIL: W/F band accepted actual reduced-$arm work at $actual"; exit 1; }
+    if [ "$arm" = write ]; then
+        awk -v x="$actual" -v lo="$WF_LO" 'BEGIN{exit !(x<lo)}' || { echo "FAIL: reduced write did not fail low: $actual"; exit 1; }
+    else
+        awk -v x="$actual" -v hi="$WF_HI" 'BEGIN{exit !(x>hi)}' || { echo "FAIL: reduced floor did not fail high: $actual"; exit 1; }
+    fi
+    echo "PASS: current W/F band rejects REAL reduced-$arm work at $actual"
+done
+rm -rf "$CP_TMP"; trap - EXIT
 
 # PLANTED FAULT for this gate (rungs 0-2 refuse to ship a gate never shown
 # able to fail). Feed the bound a ratio built from the write variant on
@@ -264,7 +323,7 @@ PLANTED2=$(awk -v w="$W" -v f="$W" 'BEGIN{ printf "%.2f", w/f }')
 if check_ratio planted2 "$PLANTED2" "$WF_BOUND"; then
     echo "FAIL: the C6 write/floor bound accepted a planted ratio of ${PLANTED2} — that bound cannot fail"; exit 1
 fi
-echo "PASS: C6 write/floor planted fault rejected (ratio ${PLANTED2} <= ${WF_BOUND})"
+echo "PASS: HISTORICAL C6 write/floor comparator plant rejected (ratio ${PLANTED2} <= ${WF_BOUND}; equality is valid under R31)"
 
 # ...and the CEILING gets one too. Round 9: it shipped as the only arm in
 # this file with no planted fault, in a script whose own rule is that a
@@ -280,7 +339,7 @@ fi
 echo "PASS: C6 write/floor ceiling planted fault rejected (ratio ${PLANTED3} >= ${WF_CEIL})"
 
 # The arming penalty, and the attribution it corrects.
-WA=$(awk -v w="$W" -v n="$NR" 'BEGIN{ if (n<=0) n=0.001; printf "%.2f", w/n }')
+WA=$(paired_ratio write noread)
 NF_=$(awk -v n="$NR" -v f="$F" 'BEGIN{ if (f<=0) f=0.001; printf "%.2f", n/f }')
 echo "noread=${NR}s   write/noread = ${WA}  (bound: > ${WA_BOUND})   noread/floor = ${NF_}"
 # Same treatment write/floor gets: this pair is the noisiest in the gate
@@ -290,8 +349,7 @@ echo "noread=${NR}s   write/noread = ${WA}  (bound: > ${WA_BOUND})   noread/floo
 # through both.
 if ! check_ratio write/noread "$WA" "$WA_BOUND"; then
     echo "NOTE: write/noread ${WA} <= ${WA_BOUND} on the first reading — re-measuring once"
-    W=$(med write); NR=$(med_file tests/ap_profile_noread.eigs)
-    WA=$(awk -v w="$W" -v n="$NR" 'BEGIN{ if (n<=0) n=0.001; printf "%.2f", w/n }')
+    WA=$(paired_ratio write noread)
     echo "write/noread = ${WA}  (re-measured, decisive)"
     check_ratio write/noread "$WA" "$WA_BOUND" || {
         echo "FAIL: an observed write in a read-bearing module now costs no more"
@@ -301,7 +359,7 @@ if ! check_ratio write/noread "$WA" "$WA_BOUND"; then
         echo "      stopped being read-free."
         exit 1; }
 fi
-echo "PASS: C6 per-state arming penalty present at ${WA}x (G7) — the write cost C6 attributes to writes is mostly this"
+echo "PASS: C6 armed/unarmed numeric-write ratio ${WA}x (G7 still state-wide; no entropy attribution)"
 PLANTED4=$(awk -v w="$W" 'BEGIN{ printf "%.2f", w/w }')
 if check_ratio planted4 "$PLANTED4" "$WA_BOUND"; then
     echo "FAIL: the C6 arming bound accepted a planted ratio of ${PLANTED4} — that bound cannot fail"; exit 1

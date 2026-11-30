@@ -1,0 +1,10 @@
+{
+  "cmd": [
+    "python3",
+    "tests/ap_work_check.py"
+  ],
+  "runtime": "/home/jon/src/wt/es-pc3/src/eigenscript",
+  "uptime_before": "08:18:52 up 5 days, 18:32,  1 user,  load average: 1.37, 1.75, 2.17",
+  "seconds": 1.120363213995006,
+  "rc": 0
+}

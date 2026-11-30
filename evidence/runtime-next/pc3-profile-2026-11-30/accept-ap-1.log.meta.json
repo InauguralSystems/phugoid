@@ -1,0 +1,10 @@
+{
+  "cmd": [
+    "bash",
+    "tests/test_ap_profile.sh"
+  ],
+  "runtime": "/home/jon/src/wt/es-pc3/src/eigenscript",
+  "uptime_before": "08:21:32 up 5 days, 18:35,  1 user,  load average: 1.25, 1.45, 1.98",
+  "seconds": 23.406227138999384,
+  "rc": 0
+}

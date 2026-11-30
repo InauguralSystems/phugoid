@@ -1,0 +1,1935 @@
+{
+  "kind": "swarm",
+  "pairs_per_row": 7,
+  "load_before": [
+    1.15234375,
+    1.9052734375,
+    2.3310546875
+  ],
+  "clock": "monotonic_ns; process wall; no shell witness parsing in interval",
+  "order": "AB on even pairs, BA on odd; old/new reversed on odd pairs",
+  "runtime": {
+    "old": {
+      "path": "/tmp/phugoid-pc3-baseline/src/eigenscript",
+      "sha256": "2a32a3339f9c970e0b040a6b9c2f389b316d146131924e35efecacbaef34de35"
+    },
+    "new": {
+      "path": "/home/jon/src/wt/es-pc3/src/eigenscript",
+      "sha256": "7d80a22b50b04b49f465c7bf5e2b510cb7057f00c20aeccf6a486ee2609d094b"
+    }
+  },
+  "rows": {
+    "new:ceiling/floor:N1:force0": [
+      {
+        "a_s": 0.220011772,
+        "b_s": 0.188572169,
+        "ratio": 1.1867383696416642
+      },
+      {
+        "a_s": 0.217730854,
+        "b_s": 0.194076198,
+        "ratio": 1.1360512287517013
+      },
+      {
+        "a_s": 0.230120717,
+        "b_s": 0.203867213,
+        "ratio": 1.1429487041583652
+      },
+      {
+        "a_s": 0.245024282,
+        "b_s": 0.214243009,
+        "ratio": 1.1586396870303448
+      },
+      {
+        "a_s": 0.242376629,
+        "b_s": 0.205029918,
+        "ratio": 1.20207124548239
+      },
+      {
+        "a_s": 0.222641537,
+        "b_s": 0.218686614,
+        "ratio": 1.019926432697342
+      },
+      {
+        "a_s": 0.221043027,
+        "b_s": 0.190930611,
+        "ratio": 1.176384595110778
+      }
+    ],
+    "new:disciplined/floor:N1:force0": [
+      {
+        "a_s": 0.198665955,
+        "b_s": 0.200568828,
+        "ratio": 0.9894494924418061
+      },
+      {
+        "a_s": 0.190689417,
+        "b_s": 0.19695781,
+        "ratio": 0.964534739953819
+      },
+      {
+        "a_s": 0.213252053,
+        "b_s": 0.461178965,
+        "ratio": 0.43776738427812983
+      },
+      {
+        "a_s": 0.204708301,
+        "b_s": 0.206363059,
+        "ratio": 0.9911107476340536
+      },
+      {
+        "a_s": 0.200664498,
+        "b_s": 0.19560462,
+        "ratio": 1.0288486010805007
+      },
+      {
+        "a_s": 0.193161233,
+        "b_s": 0.202814273,
+        "ratio": 0.947136719337016
+      },
+      {
+        "a_s": 0.209914954,
+        "b_s": 0.219003712,
+        "ratio": 0.9542803642351838
+      }
+    ],
+    "new:unarmed/floor:N1:force0": [
+      {
+        "a_s": 0.155123774,
+        "b_s": 0.19007803,
+        "ratio": 0.7942265093301999
+      },
+      {
+        "a_s": 0.150984301,
+        "b_s": 0.187488648,
+        "ratio": 0.7817746983630602
+      },
+      {
+        "a_s": 0.170630218,
+        "b_s": 0.425331073,
+        "ratio": 0.3712963335120019
+      },
+      {
+        "a_s": 0.153481475,
+        "b_s": 0.197029262,
+        "ratio": 0.7537152681433892
+      },
+      {
+        "a_s": 0.187748518,
+        "b_s": 0.204177744,
+        "ratio": 0.910694880484987
+      },
+      {
+        "a_s": 0.161754427,
+        "b_s": 0.194335221,
+        "ratio": 0.8128882886170884
+      },
+      {
+        "a_s": 0.178856446,
+        "b_s": 0.199666594,
+        "ratio": 0.8840377304772722
+      }
+    ],
+    "new:ceiling/floor:N4:force0": [
+      {
+        "a_s": 0.727045193,
+        "b_s": 0.649631722,
+        "ratio": 1.1229914967958998
+      },
+      {
+        "a_s": 0.728307625,
+        "b_s": 0.645152737,
+        "ratio": 1.1330600961793371
+      },
+      {
+        "a_s": 0.819318073,
+        "b_s": 0.671742125,
+        "ratio": 1.2265061568475049
+      },
+      {
+        "a_s": 0.798277957,
+        "b_s": 0.721610305,
+        "ratio": 1.1093066181164846
+      },
+      {
+        "a_s": 0.79456868,
+        "b_s": 0.717103578,
+        "ratio": 1.1111577842929736
+      },
+      {
+        "a_s": 0.728157686,
+        "b_s": 0.671642543,
+        "ratio": 1.0867552257902309
+      },
+      {
+        "a_s": 0.723295284,
+        "b_s": 0.657165549,
+        "ratio": 1.1038216500620728
+      }
+    ],
+    "new:disciplined/floor:N4:force0": [
+      {
+        "a_s": 0.638479618,
+        "b_s": 0.638572431,
+        "ratio": 0.9998499050802818
+      },
+      {
+        "a_s": 0.659736466,
+        "b_s": 0.65439858,
+        "ratio": 1.0084168802489075
+      },
+      {
+        "a_s": 0.832641437,
+        "b_s": 0.689372645,
+        "ratio": 1.2141017252753004
+      },
+      {
+        "a_s": 0.702861213,
+        "b_s": 0.715952336,
+        "ratio": 0.9811839386885317
+      },
+      {
+        "a_s": 0.710659522,
+        "b_s": 0.68979601,
+        "ratio": 1.031158841474154
+      },
+      {
+        "a_s": 0.757872951,
+        "b_s": 0.645091723,
+        "ratio": 1.1804842345689104
+      },
+      {
+        "a_s": 0.645813751,
+        "b_s": 0.658563068,
+        "ratio": 0.9800277847039388
+      }
+    ],
+    "new:unarmed/floor:N4:force0": [
+      {
+        "a_s": 0.542407864,
+        "b_s": 0.654131982,
+        "ratio": 0.8237571957361931
+      },
+      {
+        "a_s": 0.540706536,
+        "b_s": 0.656722135,
+        "ratio": 0.8177321926815241
+      },
+      {
+        "a_s": 0.559420306,
+        "b_s": 0.657743438,
+        "ratio": 0.8457756296182685
+      },
+      {
+        "a_s": 0.750817537,
+        "b_s": 0.686599953,
+        "ratio": 1.0963664321048177
+      },
+      {
+        "a_s": 0.623360394,
+        "b_s": 0.733465444,
+        "ratio": 0.8456301847302172
+      },
+      {
+        "a_s": 0.567349592,
+        "b_s": 0.747640757,
+        "ratio": 0.7521533679840454
+      },
+      {
+        "a_s": 0.625456698,
+        "b_s": 0.679037859,
+        "ratio": 0.9186719376329339
+      }
+    ],
+    "new:ceiling/floor:N16:force0": [
+      {
+        "a_s": 2.790986366,
+        "b_s": 2.45122054,
+        "ratio": 1.1397632284005803
+      },
+      {
+        "a_s": 2.773616741,
+        "b_s": 2.534432265,
+        "ratio": 1.0951326050215022
+      },
+      {
+        "a_s": 3.2447765,
+        "b_s": 3.045778012,
+        "ratio": 1.0657722825124263
+      },
+      {
+        "a_s": 3.038052821,
+        "b_s": 3.296959543,
+        "ratio": 0.9209867126273491
+      },
+      {
+        "a_s": 3.415485279,
+        "b_s": 2.889038976,
+        "ratio": 1.1835056673201434
+      },
+      {
+        "a_s": 2.834279823,
+        "b_s": 2.666258484,
+        "ratio": 1.0634989740972538
+      },
+      {
+        "a_s": 2.749617762,
+        "b_s": 2.610700377,
+        "ratio": 1.0536259109353414
+      }
+    ],
+    "new:disciplined/floor:N16:force0": [
+      {
+        "a_s": 2.572553169,
+        "b_s": 2.785131398,
+        "ratio": 0.923115984562947
+      },
+      {
+        "a_s": 2.515574565,
+        "b_s": 2.489080756,
+        "ratio": 1.0107311462882969
+      },
+      {
+        "a_s": 2.635842885,
+        "b_s": 2.499459084,
+        "ratio": 1.0550101333763415
+      },
+      {
+        "a_s": 2.740743427,
+        "b_s": 2.716909576,
+        "ratio": 1.0088381570984124
+      },
+      {
+        "a_s": 2.650782206,
+        "b_s": 2.54415376,
+        "ratio": 1.0422467665165882
+      },
+      {
+        "a_s": 2.60651753,
+        "b_s": 3.070889987,
+        "ratio": 0.8477806524257827
+      },
+      {
+        "a_s": 2.49157985,
+        "b_s": 3.335779703,
+        "ratio": 0.7453831379070611
+      }
+    ],
+    "new:unarmed/floor:N16:force0": [
+      {
+        "a_s": 2.19386607,
+        "b_s": 2.786019073,
+        "ratio": 0.7859023988447774
+      },
+      {
+        "a_s": 2.129617831,
+        "b_s": 2.529684439,
+        "ratio": 0.8405775070214584
+      },
+      {
+        "a_s": 2.157451632,
+        "b_s": 2.529840732,
+        "ratio": 0.8516159552830652
+      },
+      {
+        "a_s": 2.308600393,
+        "b_s": 2.726283766,
+        "ratio": 0.8456496495510762
+      },
+      {
+        "a_s": 2.169998458,
+        "b_s": 2.549736284,
+        "ratio": 0.8498778653337901
+      },
+      {
+        "a_s": 2.402862147,
+        "b_s": 3.136280358,
+        "ratio": 0.7646335865548837
+      },
+      {
+        "a_s": 2.084926664,
+        "b_s": 2.576085069,
+        "ratio": 0.8078315771158315
+      }
+    ],
+    "new:floor/floor:N16:force0": [
+      {
+        "a_s": 2.485217093,
+        "b_s": 2.440129376,
+        "ratio": 1.0186319118006175
+      },
+      {
+        "a_s": 2.753193193,
+        "b_s": 2.500319373,
+        "ratio": 1.1019607696053269
+      },
+      {
+        "a_s": 2.467446657,
+        "b_s": 2.825255614,
+        "ratio": 0.8724409308256649
+      },
+      {
+        "a_s": 2.768121387,
+        "b_s": 2.714158224,
+        "ratio": 1.0200312576357733
+      },
+      {
+        "a_s": 2.510126563,
+        "b_s": 2.699590118,
+        "ratio": 0.9292882776396558
+      },
+      {
+        "a_s": 2.491041332,
+        "b_s": 2.45692531,
+        "ratio": 1.0140008261959528
+      },
+      {
+        "a_s": 2.574522368,
+        "b_s": 2.447023264,
+        "ratio": 1.0525376742810315
+      }
+    ]
+  },
+  "runs": [
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498525172519366,
+      "end_ns": 498525195451501,
+      "stdout": "floor 1 1 0 279212764 1 0\nprofiled floor n=1 digest=279212764\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498525195524637,
+      "end_ns": 498525216145338,
+      "stdout": "floor 1 1 0 279212764 1 0\nprofiled floor n=1 digest=279212764\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498525216203883,
+      "end_ns": 498525236414279,
+      "stdout": "floor 1 1 0 279212764 1 0\nprofiled floor n=1 digest=279212764\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498525236447577,
+      "end_ns": 498525257204187,
+      "stdout": "floor 1 1 0 279212764 1 0\nprofiled floor n=1 digest=279212764\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498525257238138,
+      "end_ns": 498525277680028,
+      "stdout": "floor 1 1 0 279212764 1 0\nprofiled floor n=1 digest=279212764\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 1,
+      "force": false,
+      "start_ns": 498525278381013,
+      "end_ns": 498525498392785,
+      "stdout": "ceiling 1 1500 0 279590118 1500 1500\nprofiled ceiling n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498525498425576,
+      "end_ns": 498525686997745,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 1,
+      "force": false,
+      "start_ns": 498525687827480,
+      "end_ns": 498525886493435,
+      "stdout": "disciplined 1 1500 0 279590118 1500 1500\nprofiled disciplined n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498525886527760,
+      "end_ns": 498526087096588,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 1,
+      "force": false,
+      "start_ns": 498526087981230,
+      "end_ns": 498526243105004,
+      "stdout": "unarmed 1 1500 0 279590118 1500 0\nprofiled unarmed n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498526243138188,
+      "end_ns": 498526433216218,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 4,
+      "force": false,
+      "start_ns": 498526434239172,
+      "end_ns": 498527161284365,
+      "stdout": "ceiling 4 1500 5974 1119436234 6000 6000\nprofiled ceiling n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498527161316749,
+      "end_ns": 498527810948471,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 4,
+      "force": false,
+      "start_ns": 498527812137674,
+      "end_ns": 498528450617292,
+      "stdout": "disciplined 4 1500 5974 1119436234 6000 6000\nprofiled disciplined n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498528450649684,
+      "end_ns": 498529089222115,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 4,
+      "force": false,
+      "start_ns": 498529090362198,
+      "end_ns": 498529632770062,
+      "stdout": "unarmed 4 1500 0 1119436234 6000 0\nprofiled unarmed n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498529632801402,
+      "end_ns": 498530286933384,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 16,
+      "force": false,
+      "start_ns": 498530288236801,
+      "end_ns": 498533079223167,
+      "stdout": "ceiling 16 1500 21126 4466955440 24000 24000\nprofiled ceiling n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498533079263987,
+      "end_ns": 498535530484527,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 16,
+      "force": false,
+      "start_ns": 498535531759736,
+      "end_ns": 498538104312905,
+      "stdout": "disciplined 16 1500 21126 4466955440 24000 24000\nprofiled disciplined n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498538104347532,
+      "end_ns": 498540889478930,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 16,
+      "force": false,
+      "start_ns": 498540890816144,
+      "end_ns": 498543084682214,
+      "stdout": "unarmed 16 1500 0 4466955440 24000 0\nprofiled unarmed n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498543084717976,
+      "end_ns": 498545870737049,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498545872217899,
+      "end_ns": 498548357434992,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498548357474426,
+      "end_ns": 498550797603802,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498550799142378,
+      "end_ns": 498550993218576,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 1,
+      "force": false,
+      "start_ns": 498550993253102,
+      "end_ns": 498551210983956,
+      "stdout": "ceiling 1 1500 0 279590118 1500 1500\nprofiled ceiling n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498551212526988,
+      "end_ns": 498551409484798,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 1,
+      "force": false,
+      "start_ns": 498551409522058,
+      "end_ns": 498551600211475,
+      "stdout": "disciplined 1 1500 0 279590118 1500 1500\nprofiled disciplined n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498551601735541,
+      "end_ns": 498551789224189,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 1,
+      "force": false,
+      "start_ns": 498551789257067,
+      "end_ns": 498551940241368,
+      "stdout": "unarmed 1 1500 0 279590118 1500 0\nprofiled unarmed n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498551941816591,
+      "end_ns": 498552586969328,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 4,
+      "force": false,
+      "start_ns": 498552587042957,
+      "end_ns": 498553315350582,
+      "stdout": "ceiling 4 1500 5974 1119436234 6000 6000\nprofiled ceiling n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498553317057526,
+      "end_ns": 498553971456106,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 4,
+      "force": false,
+      "start_ns": 498553971490507,
+      "end_ns": 498554631226973,
+      "stdout": "disciplined 4 1500 5974 1119436234 6000 6000\nprofiled disciplined n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498554634457679,
+      "end_ns": 498555291179814,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 4,
+      "force": false,
+      "start_ns": 498555291228526,
+      "end_ns": 498555831935062,
+      "stdout": "unarmed 4 1500 0 1119436234 6000 0\nprofiled unarmed n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498555833798862,
+      "end_ns": 498558368231127,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 16,
+      "force": false,
+      "start_ns": 498558368266161,
+      "end_ns": 498561141882902,
+      "stdout": "ceiling 16 1500 21126 4466955440 24000 24000\nprofiled ceiling n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498561145130383,
+      "end_ns": 498563634211139,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 16,
+      "force": false,
+      "start_ns": 498563634250873,
+      "end_ns": 498566149825438,
+      "stdout": "disciplined 16 1500 21126 4466955440 24000 24000\nprofiled disciplined n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498566151787789,
+      "end_ns": 498568681472228,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 16,
+      "force": false,
+      "start_ns": 498568681506189,
+      "end_ns": 498570811124020,
+      "stdout": "unarmed 16 1500 0 4466955440 24000 0\nprofiled unarmed n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498570813126816,
+      "end_ns": 498573313446189,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498573313483205,
+      "end_ns": 498576066676398,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 1,
+      "force": false,
+      "start_ns": 498576070954073,
+      "end_ns": 498576301074790,
+      "stdout": "ceiling 1 1500 0 279590118 1500 1500\nprofiled ceiling n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498576301107945,
+      "end_ns": 498576504975158,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 1,
+      "force": false,
+      "start_ns": 498576508290818,
+      "end_ns": 498576721542871,
+      "stdout": "disciplined 1 1500 0 279590118 1500 1500\nprofiled disciplined n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498576721580419,
+      "end_ns": 498577182759384,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 1,
+      "force": false,
+      "start_ns": 498577184950821,
+      "end_ns": 498577355581039,
+      "stdout": "unarmed 1 1500 0 279590118 1500 0\nprofiled unarmed n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498577355654971,
+      "end_ns": 498577780986044,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 4,
+      "force": false,
+      "start_ns": 498577783312738,
+      "end_ns": 498578602630811,
+      "stdout": "ceiling 4 1500 5974 1119436234 6000 6000\nprofiled ceiling n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498578602665664,
+      "end_ns": 498579274407789,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 4,
+      "force": false,
+      "start_ns": 498579311756821,
+      "end_ns": 498580144398258,
+      "stdout": "disciplined 4 1500 5974 1119436234 6000 6000\nprofiled disciplined n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498580144433877,
+      "end_ns": 498580833806522,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 4,
+      "force": false,
+      "start_ns": 498580836113365,
+      "end_ns": 498581395533671,
+      "stdout": "unarmed 4 1500 0 1119436234 6000 0\nprofiled unarmed n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498581395567356,
+      "end_ns": 498582053310794,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 16,
+      "force": false,
+      "start_ns": 498582055704883,
+      "end_ns": 498585300481383,
+      "stdout": "ceiling 16 1500 21126 4466955440 24000 24000\nprofiled ceiling n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498585300514744,
+      "end_ns": 498588346292756,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 16,
+      "force": false,
+      "start_ns": 498588349081714,
+      "end_ns": 498590984924599,
+      "stdout": "disciplined 16 1500 21126 4466955440 24000 24000\nprofiled disciplined n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498590984961998,
+      "end_ns": 498593484421082,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 16,
+      "force": false,
+      "start_ns": 498593486993737,
+      "end_ns": 498595644445369,
+      "stdout": "unarmed 16 1500 0 4466955440 24000 0\nprofiled unarmed n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498595644483326,
+      "end_ns": 498598174324058,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498598176798496,
+      "end_ns": 498600644245153,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498600644282508,
+      "end_ns": 498603469538122,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498603472216046,
+      "end_ns": 498603686459055,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 1,
+      "force": false,
+      "start_ns": 498603686494763,
+      "end_ns": 498603931519045,
+      "stdout": "ceiling 1 1500 0 279590118 1500 1500\nprofiled ceiling n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498603934228236,
+      "end_ns": 498604140591295,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 1,
+      "force": false,
+      "start_ns": 498604140623436,
+      "end_ns": 498604345331737,
+      "stdout": "disciplined 1 1500 0 279590118 1500 1500\nprofiled disciplined n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498604348087281,
+      "end_ns": 498604545116543,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 1,
+      "force": false,
+      "start_ns": 498604545152196,
+      "end_ns": 498604698633671,
+      "stdout": "unarmed 1 1500 0 279590118 1500 0\nprofiled unarmed n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498604701488899,
+      "end_ns": 498605423099204,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 4,
+      "force": false,
+      "start_ns": 498605423135430,
+      "end_ns": 498606221413387,
+      "stdout": "ceiling 4 1500 5974 1119436234 6000 6000\nprofiled ceiling n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498606224427829,
+      "end_ns": 498606940380165,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 4,
+      "force": false,
+      "start_ns": 498606940417129,
+      "end_ns": 498607643278342,
+      "stdout": "disciplined 4 1500 5974 1119436234 6000 6000\nprofiled disciplined n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498607646461015,
+      "end_ns": 498608333060968,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 4,
+      "force": false,
+      "start_ns": 498608333158907,
+      "end_ns": 498609083976444,
+      "stdout": "unarmed 4 1500 0 1119436234 6000 0\nprofiled unarmed n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498609091449577,
+      "end_ns": 498612388409120,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 16,
+      "force": false,
+      "start_ns": 498612388443051,
+      "end_ns": 498615426495872,
+      "stdout": "ceiling 16 1500 21126 4466955440 24000 24000\nprofiled ceiling n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498615429499471,
+      "end_ns": 498618146409047,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 16,
+      "force": false,
+      "start_ns": 498618146443733,
+      "end_ns": 498620887187160,
+      "stdout": "disciplined 16 1500 21126 4466955440 24000 24000\nprofiled disciplined n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498620890222762,
+      "end_ns": 498623616506528,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 16,
+      "force": false,
+      "start_ns": 498623616541293,
+      "end_ns": 498625925141686,
+      "stdout": "unarmed 16 1500 0 4466955440 24000 0\nprofiled unarmed n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498625928272222,
+      "end_ns": 498628642430446,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498628642469177,
+      "end_ns": 498631410590564,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 1,
+      "force": false,
+      "start_ns": 498631414891622,
+      "end_ns": 498631657268251,
+      "stdout": "ceiling 1 1500 0 279590118 1500 1500\nprofiled ceiling n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498631657303941,
+      "end_ns": 498631862333859,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 1,
+      "force": false,
+      "start_ns": 498631865780879,
+      "end_ns": 498632066445377,
+      "stdout": "disciplined 1 1500 0 279590118 1500 1500\nprofiled disciplined n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498632066480366,
+      "end_ns": 498632262084986,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 1,
+      "force": false,
+      "start_ns": 498632265407493,
+      "end_ns": 498632453156011,
+      "stdout": "unarmed 1 1500 0 279590118 1500 0\nprofiled unarmed n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498632453191099,
+      "end_ns": 498632657368843,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 4,
+      "force": false,
+      "start_ns": 498632660822790,
+      "end_ns": 498633455391470,
+      "stdout": "ceiling 4 1500 5974 1119436234 6000 6000\nprofiled ceiling n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498633455424323,
+      "end_ns": 498634172527901,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 4,
+      "force": false,
+      "start_ns": 498634176625272,
+      "end_ns": 498634887284794,
+      "stdout": "disciplined 4 1500 5974 1119436234 6000 6000\nprofiled disciplined n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498634887317004,
+      "end_ns": 498635577113014,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 4,
+      "force": false,
+      "start_ns": 498635580548468,
+      "end_ns": 498636203908862,
+      "stdout": "unarmed 4 1500 0 1119436234 6000 0\nprofiled unarmed n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498636203944415,
+      "end_ns": 498636937409859,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 16,
+      "force": false,
+      "start_ns": 498636940934872,
+      "end_ns": 498640356420151,
+      "stdout": "ceiling 16 1500 21126 4466955440 24000 24000\nprofiled ceiling n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498640356461205,
+      "end_ns": 498643245500181,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 16,
+      "force": false,
+      "start_ns": 498643249194420,
+      "end_ns": 498645899976626,
+      "stdout": "disciplined 16 1500 21126 4466955440 24000 24000\nprofiled disciplined n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498645900036215,
+      "end_ns": 498648444189975,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 16,
+      "force": false,
+      "start_ns": 498648448347802,
+      "end_ns": 498650618346260,
+      "stdout": "unarmed 16 1500 0 4466955440 24000 0\nprofiled unarmed n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498650618380385,
+      "end_ns": 498653168116669,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498653171827292,
+      "end_ns": 498655681953855,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498655681987778,
+      "end_ns": 498658381577896,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498658385803172,
+      "end_ns": 498658604489786,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 1,
+      "force": false,
+      "start_ns": 498658604523134,
+      "end_ns": 498658827164671,
+      "stdout": "ceiling 1 1500 0 279590118 1500 1500\nprofiled ceiling n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498658831439556,
+      "end_ns": 498659034253829,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 1,
+      "force": false,
+      "start_ns": 498659034287403,
+      "end_ns": 498659227448636,
+      "stdout": "disciplined 1 1500 0 279590118 1500 1500\nprofiled disciplined n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498659231199983,
+      "end_ns": 498659425535204,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 1,
+      "force": false,
+      "start_ns": 498659425571536,
+      "end_ns": 498659587325963,
+      "stdout": "unarmed 1 1500 0 279590118 1500 0\nprofiled unarmed n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498659591321154,
+      "end_ns": 498660262963697,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 4,
+      "force": false,
+      "start_ns": 498660263050402,
+      "end_ns": 498660991208088,
+      "stdout": "ceiling 4 1500 5974 1119436234 6000 6000\nprofiled ceiling n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498660995128021,
+      "end_ns": 498661640219744,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 4,
+      "force": false,
+      "start_ns": 498661640256019,
+      "end_ns": 498662398128970,
+      "stdout": "disciplined 4 1500 5974 1119436234 6000 6000\nprofiled disciplined n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498662404529804,
+      "end_ns": 498663152170561,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 4,
+      "force": false,
+      "start_ns": 498663152203892,
+      "end_ns": 498663719553484,
+      "stdout": "unarmed 4 1500 0 1119436234 6000 0\nprofiled unarmed n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498663723590738,
+      "end_ns": 498666389849222,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 16,
+      "force": false,
+      "start_ns": 498666389885220,
+      "end_ns": 498669224165043,
+      "stdout": "ceiling 16 1500 21126 4466955440 24000 24000\nprofiled ceiling n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498669228367567,
+      "end_ns": 498672299257554,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 16,
+      "force": false,
+      "start_ns": 498672299293539,
+      "end_ns": 498674905811069,
+      "stdout": "disciplined 16 1500 21126 4466955440 24000 24000\nprofiled disciplined n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498674921989295,
+      "end_ns": 498678058269653,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 16,
+      "force": false,
+      "start_ns": 498678058308230,
+      "end_ns": 498680461170377,
+      "stdout": "unarmed 16 1500 0 4466955440 24000 0\nprofiled unarmed n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498680465305459,
+      "end_ns": 498682922230769,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498682922268438,
+      "end_ns": 498685413309770,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 1,
+      "force": false,
+      "start_ns": 498685456099753,
+      "end_ns": 498685677142780,
+      "stdout": "ceiling 1 1500 0 279590118 1500 1500\nprofiled ceiling n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498685677178593,
+      "end_ns": 498685868109204,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 1,
+      "force": false,
+      "start_ns": 498685872442636,
+      "end_ns": 498686082357590,
+      "stdout": "disciplined 1 1500 0 279590118 1500 1500\nprofiled disciplined n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498686082389180,
+      "end_ns": 498686301392892,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 1,
+      "force": false,
+      "start_ns": 498686305799497,
+      "end_ns": 498686484655943,
+      "stdout": "unarmed 1 1500 0 279590118 1500 0\nprofiled unarmed n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 1,
+      "force": false,
+      "start_ns": 498686484688459,
+      "end_ns": 498686684355053,
+      "stdout": "floor 1 1500 0 279590118 1500 0\nprofiled floor n=1 digest=279590118\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 4,
+      "force": false,
+      "start_ns": 498686688865185,
+      "end_ns": 498687412160469,
+      "stdout": "ceiling 4 1500 5974 1119436234 6000 6000\nprofiled ceiling n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498687412209758,
+      "end_ns": 498688069375307,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 4,
+      "force": false,
+      "start_ns": 498688073818921,
+      "end_ns": 498688719632672,
+      "stdout": "disciplined 4 1500 5974 1119436234 6000 6000\nprofiled disciplined n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498688719665142,
+      "end_ns": 498689378228210,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 4,
+      "force": false,
+      "start_ns": 498689382773659,
+      "end_ns": 498690008230357,
+      "stdout": "unarmed 4 1500 0 1119436234 6000 0\nprofiled unarmed n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 4,
+      "force": false,
+      "start_ns": 498690008266283,
+      "end_ns": 498690687304142,
+      "stdout": "floor 4 1500 0 1119436234 6000 0\nprofiled floor n=4 digest=1119436234\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "ceiling",
+      "n": 16,
+      "force": false,
+      "start_ns": 498690691767749,
+      "end_ns": 498693441385511,
+      "stdout": "ceiling 16 1500 21126 4466955440 24000 24000\nprofiled ceiling n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498693441423610,
+      "end_ns": 498696052123987,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "disciplined",
+      "n": 16,
+      "force": false,
+      "start_ns": 498696056887012,
+      "end_ns": 498698548466862,
+      "stdout": "disciplined 16 1500 21126 4466955440 24000 24000\nprofiled disciplined n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498698548501892,
+      "end_ns": 498701884281595,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "unarmed",
+      "n": 16,
+      "force": false,
+      "start_ns": 498701889202793,
+      "end_ns": 498703974129457,
+      "stdout": "unarmed 16 1500 0 4466955440 24000 0\nprofiled unarmed n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498703974164615,
+      "end_ns": 498706550249684,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498706554843557,
+      "end_ns": 498709129365925,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    },
+    {
+      "runtime": "new",
+      "arm": "floor",
+      "n": 16,
+      "force": false,
+      "start_ns": 498709129400545,
+      "end_ns": 498711576423809,
+      "stdout": "floor 16 1500 0 4466955440 24000 0\nprofiled floor n=16 digest=4466955440\n",
+      "rc": 0
+    }
+  ],
+  "overhead_s": [
+    0.022932135,
+    0.020620701,
+    0.020210396,
+    0.02075661,
+    0.02044189
+  ],
+  "summary": {
+    "new:ceiling/floor:N1:force0": {
+      "median": 1.1586396870303448,
+      "q1": 1.1394999664550332,
+      "q3": 1.181561482376221,
+      "iqr": 0.0420615159211879,
+      "min": 1.019926432697342,
+      "max": 1.20207124548239
+    },
+    "new:disciplined/floor:N1:force0": {
+      "median": 0.964534739953819,
+      "q1": 0.9507085417860999,
+      "q3": 0.9902801200379299,
+      "iqr": 0.03957157825183,
+      "min": 0.43776738427812983,
+      "max": 1.0288486010805007
+    },
+    "new:unarmed/floor:N1:force0": {
+      "median": 0.7942265093301999,
+      "q1": 0.7677449832532247,
+      "q3": 0.8484630095471803,
+      "iqr": 0.08071802629395564,
+      "min": 0.3712963335120019,
+      "max": 0.910694880484987
+    },
+    "new:ceiling/floor:N4:force0": {
+      "median": 1.1111577842929736,
+      "q1": 1.1065641340892787,
+      "q3": 1.1280257964876186,
+      "iqr": 0.02146166239833991,
+      "min": 1.0867552257902309,
+      "max": 1.2265061568475049
+    },
+    "new:disciplined/floor:N4:force0": {
+      "median": 1.0084168802489075,
+      "q1": 0.9905169218844068,
+      "q3": 1.1058215380215322,
+      "iqr": 0.11530461613712539,
+      "min": 0.9800277847039388,
+      "max": 1.2141017252753004
+    },
+    "new:unarmed/floor:N4:force0": {
+      "median": 0.8456301847302172,
+      "q1": 0.8207446942088585,
+      "q3": 0.8822237836256012,
+      "iqr": 0.06147908941674263,
+      "min": 0.7521533679840454,
+      "max": 1.0963664321048177
+    },
+    "new:ceiling/floor:N16:force0": {
+      "median": 1.0657722825124263,
+      "q1": 1.0585624425162976,
+      "q3": 1.1174479167110412,
+      "iqr": 0.05888547419474355,
+      "min": 0.9209867126273491,
+      "max": 1.1835056673201434
+    },
+    "new:disciplined/floor:N16:force0": {
+      "median": 1.0088381570984124,
+      "q1": 0.8854483184943649,
+      "q3": 1.0264889564024426,
+      "iqr": 0.14104063790807775,
+      "min": 0.7453831379070611,
+      "max": 1.0550101333763415
+    },
+    "new:unarmed/floor:N16:force0": {
+      "median": 0.8405775070214584,
+      "q1": 0.7968669879803045,
+      "q3": 0.8477637574424332,
+      "iqr": 0.05089676946212862,
+      "min": 0.7646335865548837,
+      "max": 0.8516159552830652
+    },
+    "new:floor/floor:N16:force0": {
+      "median": 1.0186319118006175,
+      "q1": 0.9716445519178043,
+      "q3": 1.0362844659584023,
+      "iqr": 0.06463991404059799,
+      "min": 0.8724409308256649,
+      "max": 1.1019607696053269
+    }
+  },
+  "complete": true
+}

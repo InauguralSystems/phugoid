@@ -141,6 +141,7 @@ define deriv(s, de, P) as:
                 qhook = """if f == frames - 1:
     unobserved:
         local work_q is trajectory of qobs
+        print of ("QOBS " + (json_encode of [work_q.values, work_q.rel, work_q.raw, work_q.exact, work_q.best, work_q.since]))
         fold_work.qc is fold_work.qc + 1
         if work_q.numeric and work_q.last_value == qobs and (len of work_q.values) == 11 and (len of work_q.dh) == 0 and (len of work_q.raw) == 10:
             fold_work.qf is fold_work.qf + 1
@@ -263,9 +264,12 @@ def main():
         return p.stdout.decode()
 
     def ordinary(s):
-        return "\n".join(r for r in s.splitlines() if not r.startswith(("WORK ", "STATE ")))
+        return "\n".join(r for r in s.splitlines() if not r.startswith(("WORK ", "STATE ", "QOBS ")))
 
-    decisions = []
+    def qstates(output, n):
+        rows = [json.loads(r[5:]) for r in output.splitlines() if r.startswith("QOBS ")]
+        require(len(rows) == n, "population.qobs-snapshots")
+        return rows
 
     def calibrate(label, texts, n, expected, disabled, positive=False, jit=tier,
                   arm="ceiling", initial_disabled=()):
@@ -287,36 +291,45 @@ def main():
             require(str(e) == expected, "calibration.named-red." + label + ": " + str(e))
             caught = True
         else:
-            # Keep the required-red calibration red. Under NEW, wrapping a
-            # numeric assignment in unobserved retains exactly the same
-            # numeric history; the old entropy-fold distinction is gone.
-            require(label in {"qobs-elided-1", "qobs-elided-4", "qobs-elided-16", "gut-n<8-1"},
-                    "calibration.required-red." + label)
-            message = "DECISION calibration.required-red." + label + ": numeric history unchanged; legacy " + expected + " fault was not rejected"
-            decisions.append(message)
-            print(message, flush=True)
-            caught = False
+            raise AssertionError("calibration.required-red." + label)
         # Use the SAME checker and retained real output. Only the named new
         # witness is disabled; physics and all other witnesses still enforce.
         verdict(output, arm, n, positive, tuple(set(disabled) | set(initial_disabled)))
         receipt["controls"].append({"label": label, "expected": expected, "caught": caught,
                                     "isolated_by_disabling": list(initial_disabled),
                                     "guard_removed": list(disabled)})
-        if not decisions or label not in decisions[-1]:
-            print(f"PASS calibration {label}: {expected}; disabled witness exposes missing enforcement", flush=True)
+        print(f"PASS calibration {label}: {expected}; disabled witness exposes missing enforcement", flush=True)
 
     print("stored-work artifacts: " + str(out), flush=True)
+    healthy_q = {}
     for n in (1, 4, 16):
         for arm in ARMS:
             plain = run(f"plain-{arm}-{n}", source, arm, n, tier)
             hooked = run(f"work-{arm}-{n}", instrument(*source), arm, n, tier)
             require(ordinary(plain) == ordinary(hooked), f"instrumentation.stdout.{arm}.{n}")
             counts = verdict(hooked, arm, n)
+            if arm == "ceiling":
+                healthy_q[n] = qstates(hooked, n)
             print(f"PASS stored-work {arm} N={n} counts={counts}", flush=True)
         for kind, needle, name in (("qobs", QOBS, "semantic.qobs-fold"),
                                    ("integration", INTEGRATE, "semantic.integration-fold")):
             changed = change(source[0], "run_ceiling", lambda arm: elide_assignment(arm, needle))
-            calibrate(f"{kind}-elided-{n}", [changed, *source[1:]], n, name, (kind,))
+            if kind == "qobs":
+                # R31 numeric retention (d5104997, already in PC2 f9f3e49b):
+                # this wraps a numeric write but removes no numeric work or
+                # predicate. Retain the actual execution as an EQUALITY
+                # control of the complete numeric signal, not a missing-work
+                # fault. The real frozen-qobs fault below remains mandatory
+                # red at every N. See ORACLE's PC3 remeasurement receipts.
+                label = f"qobs-elided-{n}"
+                output = run(label, instrument(changed, *source[1:]), "ceiling", n, tier)
+                verdict(output, "ceiling", n)
+                require(qstates(output, n) == healthy_q[n], "semantic.qobs-retained")
+                receipt["controls"].append({"label": label, "role": "numeric-retention-equivalence", "agreed": True})
+                print(f"HISTORICAL {label}: v0.48.0 entropy-fold required-red retired; R31 retains numeric history", flush=True)
+                print(f"PASS calibration {label}: full numeric signal equals observed ceiling", flush=True)
+            else:
+                calibrate(f"{kind}-elided-{n}", [changed, *source[1:]], n, name, (kind,))
     # Missing numeric-channel state can be tested without perturbing the
     # flight arithmetic: the boxed scalar gives the same four derivatives.
     for n in (1, 4, 16):
@@ -331,8 +344,10 @@ def main():
     # Source-derived small-N and above-N1 gutting controls, before hooks.
     # These reproduce the documented historical conditions, not a claim
     # that an unretained historical mutant has the same exact source hash.
-    # At N1 hits=0 and NEW retains numeric qobs history even unobserved;
-    # this legacy required-red control therefore remains a DECISION.
+    # At N1 hits=0 and R31 retains numeric qobs history even unobserved.
+    # Preserve that nominal execution as a historical blind spot, then run
+    # the EXACT SAME missing-predicate mutation on the positive N1 companion
+    # below, on VM and JIT. It must be rejected there with unchanged physics.
     # At N4/16 the old banked verdict witness still rejects the real gutting.
     for condition, ns in (("n < 8", (1, 4)), ("n > 1", (4, 16))):
         changed = change(source[0], "run_ceiling", lambda arm: gut(arm, condition))
@@ -340,7 +355,14 @@ def main():
             label = f"gut-{condition.replace(' ', '')}-{n}"
             disabled = ("qobs",) if n == 1 else ("qobs", "query")
             expected = "semantic.qobs-fold" if n == 1 else "semantic.query"
-            calibrate(label, [changed, *source[1:]], n, expected, disabled)
+            if n == 1:
+                output = run(label, instrument(changed, *source[1:]), "ceiling", n, tier)
+                verdict(output, "ceiling", n)
+                require(qstates(output, n) == healthy_q[n], "semantic.nominal-gut-history")
+                receipt["controls"].append({"label": label, "role": "historical-zero-hit-blind-spot", "positive_companion_required": True})
+                print("HISTORICAL gut-n<8-1: zero nominal hits cannot witness a missing query; positive companion required", flush=True)
+            else:
+                calibrate(label, [changed, *source[1:]], n, expected, disabled)
     partial = change(source[0], "run_disciplined", lambda arm: once(arm,
         "        unobserved:\n            " + INTEGRATE,
         "        if f % 3 == 0:\n            " + INTEGRATE +
@@ -369,22 +391,21 @@ def main():
                   "semantic.query", ("query",), True, jit)
         false_states = (out / ("positive-false-" + jit) / "stdout").read_text().splitlines()
         require(states == [r for r in false_states if r.startswith("STATE ")], "positive.false.physics")
+        missing = change(positive_swarm, "run_ceiling", lambda arm: gut(arm, "n < 8"))
+        calibrate("positive-gut-n<8-1-" + jit, [missing, source[1], positive_driver], 1,
+                  "semantic.query", ("query",), True, jit)
+        missing_states = (out / ("positive-gut-n<8-1-" + jit) / "stdout").read_text().splitlines()
+        require(states == [r for r in missing_states if r.startswith("STATE ")], "positive.gut.physics")
         originals.append(plain)
     require(originals[0] == originals[1], "positive.VM-JIT.stdout")
     require(pins == {f: SHA(ROOT / f) for f in FILES}, "source.unchanged")
-    require(len(receipt["controls"]) == 19 and len(receipt["runs"]) == 53,
+    require(len(receipt["controls"]) == 21 and len(receipt["runs"]) == 55,
             "population.executions-and-controls")
-    receipt["decisions"] = decisions
-    receipt["accepted"] = not decisions
+    receipt["accepted"] = True
     receipt["complete"] = True
     receipt["source_unchanged"] = True
     (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
-    prefix = "DECISION" if decisions else "PASS"
-    print(f"{prefix} stored-work complete: 15 ladder shapes, 19 required-red controls, {len(receipt['runs'])} executions", flush=True)
-
-    if decisions:
-        print(f"DECISION: {len(decisions)} legacy required-red stored-work calibrations need a new contract", flush=True)
-        raise SystemExit(2)
+    print(f"PASS stored-work complete: 15 ladder shapes, 17 required-red controls, 3 equivalence controls, 1 historical blind spot, {len(receipt['runs'])} executions", flush=True)
 
 
 if __name__ == "__main__":

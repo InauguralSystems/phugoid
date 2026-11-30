@@ -1,0 +1,9 @@
+--- ap_profile (C6: observer read-path cost) ---
+PASS: C6 file_pin planted fault rejected (the real file_pin rejects a halved N)
+read=0.554s  write=0.348s  floor=0.342s  (120k frames, median of 5)
+read/write ratio = 1.59  (bound: > 1.5)
+PASS: the read-bearing program costs 1.59x the write-only one — #915's write-path gate cannot help this shape (for a verdict-reading program: reads-direct ~75%, observed-write bookkeeping ~25% — see GAPS G7)
+write/floor ratio = 1.02  (bound: > 1.15)
+NOTE: write/floor 1.02 <= 1.15 on the first reading — re-measuring once (a loaded runner deflates this ratio; a real regression will not)
+write/floor ratio = 0.81  (re-measured, decisive)
+FAIL: observed writes now cost no more than the unobserved floor (0.81 on both readings) — re-measure and re-justify the read/write attribution

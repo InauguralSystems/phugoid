@@ -126,6 +126,17 @@ the honest fix is upstream.
 Upstreamed as **EigenScript#1047**.
 
 ### G7 — #915's write-path gate arms PER-INTERPRETER-STATE and monotonically; a bare string arms it
+**2026-11-30 status on phase2-consumers-3 / eeaa3d12:** the state-wide
+gate remains; this gap is not closed. The entropy cost attribution below
+is **HISTORICAL v0.41.0 / 301026d**. Phase2 d5104997 removed scalar numeric
+entropy updates and shares one numeric value recorder between observed
+and `unobserved:` assignments. This is already present at
+phase2-consumers-2 / f9f3e49b; it is not a PC2→PC3 semantic regression.
+C6 now checks retained numeric signals and paired costs. Write/floor near
+1 does not prove missing samples or finer arming. Current measurements,
+noise and bars are in ORACLE.md's “PC3 profile contract” section and
+`evidence/runtime-next/pc3-profile-2026-11-30.md`.
+
 Found at rung-3 blind-critic round 10, corrected at round 11, 2026-08-25,
 `eigenscript` v0.41.0 / EigenScript@301026d. Upstreamed as
 **EigenScript#1046**.
@@ -199,7 +210,7 @@ ORACLE current-runtime ledger):
   formula's 81.6/18.4. Read it as "roughly three-quarters", not to a digit.
   What does NOT survive is the 22% "writes" first published, or the "94/6"
   that briefly replaced it.
-- Pinned live as `write/noread > 1.15` with a planted fault, so the day
+- HISTORICAL: pinned as `write/noread > 1.15` with a planted fault, so the day
   upstream scopes arming, C6 fails and says to re-attribute and close G7.
 
 What a fix has to cover, which is more than "make it per-binding": the
