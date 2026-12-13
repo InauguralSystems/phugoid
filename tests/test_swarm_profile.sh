@@ -6,10 +6,10 @@
 # The measurement discipline is rung 3's C6, inherited wholesale and NOT
 # re-derived: ratios rather than wall times (absolute budgets flake on
 # shared runners); the ARM columns are minima of five (the fastest is the
-# least-contended sample) while every asserted RATIO is the median of five
-# PAIRED runs -- see the estimator note below for why those differ; the
-# executed workload pinned by whole-file hash so it cannot silently become
-# a different workload, and bound literals identity-pinned.
+# least-contended sample) while each ratio reading is the median of five
+# PAIRED runs. Re-measured ratios use the median of three such readings.
+# See the estimator note below. Whole-file hashes pin the workloads and
+# literal checks pin the bounds.
 set -euo pipefail
 EIGS="${EIGENSCRIPT:-eigenscript}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -366,6 +366,16 @@ paired_ratio() {
     sort -n "$t" | sed -n 3p; rm -f "$t" "$ao" "$bo"
 }
 
+# Keep the first reading and take exactly two more, even if the second
+# crosses the bound. Propagate failed probes out of command substitution.
+remeasure_floor() {
+    local arm="$1" nn="$2" first="$3" second third
+    second=$(paired_ratio "$arm" floor "$nn") || return 1
+    third=$(paired_ratio "$arm" floor "$nn") || return 1
+    echo "  $arm/floor at N=$nn readings: $first $second $third" >&2
+    printf '%s\n' "$first" "$second" "$third" | sort -n | sed -n 2p
+}
+
 # ratio_ok <value> <bound> -> 0 if value > bound. ONE implementation, shared
 # by every arm and by every plant that validates one. Round 3: the DU and CF
 # plants each re-typed the awk expression instead of calling the gate --
@@ -536,9 +546,7 @@ for n in 1 4 16; do
     # below-bound-only trigger and was false for a full round.
     if awk -v x="$rmed" -v b="$CF_BOUND" 'BEGIN{ exit !(x <= b * 1.10) }'; then
         echo "  N=$n came in at $rmed, inside the ambiguous band around $CF_BOUND — retaining the historical three-median estimator (not a missing-work diagnosis)"
-        r2=$(paired_ratio ceiling floor "$n")
-        r3=$(paired_ratio ceiling floor "$n")
-        rmed=$(printf '%s\n%s\n%s\n' "$rmed" "$r2" "$r3" | sort -n | sed -n 2p)
+        rmed=$(remeasure_floor ceiling "$n" "$rmed")
         echo "  N=$n re-measured: median of three is $rmed"
     fi
     ratio_hi_ok "$rmed" "$CEIL_HI" || {
@@ -616,6 +624,12 @@ in_band() { awk -v x="$1" -v lo="$2" -v hi="$3" 'BEGIN{ exit !(x >= lo && x <= h
 for nm in disciplined unarmed; do
     for n in 1 4 16; do
         dfr=$(paired_ratio "$nm" floor "$n")
+        # For disciplined/floor the two 10% ambiguity regions meet:
+        # 0.90 * 1.10 = 1.10 * 0.90 = 0.99. Re-measure on BOTH sides
+        # of both bounds at every N, including an in-band first reading.
+        if [ "$nm" = disciplined ]; then
+            dfr=$(remeasure_floor "$nm" "$n" "$dfr")
+        fi
         printf "  %-11s/floor at N=%-2s : %s  (band: %s..%s)\n" "$nm" "$n" "$dfr" "$DF_LO" "$DF_HI"
         if in_band "$dfr" "$DF_LO" "$DF_HI"; then old_df=SUPPORTED; else old_df=REFUTED; fi
         echo "HISTORICAL residual $nm N=$n ratio=$dfr old_band=[$DF_LO,$DF_HI] outcome=$old_df"
