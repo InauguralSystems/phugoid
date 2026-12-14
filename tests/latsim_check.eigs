@@ -182,7 +182,7 @@ spiral_ref is mm_ref.reals[0]
 roll_ref is mm_ref.reals[1]
 
 # ------------------------------------------------------------ sim params
-define make_lat_P(ctl) as:
+define make_lat_params(ctl) as:
     local dcopy is b747_approach of null
     if plant == "r1":
         dcopy.lat.Cnb is dcopy.lat.Cnb * 1.05
@@ -222,7 +222,7 @@ define make_ctl_base as:
         c.Cndr is c.Cndr * (0.0 - 1.0)
     return c
 
-P0 is make_lat_P of (make_ctl_base of null)
+P0 is make_lat_params of (make_ctl_base of null)
 
 # Plant r4: every run's initial state (and the T1 probe point) offset
 # from the origin — the lateral analog of rung-1's trim-offset plant.
@@ -485,7 +485,7 @@ ctl2.Cyda is ctl2.Cyda * 1.5
 ctl2.Cydr is ctl2.Cydr * 1.5
 ctl2.Cldr is ctl2.Cldr * 1.5
 ctl2.Cndr is ctl2.Cndr * 1.5
-Pctl is make_lat_P of (ctl2)
+Pctl is make_lat_params of (ctl2)
 ctl_run is run_ctl of (Pctl)
 ctl_cg is grade_dr of [ctl_run.rwin, ctl_gdt, 1]
 check_result of ["T3.ctl.drTp", as_tp of (ctl_cg.Tp), "T", base_cg.Tp.T, 0.002]

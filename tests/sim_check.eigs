@@ -156,7 +156,7 @@ sp_ref is mm_ref.osc[1]
 
 # ------------------------------------------------------------ sim params
 # A fresh dataset copy per call; plants mutate only this one.
-define make_sim_P(ctl) as:
+define make_sim_params(ctl) as:
     local dcopy is b747_approach of null
     if plant == "q1":
         dcopy.lon.Cma is dcopy.lon.Cma * 1.05
@@ -179,7 +179,7 @@ if plant == "q3":
     method is "euler"
 
 define make_trim(ctl) as:
-    local P is make_sim_P of (ctl)
+    local P is make_sim_params of (ctl)
     local tr is trim_solve of (P)
     if plant == "q4":
         tr.alpha is tr.alpha + 0.01
