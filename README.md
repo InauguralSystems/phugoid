@@ -62,12 +62,13 @@ a closed-loop autopilot, with the observer as its supervisory layer:
   were **refuted**, which is the rung's main result. At inner-loop rate
   the observer is not noisy — but neither is it merely blind: on a
   smoothly *decaying* phugoid it never says `oscillating` (0 of 8000
-  reads). On main a7a4ca3, with physical observer seeds, it reports
-  `diverging` on 3941 reads and `converged` on 378, with the rest in
-  `stable`, `equilibrium`, or `moving`. These are empirical stream pins;
-  their counts also depend on excitation. Supervision still flickers 17
-  times in one phugoid episode. The v0.43.0 amplitude-dependent cutoff
-  story is superseded on main; the current phugoid sweep reaches the last
+  reads). EigenScript v0.49.1 reports 3941 diverging, 362 converged,
+  1975 stable, 1506 moving and 216 improving. The matched supervisor
+  toggles 17 times. The proposed 3.70 s detection boundary is refuted.
+  At 3.65 and 3.70 s the supervisor first engages at zero-based index
+  16 and detects 3 and 7 times respectively. Each engagement changes
+  the trajectory. Both streams change at half excitation.
+  The current phugoid sweep reaches the last
   read at every shipped amplitude. Short-period observer rows are
   **BELOW-FLOOR**, because q falls below #1045's deliberate 0.001 rad/s
   characteristic scale. They are excluded from physics-graded verdict
@@ -87,6 +88,11 @@ a closed-loop autopilot, with the observer as its supervisory layer:
   v0.41.0 / 301026d dead-code penalty was +43–48% across three independent
   reproductions (GAPS.md G7, EigenScript#1046); the current cost ledger
   supersedes that attribution.
+
+**Swarm detection.** Complete blindness at cadence 74 is refuted.
+The live fleet produces 17 detections in 396 full windows per unit,
+compared with 96 in 98 for matched noise. Every tested phase gives four
+or five detections. See the [observer measurements](ORACLE.md#observer-measurements-for-eigenscript-v0491).
 
 Rung 2 (shipped 2026-08-24) is the lateral model — three timescales and
 the level-set stress:
@@ -120,7 +126,7 @@ bash tests/test_observer.sh    # 11 observer-verdict checks + 2 plants
 bash tests/test_latsim.sh      # 76 rung-2 model checks vs the rung-0 chain
 bash tests/test_latsim_planted.sh # 22 rung-2 plants, exact red sets + manifest
 bash tests/test_observer_lat.sh   # 13 rung-2 observer checks + 2 plants
-bash tests/test_ap.sh          # 258 rung-3 closed-loop and input-history checks
+bash tests/test_ap.sh          # 261 rung-3 closed-loop and input-history checks
 bash tests/test_ap_planted.sh  # 20 rung-3 plants, exact red sets + manifest
 bash tests/test_ap_profile.sh  # the observer read-path ratio gate
 bash tests/run_suite.sh 22     # what CI runs: every tests/test_*.sh, count-pinned;

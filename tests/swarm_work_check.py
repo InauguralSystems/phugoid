@@ -19,7 +19,7 @@ FILES = ("swarm.eigs", "sim_core.eigs", "sim.eigs", "data/b747_approach.eigs",
          "tests/swarm_profile.eigs", "eigs.json")
 ARMS = ("ceiling", "disciplined", "floor", "ceiling0", "ceiling0pb")
 DIGEST = {1: 279590118, 4: 1119436234, 16: 4466955440}
-HITS = {1: 0, 4: 5974, 16: 21126}
+HITS = {1: 0, 4: 5978, 16: 23986}
 INTEGRATE = "fleet is frame_step of [fleet, t, dt, sched, P]\n"
 QOBS = "local qobs is fleet[i][2] + 0.0\n"
 PREDICATE = "            if oscillating of qobs:\n"

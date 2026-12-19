@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The rung-3 planted-fault matrix (ORACLE.md): each s-plant must flip
 # EXACTLY its declared red set, every plant run executes the full pinned
-# 258-check population (217 until the phugoid#8 re-grade), and the manifest rules hold (identity incl.
+# 261-check population (217 until the phugoid#8 re-grade), and the manifest rules hold (identity incl.
 # tolerance tokens and ROW parameters; every plantable name in some red
 # set; no structural assertion exemptions; unknown class tokens FAIL).
 set -euo pipefail
@@ -48,7 +48,7 @@ run_plant() {
     [ -s "$WORK/expected" ] || { echo "FAIL: plant $1 has no declared red set"; exit 1; }
     diff -u "$WORK/expected" "$WORK/actual" || { echo "FAIL: plant $1 red set drifted"; exit 1; }
     cat "$WORK/actual" >> "$WORK/red_union"
-    grep -q '^CHECKS_RUN 258$' "$OUT" || { echo "FAIL: plant $1 run population != 258"; exit 1; }
+    grep -q '^CHECKS_RUN 261$' "$OUT" || { echo "FAIL: plant $1 run population != 261"; exit 1; }
 }
 expect_total_fails() {
     got=$(grep -c '^FAIL ' "$OUT" || true)
@@ -63,28 +63,28 @@ no_refusals() { grep '^FAIL ' "$OUT" | grep -q 'refused' && { echo "FAIL: $1 red
 # Every invocation is compared by check identity, not count alone.
 echo "--- S1: gain sign flipped -> pitch rows + every zeta + the gain witnesses ---"
 # Negative gain changes the controlled trajectory; recompute D2 fingerprints while retaining the same numeric gain/pole failures.
-run_plant s1; expect_total_fails 68
+run_plant s1; expect_total_fails 73
 expect_red 'C0\.a23 ' 'C0\.a33 ' 'C2\.k050\.T ' 'C2\.k100\.zlog ' 'C3\.gain\.use ' 'C2\.ph\.Tdft\.k ' 'C3\.amp\.zenv ' 'C5\.p4\.a020\.osc '
 expect_green 'C1\.'
 echo "PASS: S1 red pattern exact"
 
 echo "--- S2: gain never reaches the dynamics (inert controller) ---"
 # Inert gain is simulated at zero; D2 fingerprints are recomputed, including the healthy inner stream where gain never engages.
-run_plant s2; expect_total_fails 70
+run_plant s2; expect_total_fails 77
 expect_red 'C3\.gain\.use ' 'C3\.lin\.shrinks ' 'C2\.k100\.T ' 'C2\.ph\.T ' 'C3\.amp\.zenv '
 expect_green 'C1\.'
 echo "PASS: S2 red pattern exact"
 
 echo "--- S3: integrator RK4 -> Euler -> periods + dt invariance + supervisory toggles ---"
 # Euler changes sampled trajectory and phase; recompute every verdict-derived count and order fingerprint under D2.
-run_plant s3; expect_total_fails 36
+run_plant s3; expect_total_fails 37
 expect_red 'C2\.k025\.T ' 'C2\.k050\.T ' 'C2\.k100\.T ' 'C3\.dt\.T ' 'C3\.dt\.zlog ' 'C3\.dt\.zenv ' 'C2\.ph\.zlog ' 'C5\.sp\.c010\.conv ' 'C5\.p1\.inner\.moving '
 expect_green 'C0\.' 'C1\.'
 echo "PASS: S3 red pattern exact"
 
 echo "--- S4: trim offset -> C1 + parity + every graded mode ---"
 # The displaced trim changes the physical trajectory; the independent integration and D2 rules determine its new fingerprints.
-run_plant s4; expect_total_fails 132
+run_plant s4; expect_total_fails 130
 expect_red 'C1\.res\.' 'C1\.hold\.' 'C0\.a13 ' 'C2\.k025\.T ' 'C3\.gain\.use ' 'C5\.sp\.c100\.osc '
 echo "PASS: S4 red pattern exact"
 
@@ -104,7 +104,7 @@ echo "PASS: S6 red pattern exact"
 
 echo "--- S7: verdict stream frozen to 'stable' (supervisory inert) ---"
 # A frozen stable stream has a constant closed-form distribution, one run, and no engagements; the new improving pins must also fail.
-run_plant s7; expect_total_fails 143
+run_plant s7; expect_total_fails 147
 expect_red 'C5\.sp\.c100\.osc ' 'C4\.ph\.osc ' 'C4\.ph\.horizon ' 'C5\.p2\.sup\.toggles ' 'C5\.p4\.a030\.osc ' 'C5\.p4\.a030\.horizon ' 'C5\.p4\.a035\.horizon ' 'C5\.p1\.inner\.runs ' 'C5\.p1\.inner\.maxrun ' 'C4\.ph\.runs ' 'C4\.ph\.onset ' 'C4\.ph\.moving '
 expect_green 'C0\.' 'C1\.' 'C2\.' 'C3\.'
 echo "PASS: S7 red pattern exact"
@@ -119,7 +119,7 @@ echo "PASS: S8 red pattern exact"
 
 echo "--- S9: dataset broadly poisoned -> parity + graded modes + verdicts ---"
 # Poisoned aero and weight require the poisoned trim and dynamics; recompute D2 fingerprints from that model.
-run_plant s9; expect_total_fails 136
+run_plant s9; expect_total_fails 137
 expect_red 'C0\.a11 ' 'C0\.a33 ' 'C2\.k050\.zlog ' 'C3\.gain\.use ' 'C4\.ph\.osc ' 'C2\.ph\.Tdft ' 'C5\.p4\.a030\.osc '
 expect_green 'C1\.'
 echo "PASS: S9 red pattern exact"
@@ -140,7 +140,7 @@ echo "PASS: S11 red pattern exact"
 
 echo "--- S12: verdicts forced to 'oscillating' (the dual of S7) ---"
 # Every verdict is forced oscillating: derive counts, index sums, one run and immediate engagement algebraically.
-run_plant s12; expect_total_fails 139
+run_plant s12; expect_total_fails 142
 expect_red 'C5\.sp\.c010\.osc ' 'C5\.sp\.c020\.osc ' 'C5\.sp\.c100\.osc ' 'C4\.ph\.osc ' 'C5\.p1\.inner\.osc ' 'C5\.p1\.inner\.engagements ' 'C5\.p2\.sup\.toggles ' 'C5\.p4\.a030\.osc ' 'C5\.p4\.a020\.onset ' 'C5\.p4\.a020\.osc ' 'C5\.p1\.inner\.diverging ' 'C5\.p1\.inner\.converged ' 'C5\.p1\.inner\.runs ' 'C5\.p1\.inner\.maxrun ' 'C4\.ph\.runs ' 'C5\.p1\.inner\.moving ' 'C4\.ph\.moving '
 expect_green 'C0\.' 'C1\.' 'C2\.' 'C3\.'
 echo "PASS: S12 red pattern exact"
@@ -182,15 +182,15 @@ expect_red 'C5\.sp\.c010\.seed ' 'C5\.sp\.c102\.seed '
 expect_green 'C0\.' 'C1\.' 'C2\.' 'C3\.'
 echo "--- S18: alternating false all-clears (converged/equilibrium) ---"
 # Alternating false all-clears have the closed-form alternating distribution and no engagements; compare it with the independently derived new baseline.
-run_plant s18; expect_total_fails 161
+run_plant s18; expect_total_fails 165
 expect_red 'C5\.ph\.p045\.conv ' 'C5\.ph\.p100\.equil ' 'C5\.ph\.p365\.runs ' 'C5\.ph\.p365\.maxrun '
 echo "--- S19: verdicts forced to improving ---"
 # All verdicts are forced improving, giving one run and no engagements; every nonconstant baseline fingerprint is recomputed.
-run_plant s19; expect_total_fails 134
+run_plant s19; expect_total_fails 138
 expect_red 'C5\.sp\.c100\.improving ' 'C5\.sp\.c102\.improving '
 echo "--- S20: exact-comparator result displaced by one (fixed counts included) ---"
 # The exact comparator displaces every result by one; all exact sites, including eight newly added distribution checks, must fail.
-run_plant s20; expect_total_fails 218
+run_plant s20; expect_total_fails 221
 expect_red 'C5\.sp\.c010\.reads ' 'C5\.p4\.a020\.reads '
 
 # ------------------------------------------------------------------
@@ -459,5 +459,5 @@ rowparams_identity tests/ap_manifest.txt "$WORK/rows" || { echo "FAIL: run-param
 coverage_ok tests/ap_manifest.txt "$WORK/redu" || { echo "FAIL: a plantable check never went red"; exit 1; }
 structural_ok tests/ap_manifest.txt "$WORK/redu" || { echo "FAIL: a structural check went red — exemption stale"; exit 1; }
 class_ok tests/ap_manifest.txt || { echo "FAIL: unknown manifest class token"; exit 1; }
-echo "PASS: manifest identity holds; all 258 assertion sites fire under some plant (no exemptions)"
+echo "PASS: manifest identity holds; all 261 assertion sites fire under some plant (no exemptions)"
 echo "PASS: all 20 rung-3 plants flip exactly their declared checks"

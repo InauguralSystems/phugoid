@@ -1,5 +1,7 @@
 # SUMMARY
 
+> Historical snapshot. c102 now detects six times starting at index 12. Half excitation changes four p365 labels, refuting invariance. The AP suite now checks 261 assertions. See [EigenScript v0.49.1 measurements](ORACLE.md#observer-measurements-for-eigenscript-v0491).
+
 Round 2 corrected 30 fabricated observer/workload seeds; the complete
 file/line audit is in ORACLE.md. With physical seeds, c042/c050 have no
 oscillating reads, c100 has 6 starting at read 12, and c102 has 2 starting

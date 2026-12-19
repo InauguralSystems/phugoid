@@ -55,21 +55,21 @@ ap C5.sp.c010.osc plantable exact=0
 # BELOW-FLOOR C5.sp.c010.reads: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
 ap C5.sp.c010.reads plantable exact=300
 # BELOW-FLOOR C5.sp.c010.div: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
-ap C5.sp.c010.div plantable exact=140
+ap C5.sp.c010.div plantable exact=128
 # BELOW-FLOOR C5.sp.c010.conv: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
-ap C5.sp.c010.conv plantable exact=92
+ap C5.sp.c010.conv plantable exact=104
 # BELOW-FLOOR C5.sp.c010.stable: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
 ap C5.sp.c010.stable plantable exact=28
 # BELOW-FLOOR C5.sp.c010.equil: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
 ap C5.sp.c010.equil plantable exact=3
 # BELOW-FLOOR C5.sp.c010.runs: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
-ap C5.sp.c010.runs plantable exact=14
+ap C5.sp.c010.runs plantable exact=16
 # BELOW-FLOOR C5.sp.c010.maxrun: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
-ap C5.sp.c010.maxrun plantable exact=113
+ap C5.sp.c010.maxrun plantable exact=75
 # BELOW-FLOOR C5.sp.c010.didx: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
-ap C5.sp.c010.didx plantable exact=23736
+ap C5.sp.c010.didx plantable exact=21078
 # BELOW-FLOOR C5.sp.c010.cidx: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
-ap C5.sp.c010.cidx plantable exact=18064
+ap C5.sp.c010.cidx plantable exact=20722
 # BELOW-FLOOR C5.sp.c010.improving: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
 ap C5.sp.c010.improving plantable exact=37
 # BELOW-FLOOR C5.sp.c010.moving: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
@@ -205,46 +205,49 @@ ap C5.sp.c100.moving plantable exact=5
 ap C5.sp.c100.oidx plantable exact=103
 ap C5.sp.c102.seed plantable exact=0.001954899167907798
 # BELOW-FLOOR C5.sp.c102.osc: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
-ap C5.sp.c102.osc plantable exact=2
+ap C5.sp.c102.osc plantable exact=6
 # BELOW-FLOOR C5.sp.c102.reads: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
 ap C5.sp.c102.reads plantable exact=29
 # BELOW-FLOOR C5.sp.c102.div: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
-ap C5.sp.c102.div plantable exact=1
+ap C5.sp.c102.div plantable exact=3
 # BELOW-FLOOR C5.sp.c102.conv: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
 ap C5.sp.c102.conv plantable exact=0
 # BELOW-FLOOR C5.sp.c102.stable: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
-ap C5.sp.c102.stable plantable exact=10
+ap C5.sp.c102.stable plantable exact=3
 # BELOW-FLOOR C5.sp.c102.equil: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
 ap C5.sp.c102.equil plantable exact=0
 # BELOW-FLOOR C5.sp.c102.runs: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
 ap C5.sp.c102.runs plantable exact=7
 # BELOW-FLOOR C5.sp.c102.maxrun: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
-ap C5.sp.c102.maxrun plantable exact=13
+ap C5.sp.c102.maxrun plantable exact=12
 # BELOW-FLOOR C5.sp.c102.didx: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
-ap C5.sp.c102.didx plantable exact=28
+ap C5.sp.c102.didx plantable exact=81
 # BELOW-FLOOR C5.sp.c102.cidx: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
 ap C5.sp.c102.cidx plantable exact=0
 # BELOW-FLOOR C5.sp.c102.at: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
-ap C5.sp.c102.at plantable exact=16
+ap C5.sp.c102.at plantable exact=12
 # BELOW-FLOOR C5.sp.c102.improving: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
-ap C5.sp.c102.improving plantable exact=13
+ap C5.sp.c102.improving plantable exact=12
 # BELOW-FLOOR C5.sp.c102.moving: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
-ap C5.sp.c102.moving plantable exact=3
+ap C5.sp.c102.moving plantable exact=5
 # BELOW-FLOOR C5.sp.c102.oidx: |q| falls below 0.001 rad/s; #1045 deliberate absolute floor; no physics grade.
-ap C5.sp.c102.oidx plantable exact=34
+ap C5.sp.c102.oidx plantable exact=97
+ap C5.ph.p365.at plantable exact=16
+ap C5.ph.p365.oidx plantable exact=151
 ap C5.ph.p365.reads plantable exact=109
 ap C5.ph.p365.stable plantable exact=0
-ap C5.ph.p365.moving plantable exact=99
-ap C5.ph.p365.runs plantable exact=7
-ap C5.ph.p365.maxrun plantable exact=90
-ap C5.ph.p365.osc plantable exact=0
+ap C5.ph.p365.moving plantable exact=97
+ap C5.ph.p365.runs plantable exact=12
+ap C5.ph.p365.maxrun plantable exact=76
+ap C5.ph.p365.osc plantable exact=3
+ap C5.ph.p370.oidx plantable exact=426
 ap C5.ph.p370.reads plantable exact=108
 ap C5.ph.p370.stable plantable exact=0
-ap C5.ph.p370.moving plantable exact=97
-ap C5.ph.p370.runs plantable exact=9
-ap C5.ph.p370.maxrun plantable exact=66
-ap C5.ph.p370.osc plantable exact=1
-ap C5.ph.p370.at plantable exact=41
+ap C5.ph.p370.moving plantable exact=92
+ap C5.ph.p370.runs plantable exact=18
+ap C5.ph.p370.maxrun plantable exact=33
+ap C5.ph.p370.osc plantable exact=7
+ap C5.ph.p370.at plantable exact=16
 ap C5.ph.p045.osc plantable exact=0
 ap C5.ph.p045.reads plantable exact=888
 ap C5.ph.p045.div plantable exact=365
@@ -377,8 +380,8 @@ rowparams C5.p4.a035.run params=0.5|0.05|100|100|8000|279.44999958677516|-0.0670
 # Absences must be justified in the line, not left silent.
 streamfam C5.p1.inner  dist=diverging,converged,stable,equilibrium,moving,improving idx=didx,cidx skip=oidx:osc-is-0-so-vacuous runs=yes maxrun=yes
 streamfam C4.ph        dist=stable,moving,improving idx=oidx skip=cidx:no-converged-reads skip=didx:no-diverging-reads runs=yes maxrun=yes
-streamfam C5.ph.p365   dist=stable,moving,improving idx=none skip=didx:no-diverging-reads skip=cidx:no-converged-reads skip=oidx:osc-is-0-or-1-so-near-vacuous runs=yes maxrun=yes
-streamfam C5.ph.p370   dist=stable,moving,improving idx=none skip=didx:no-diverging-reads skip=cidx:no-converged-reads skip=oidx:single-sighting-pinned-by-at runs=yes maxrun=yes
+streamfam C5.ph.p365   dist=stable,moving,improving idx=oidx skip=didx:no-diverging-reads skip=cidx:no-converged-reads runs=yes maxrun=yes
+streamfam C5.ph.p370   dist=stable,moving,improving idx=oidx skip=didx:no-diverging-reads skip=cidx:no-converged-reads runs=yes maxrun=yes
 streamfam C5.ph.p045   dist=div,conv,stable,equil,improving,moving idx=didx,cidx skip=oidx:osc-is-0-so-vacuous runs=yes maxrun=yes
 streamfam C5.ph.p100   dist=div,conv,stable,equil,improving,moving idx=didx,cidx skip=oidx:osc-is-0-so-vacuous runs=yes maxrun=yes
 streamfam C5.p4.a020   dist=conv,stable,equil,moving,improving idx=cidx,oidx skip=didx:no-diverging-reads runs=yes maxrun=justified
@@ -406,8 +409,8 @@ streamfam C3.dt        dist=none idx=none runs=none maxrun=none
 streamfam C3.lin       dist=none idx=none runs=none maxrun=none
 
 # Round-2 stream grades (full base/unit/half comparisons in ORACLE.md):
-# PHYSICAL at tested variations: C4.ph, C5.ph.p365, C5.p4.a035, C5.p4.a040.
-# EMPIRICAL: C5.p1.inner, C5.ph.p045, C5.ph.p100, C5.ph.p370,
+# PHYSICAL at tested variations: C4.ph, C5.p4.a035, C5.p4.a040.
+# EMPIRICAL: C5.ph.p365, C5.p1.inner, C5.ph.p045, C5.ph.p100, C5.ph.p370,
 # C5.p4.a020, C5.p4.a030 (regenerated half-excitation changes verdicts).
 # Every C5.sp verdict row is BELOW-FLOOR as individually marked above;
 # C5.sp.*.seed certifies actual input state independently of the floor.
@@ -419,10 +422,10 @@ ap C4.ph.improving plantable exact=5
 ap C5.p1.inner.improving plantable exact=216
 
 # D2 finite-window improvement on an analytically live phugoid (divergence).
-ap C5.ph.p365.improving plantable exact=10
+ap C5.ph.p365.improving plantable exact=9
 
 # D2 finite-window improvement on an analytically live phugoid (divergence).
-ap C5.ph.p370.improving plantable exact=10
+ap C5.ph.p370.improving plantable exact=9
 
 # D2 finite-window improvement on an analytically live phugoid (divergence).
 ap C5.p4.a020.improving plantable exact=6
