@@ -12,7 +12,7 @@
 # s16 its mirror, the extrema slot fed by the DFT (makes as_tp live),
 # s17 false initial q, s18 false all-clears, s19 forced improving,
 # s20 exact-comparator displacement including fixed populations.
-# Population pinned at exactly 258.
+# Population pinned at exactly 261.
 #
 # The rung-1/2 armor arrives pre-built: identity pins with distinct
 # values, read-site accessors, ROW tokens on every graded run, USE
@@ -546,25 +546,12 @@ define osc_count(rec) as:
     return n
 
 # C5.P3 — empirical short-period observer regression bank, BELOW-FLOOR.
-# SUPERSEDES the pre-#1045 cadence-band story and round 1's fake-zero
-# seed sweep. Every stream crosses the deliberate 0.001 rad/s floor;
-# the verdict rows are never physics-graded. The manifest labels each
-# BELOW-FLOOR with #1045. After physical seeding c042/c050 have no
-# oscillating reads, c100 has 6 first at read 12, c102 has 2 first at 16.
-# Unit x1000 changes 113/300 verdicts on c010; half-excitation changes
-# 8/300. ORACLE.md round 2 records all seven rows and both variations.
-# The .seed checks separately certify input fidelity, independent of
-# the observer's absolute floor; s17 fabricates a zero and reddens them.
-# v0.47.0 re-grade: #1771 removes improving on rising tails; #1891 removes
-# equilibrium on one-direction tails. The physical case parameters are unchanged.
-# C5.sp.c010: stable 30->28, moving 22->0, improving 13->37. D2 tests a recent running lower best, replacing the contraction test; these remain stream fingerprints, with modal truth and BELOW-FLOOR classes unchanged.
-# C5.sp.c020: stable 30->37, moving 28->11, improving 14->24. D2 tests a recent running lower best, replacing the contraction test; these remain stream fingerprints, with modal truth and BELOW-FLOOR classes unchanged.
-# C5.sp.c040: stable 15->17, runs 10->9, moving 23->9, improving 6->18. D2 tests a recent running lower best, replacing the contraction test; these remain stream fingerprints, with modal truth and BELOW-FLOOR classes unchanged.
-# C5.sp.c042: stable 15->16, runs 10->9, moving 23->9, improving 4->17. D2 tests a recent running lower best, replacing the contraction test; these remain stream fingerprints, with modal truth and BELOW-FLOOR classes unchanged.
-# C5.sp.c050: runs 7->6, moving 19->6, improving 4->17. D2 tests a recent running lower best, replacing the contraction test; these remain stream fingerprints, with modal truth and BELOW-FLOOR classes unchanged.
-# C5.sp.c100: runs 10->8, maxrun 8->12, moving 16->5, improving 1->12. D2 tests a recent running lower best, replacing the contraction test; these remain stream fingerprints, with modal truth and BELOW-FLOOR classes unchanged.
-# C5.sp.c102: runs 8->7, maxrun 12->13, moving 15->3, improving 1->13. D2 tests a recent running lower best, replacing the contraction test; these remain stream fingerprints, with modal truth and BELOW-FLOOR classes unchanged.
-for cs in [["c010", 5, 0, -1, 300, 140, 92, 28, 3, 14, 23736, 18064, 113, 0, 37, 0], ["c020", 10, 0, -1, 150, 62, 15, 37, 1, 17, 5705, 1430, 54, 11, 24, 0], ["c040", 20, 0, -1, 75, 25, 3, 17, 3, 9, 1350, 120, 25, 9, 18, 0], ["c042", 21, 0, -1, 71, 24, 2, 16, 3, 9, 1236, 77, 24, 9, 17, 0], ["c050", 25, 0, -1, 60, 19, 0, 15, 3, 6, 836, 0, 19, 6, 17, 0], ["c100", 50, 6, 12, 30, 0, 0, 7, 0, 8, 0, 0, 12, 5, 12, 103], ["c102", 51, 2, 16, 29, 1, 0, 10, 0, 7, 28, 0, 13, 3, 13, 34]]:
+# Both c100 and c102 first trigger gain at index 12. The short-period
+# pitch rate crosses the 0.001 rad/s scale, so these are fingerprints.
+# In particular, tiny relative perturbations can move c010 reads between
+# diverging and converged (EigenScript #3210). Keep the exact unperturbed
+# run separate from any claim about the physical mode.
+for cs in [["c010", 5, 0, -1, 300, 128, 104, 28, 3, 16, 21078, 20722, 75, 0, 37, 0], ["c020", 10, 0, -1, 150, 62, 15, 37, 1, 17, 5705, 1430, 54, 11, 24, 0], ["c040", 20, 0, -1, 75, 25, 3, 17, 3, 9, 1350, 120, 25, 9, 18, 0], ["c042", 21, 0, -1, 71, 24, 2, 16, 3, 9, 1236, 77, 24, 9, 17, 0], ["c050", 25, 0, -1, 60, 19, 0, 15, 3, 6, 836, 0, 19, 6, 17, 0], ["c100", 50, 6, 12, 30, 0, 0, 7, 0, 8, 0, 0, 12, 5, 12, 103], ["c102", 51, 6, 12, 29, 3, 0, 3, 0, 7, 81, 0, 12, 5, 12, 97]]:
     local rec is sup_run of [f"C5.sp.{cs[0]}.run", ic_sp, tr.de, eff_gain of (0.5), 0.02, 1500, 25, cs[1], tr.P, method, freeze]
     check_exact of [f"C5.sp.{cs[0]}.seed", rec.seed, ic_sp[2]]
     check_exact of [f"C5.sp.{cs[0]}.osc", osc_count of (rec), cs[2]]
@@ -599,71 +586,24 @@ for cs in [["c010", 5, 0, -1, 300, 140, 92, 28, 3, 14, 23736, 18064, 113, 0, 37,
     # information.
     if cs[2] > 0:
         check_exact of [f"C5.sp.{cs[0]}.at", first_osc of (rec), cs[3]]
-        # phugoid#8: c100 returns oscillating on 6 reads and c102 on 2 (BELOW-FLOOR), so
-        # `.at` alone pins the first and leaves the rest free; the order
-        # checksum C4.ph and C5.p4 carry pins them all.
+        # Onset alone leaves all subsequent engagements unconstrained.
         check_exact of [f"C5.sp.{cs[0]}.oidx", verdict_oidx of (rec), cs[15]]
 
-# SUPERSEDED physical interpretation: the band/disjoint claims below
-# were made before #1045 and with fabricated observer seeds. p045, p100
-# and p370 now remain EMPIRICAL: half-excitation changes 38/888, 23/400
-# and 1/108 verdicts. p365 passes both variations (0/109).
-# C5.P3b — the PHUGOID half of prediction 3, which the rung asserted and
-# never measured until round 18. The claim is that no single cadence
-# serves both modes; the SP half was swept, the phugoid half was not.
-# Measured: the phugoid never says `oscillating` at any cadence inside the
-# SP's sighted band (0.42-1.00 s) and is first sighted at 3.70 s -- so the
-# two bands are DISJOINT and the pre-registered claim holds on both sides.
-#
-# Round 19 corrected two things about round 18's version of this block.
-# (1) It flew cadence 8 = 0.40 s, which is the SP's LAST BLIND cadence,
-# outside the sighted band it was meant to overlap -- the off-by-one-cadence
-# class round 17 found on the upper edge, recurring in the next round's fix.
-# The in-band cadence at dt=0.05 is 9 (0.45 s).
-# (2) It pinned only `osc = 0`, so relabelling the whole stream to
-# `diverging` -- the exact mutation round 18 had just closed on a020 --
-# passed 116/116 and every plant. Both rows now carry the closed
-# distribution and the order checksum every other verdict stream here has.
-#
-# And "blind" is the wrong word, as this rung's own prediction-1 write-up
-# says: the observer is not silent, it is loud and wrong. At 1 Hz -- the
-# literal case GAPS.md G4 / EigenScript#1044 is built on -- the phugoid
-# yields FIVE classes and 120 `diverging` reads on a healthy decaying mode.
-# That strengthens prediction 3 rather than weakening it, and the rung's
-# own upstream evidence at that cadence was pinned nowhere until now.
-# Round 24: the SP half pins all four band edges precisely so no windowing
-# change can restore the monotone story; the phugoid half shipped two
-# INTERIOR points and left its published lower edge -- "first sighted at
-# 3.70 s", the number the DISJOINT claim rests on -- pinned nowhere. Both
-# edges now bracketed at one-cadence resolution, as the SP's are.
-# These are verdict streams, so they get the full family -- the streamfam
-# gate rejected a `dist=none` declaration for them, which is the gate
-# catching its own author doing the thing it was built to stop.
-# C5.ph.p365: moving 109->99, runs 1->7, maxrun 109->90. D2 tests a recent running lower best, replacing the contraction test; these remain stream fingerprints, with modal truth and BELOW-FLOOR classes unchanged.
-# C5.ph.p370: moving 107->97, runs 3->9. D2 tests a recent running lower best, replacing the contraction test; these remain stream fingerprints, with modal truth and BELOW-FLOOR classes unchanged.
-for pe in [["p365", 73, 0, 109, 0, 99, 7, 90, -1], ["p370", 74, 1, 108, 0, 97, 9, 66, 41]]:
+# Both cadences detect the phugoid. Half excitation changes both streams,
+# so neither count establishes a physical boundary for supervision.
+for pe in [["p365", 73, 3, 109, 0, 97, 12, 76, 16, 151], ["p370", 74, 7, 108, 0, 92, 18, 33, 16, 426]]:
     local erec is sup_run of [f"C5.ph.{pe[0]}.run", ic_ph, tr.de, eff_gain of (0.5), 0.05, 8000, 100, pe[1], tr.P, method, freeze]
     check_exact of [f"C5.ph.{pe[0]}.osc", osc_count of (erec), pe[2]]
     check_exact of [f"C5.ph.{pe[0]}.reads", len of erec.verdict, pe[3]]
     check_exact of [f"C5.ph.{pe[0]}.stable", verdict_count of [erec, "stable"], pe[4]]
     check_exact of [f"C5.ph.{pe[0]}.moving", verdict_count of [erec, "moving"], pe[5]]
-    # D2 sets ten recent running lower bests on each edge stream; retain
-    # their class as finite-window divergence on a live phugoid.
-    check_exact of [f"C5.ph.{pe[0]}.improving", verdict_count of [erec, "improving"], 10]
+    check_exact of [f"C5.ph.{pe[0]}.improving", verdict_count of [erec, "improving"], 9]
     check_exact of [f"C5.ph.{pe[0]}.runs", verdict_runs of (erec), pe[6]]
     check_exact of [f"C5.ph.{pe[0]}.maxrun", verdict_maxrun of (erec), pe[7]]
-    # WHERE it oscillates, not just that it does. Round 25: p370 was the
-    # only one of the rung's eight oscillating-emitting streams with no
-    # position pin, so its single sighting could be transposed 111 s -- from
-    # t = 155.4 s (2.5 phugoid periods after the window fills) to t = 44.4 s
-    # (two reads after) -- with the ENTIRE suite byte-identical. That
-    # inverts this rung's own detection-latency story on the mode it says
-    # IS actionable, and latency is the quantity prediction 3 rests on.
-    # Ninth twinning instance, inside the round that extracted the arms
-    # meant to stop it: the SP loop emits `.at` under exactly this guard
-    # and the phugoid loop written to mirror it did not.
-    if pe[2] > 0:
-        check_exact of [f"C5.ph.{pe[0]}.at", first_osc of (erec), pe[8]]
+    # Every oscillating verdict switches on gain. Pin onset and the index
+    # sum because later engagements also change the sampled trajectory.
+    check_exact of [f"C5.ph.{pe[0]}.at", first_osc of (erec), pe[8]]
+    check_exact of [f"C5.ph.{pe[0]}.oidx", verdict_oidx of (erec), pe[9]]
 
 # C5.ph.p045: improving 37->27, runs 52->38, moving 486->496. D2 tests a recent running lower best, replacing the contraction test; these remain stream fingerprints, with modal truth and BELOW-FLOOR classes unchanged.
 # C5.ph.p100: improving 10->14, runs 52->38, moving 272->268. D2 tests a recent running lower best, replacing the contraction test; these remain stream fingerprints, with modal truth and BELOW-FLOOR classes unchanged.
@@ -903,8 +843,8 @@ for ramp in [["a020", 0.2, 57, 79, 9, 20, 2569, 0, 0, 0, 0, 17], ["a030", 0.3, 5
 
 print of f"CHECKS_RUN {checks_run}"
 print of f"FAILURES {failures}"
-if checks_run != 258:
-    print of f"FAIL harness: expected exactly 258 checks, ran {checks_run}"
+if checks_run != 261:
+    print of f"FAIL harness: expected exactly 261 checks, ran {checks_run}"
     exit of 1
 if failures > 0:
     exit of 1

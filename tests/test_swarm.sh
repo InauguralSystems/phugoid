@@ -49,7 +49,7 @@ NT=$(grep -c '^p3truth ac=' "$OUT" || true)
 [ "$NT" = "4" ] || { echo "FAIL: P3 truth table produced $NT rows, expected 4"; exit 1; }
 EXPECTED_P3_ROWS=0
 while read -r want; do
-    # Comments document each moved pin; every actual row is still checked.
+    # Ignore explanatory comments while checking every data row.
     [[ "$want" == \#* ]] && continue
     EXPECTED_P3_ROWS=$((EXPECTED_P3_ROWS+1))
     grep -qxF "$want" "$OUT" || { echo "FAIL: P3 row drifted: $want"; grep -E '^p3(truth| unit=|n |ph |nc |mono )' "$OUT"; exit 1; }
@@ -58,8 +58,7 @@ p3truth ac=0 sp=0.02 u_pp_first=337 u_pp_last=181 q_pp_first=1057 q_pp_last=103 
 p3truth ac=0 sp=0.05 u_pp_first=844 u_pp_last=452 q_pp_first=2643 q_pp_last=257 amp=240
 p3truth ac=1 sp=0.02 u_pp_first=656 u_pp_last=352 q_pp_first=2055 q_pp_last=200 amp=186
 p3truth ac=1 sp=0.05 u_pp_first=1641 u_pp_last=880 q_pp_first=5134 q_pp_last=501 amp=466
-# p3 unit=rad ac=0 sp=0.02 cad=74: moving 108->98, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=rad ac=0 sp=0.02 cad=74 reads=108 conv=0 osc=0 moving=98 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=0 fquiet=0 fnoclaim=98 fother=1
+p3 unit=rad ac=0 sp=0.02 cad=74 reads=108 conv=0 osc=5 moving=93 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=5 fquiet=0 fnoclaim=93 fother=1
 # p3 unit=rad ac=0 sp=0.02 cad=84: moving 43->34, improving 0->9. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=rad ac=0 sp=0.02 cad=84 reads=95 conv=0 osc=52 moving=34 stable=0 equil=0 improving=9 diverging=0 other=0 full=86 fosc=52 fquiet=0 fnoclaim=34 fother=0
 # p3 unit=rad ac=0 sp=0.02 cad=94: moving 23->15, improving 0->8. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
@@ -68,14 +67,10 @@ p3 unit=rad ac=0 sp=0.02 cad=94 reads=85 conv=0 osc=62 moving=15 stable=0 equil=
 p3 unit=rad ac=0 sp=0.02 cad=104 reads=76 conv=0 osc=69 moving=0 stable=0 equil=0 improving=7 diverging=0 other=0 full=67 fosc=67 fquiet=0 fnoclaim=0 fother=0
 # p3 unit=rad ac=0 sp=0.02 cad=114: moving 10->0, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=rad ac=0 sp=0.02 cad=114 reads=70 conv=0 osc=60 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=61 fosc=60 fquiet=0 fnoclaim=0 fother=1
-# p3 unit=rad ac=0 sp=0.02 cad=124: moving 13->3, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=rad ac=0 sp=0.02 cad=124 reads=64 conv=0 osc=51 moving=3 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=51 fquiet=0 fnoclaim=3 fother=1
-# p3 unit=rad ac=0 sp=0.02 cad=134: moving 24->14, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=rad ac=0 sp=0.02 cad=134 reads=59 conv=0 osc=35 moving=14 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=35 fquiet=0 fnoclaim=14 fother=1
-# p3 unit=rad ac=0 sp=0.02 cad=148: moving 20->10, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=rad ac=0 sp=0.02 cad=148 reads=54 conv=0 osc=34 moving=10 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=34 fquiet=0 fnoclaim=10 fother=1
-# p3 unit=rad ac=0 sp=0.05 cad=74: moving 108->98, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=rad ac=0 sp=0.05 cad=74 reads=108 conv=0 osc=0 moving=98 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=0 fquiet=0 fnoclaim=98 fother=1
+p3 unit=rad ac=0 sp=0.02 cad=124 reads=64 conv=0 osc=54 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=54 fquiet=0 fnoclaim=0 fother=1
+p3 unit=rad ac=0 sp=0.02 cad=134 reads=59 conv=0 osc=49 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=49 fquiet=0 fnoclaim=0 fother=1
+p3 unit=rad ac=0 sp=0.02 cad=148 reads=54 conv=0 osc=44 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=44 fquiet=0 fnoclaim=0 fother=1
+p3 unit=rad ac=0 sp=0.05 cad=74 reads=108 conv=0 osc=4 moving=94 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=4 fquiet=0 fnoclaim=94 fother=1
 # p3 unit=rad ac=0 sp=0.05 cad=84: moving 43->34, improving 0->9. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=rad ac=0 sp=0.05 cad=84 reads=95 conv=0 osc=52 moving=34 stable=0 equil=0 improving=9 diverging=0 other=0 full=86 fosc=52 fquiet=0 fnoclaim=34 fother=0
 # p3 unit=rad ac=0 sp=0.05 cad=94: moving 23->15, improving 0->8. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
@@ -84,14 +79,10 @@ p3 unit=rad ac=0 sp=0.05 cad=94 reads=85 conv=0 osc=62 moving=15 stable=0 equil=
 p3 unit=rad ac=0 sp=0.05 cad=104 reads=76 conv=0 osc=69 moving=0 stable=0 equil=0 improving=7 diverging=0 other=0 full=67 fosc=67 fquiet=0 fnoclaim=0 fother=0
 # p3 unit=rad ac=0 sp=0.05 cad=114: moving 10->0, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=rad ac=0 sp=0.05 cad=114 reads=70 conv=0 osc=60 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=61 fosc=60 fquiet=0 fnoclaim=0 fother=1
-# p3 unit=rad ac=0 sp=0.05 cad=124: moving 12->2, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=rad ac=0 sp=0.05 cad=124 reads=64 conv=0 osc=52 moving=2 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=52 fquiet=0 fnoclaim=2 fother=1
-# p3 unit=rad ac=0 sp=0.05 cad=134: moving 24->14, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=rad ac=0 sp=0.05 cad=134 reads=59 conv=0 osc=35 moving=14 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=35 fquiet=0 fnoclaim=14 fother=1
-# p3 unit=rad ac=0 sp=0.05 cad=148: moving 20->10, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=rad ac=0 sp=0.05 cad=148 reads=54 conv=0 osc=34 moving=10 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=34 fquiet=0 fnoclaim=10 fother=1
-# p3 unit=rad ac=1 sp=0.02 cad=74: moving 108->98, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=rad ac=1 sp=0.02 cad=74 reads=108 conv=0 osc=0 moving=98 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=0 fquiet=0 fnoclaim=98 fother=1
+p3 unit=rad ac=0 sp=0.05 cad=124 reads=64 conv=0 osc=54 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=54 fquiet=0 fnoclaim=0 fother=1
+p3 unit=rad ac=0 sp=0.05 cad=134 reads=59 conv=0 osc=49 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=49 fquiet=0 fnoclaim=0 fother=1
+p3 unit=rad ac=0 sp=0.05 cad=148 reads=54 conv=0 osc=44 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=44 fquiet=0 fnoclaim=0 fother=1
+p3 unit=rad ac=1 sp=0.02 cad=74 reads=108 conv=0 osc=4 moving=94 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=4 fquiet=0 fnoclaim=94 fother=1
 # p3 unit=rad ac=1 sp=0.02 cad=84: moving 43->34, improving 0->9. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=rad ac=1 sp=0.02 cad=84 reads=95 conv=0 osc=52 moving=34 stable=0 equil=0 improving=9 diverging=0 other=0 full=86 fosc=52 fquiet=0 fnoclaim=34 fother=0
 # p3 unit=rad ac=1 sp=0.02 cad=94: moving 23->15, improving 0->8. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
@@ -100,14 +91,10 @@ p3 unit=rad ac=1 sp=0.02 cad=94 reads=85 conv=0 osc=62 moving=15 stable=0 equil=
 p3 unit=rad ac=1 sp=0.02 cad=104 reads=76 conv=0 osc=69 moving=0 stable=0 equil=0 improving=7 diverging=0 other=0 full=67 fosc=67 fquiet=0 fnoclaim=0 fother=0
 # p3 unit=rad ac=1 sp=0.02 cad=114: moving 10->0, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=rad ac=1 sp=0.02 cad=114 reads=70 conv=0 osc=60 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=61 fosc=60 fquiet=0 fnoclaim=0 fother=1
-# p3 unit=rad ac=1 sp=0.02 cad=124: moving 12->2, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=rad ac=1 sp=0.02 cad=124 reads=64 conv=0 osc=52 moving=2 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=52 fquiet=0 fnoclaim=2 fother=1
-# p3 unit=rad ac=1 sp=0.02 cad=134: moving 24->14, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=rad ac=1 sp=0.02 cad=134 reads=59 conv=0 osc=35 moving=14 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=35 fquiet=0 fnoclaim=14 fother=1
-# p3 unit=rad ac=1 sp=0.02 cad=148: moving 20->10, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=rad ac=1 sp=0.02 cad=148 reads=54 conv=0 osc=34 moving=10 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=34 fquiet=0 fnoclaim=10 fother=1
-# p3 unit=rad ac=1 sp=0.05 cad=74: moving 108->98, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=rad ac=1 sp=0.05 cad=74 reads=108 conv=0 osc=0 moving=98 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=0 fquiet=0 fnoclaim=98 fother=1
+p3 unit=rad ac=1 sp=0.02 cad=124 reads=64 conv=0 osc=54 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=54 fquiet=0 fnoclaim=0 fother=1
+p3 unit=rad ac=1 sp=0.02 cad=134 reads=59 conv=0 osc=49 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=49 fquiet=0 fnoclaim=0 fother=1
+p3 unit=rad ac=1 sp=0.02 cad=148 reads=54 conv=0 osc=44 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=44 fquiet=0 fnoclaim=0 fother=1
+p3 unit=rad ac=1 sp=0.05 cad=74 reads=108 conv=0 osc=4 moving=94 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=4 fquiet=0 fnoclaim=94 fother=1
 # p3 unit=rad ac=1 sp=0.05 cad=84: moving 43->34, improving 0->9. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=rad ac=1 sp=0.05 cad=84 reads=95 conv=0 osc=52 moving=34 stable=0 equil=0 improving=9 diverging=0 other=0 full=86 fosc=52 fquiet=0 fnoclaim=34 fother=0
 # p3 unit=rad ac=1 sp=0.05 cad=94: moving 23->15, improving 0->8. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
@@ -116,14 +103,10 @@ p3 unit=rad ac=1 sp=0.05 cad=94 reads=85 conv=0 osc=62 moving=15 stable=0 equil=
 p3 unit=rad ac=1 sp=0.05 cad=104 reads=76 conv=0 osc=69 moving=0 stable=0 equil=0 improving=7 diverging=0 other=0 full=67 fosc=67 fquiet=0 fnoclaim=0 fother=0
 # p3 unit=rad ac=1 sp=0.05 cad=114: moving 10->0, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=rad ac=1 sp=0.05 cad=114 reads=70 conv=0 osc=60 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=61 fosc=60 fquiet=0 fnoclaim=0 fother=1
-# p3 unit=rad ac=1 sp=0.05 cad=124: moving 13->3, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=rad ac=1 sp=0.05 cad=124 reads=64 conv=0 osc=51 moving=3 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=51 fquiet=0 fnoclaim=3 fother=1
-# p3 unit=rad ac=1 sp=0.05 cad=134: moving 24->14, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=rad ac=1 sp=0.05 cad=134 reads=59 conv=0 osc=35 moving=14 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=35 fquiet=0 fnoclaim=14 fother=1
-# p3 unit=rad ac=1 sp=0.05 cad=148: moving 19->9, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=rad ac=1 sp=0.05 cad=148 reads=54 conv=0 osc=35 moving=9 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=35 fquiet=0 fnoclaim=9 fother=1
-# p3 unit=deg ac=0 sp=0.02 cad=74: moving 108->98, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=deg ac=0 sp=0.02 cad=74 reads=108 conv=0 osc=0 moving=98 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=0 fquiet=0 fnoclaim=98 fother=1
+p3 unit=rad ac=1 sp=0.05 cad=124 reads=64 conv=0 osc=54 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=54 fquiet=0 fnoclaim=0 fother=1
+p3 unit=rad ac=1 sp=0.05 cad=134 reads=59 conv=0 osc=49 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=49 fquiet=0 fnoclaim=0 fother=1
+p3 unit=rad ac=1 sp=0.05 cad=148 reads=54 conv=0 osc=44 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=44 fquiet=0 fnoclaim=0 fother=1
+p3 unit=deg ac=0 sp=0.02 cad=74 reads=108 conv=0 osc=5 moving=93 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=5 fquiet=0 fnoclaim=93 fother=1
 # p3 unit=deg ac=0 sp=0.02 cad=84: moving 43->34, improving 0->9. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=deg ac=0 sp=0.02 cad=84 reads=95 conv=0 osc=52 moving=34 stable=0 equil=0 improving=9 diverging=0 other=0 full=86 fosc=52 fquiet=0 fnoclaim=34 fother=0
 # p3 unit=deg ac=0 sp=0.02 cad=94: moving 23->15, improving 0->8. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
@@ -132,14 +115,10 @@ p3 unit=deg ac=0 sp=0.02 cad=94 reads=85 conv=0 osc=62 moving=15 stable=0 equil=
 p3 unit=deg ac=0 sp=0.02 cad=104 reads=76 conv=0 osc=69 moving=0 stable=0 equil=0 improving=7 diverging=0 other=0 full=67 fosc=67 fquiet=0 fnoclaim=0 fother=0
 # p3 unit=deg ac=0 sp=0.02 cad=114: moving 10->0, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=deg ac=0 sp=0.02 cad=114 reads=70 conv=0 osc=60 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=61 fosc=60 fquiet=0 fnoclaim=0 fother=1
-# p3 unit=deg ac=0 sp=0.02 cad=124: moving 13->3, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=deg ac=0 sp=0.02 cad=124 reads=64 conv=0 osc=51 moving=3 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=51 fquiet=0 fnoclaim=3 fother=1
-# p3 unit=deg ac=0 sp=0.02 cad=134: moving 24->14, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=deg ac=0 sp=0.02 cad=134 reads=59 conv=0 osc=35 moving=14 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=35 fquiet=0 fnoclaim=14 fother=1
-# p3 unit=deg ac=0 sp=0.02 cad=148: moving 20->10, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=deg ac=0 sp=0.02 cad=148 reads=54 conv=0 osc=34 moving=10 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=34 fquiet=0 fnoclaim=10 fother=1
-# p3 unit=deg ac=0 sp=0.05 cad=74: moving 108->98, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=deg ac=0 sp=0.05 cad=74 reads=108 conv=0 osc=0 moving=98 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=0 fquiet=0 fnoclaim=98 fother=1
+p3 unit=deg ac=0 sp=0.02 cad=124 reads=64 conv=0 osc=54 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=54 fquiet=0 fnoclaim=0 fother=1
+p3 unit=deg ac=0 sp=0.02 cad=134 reads=59 conv=0 osc=49 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=49 fquiet=0 fnoclaim=0 fother=1
+p3 unit=deg ac=0 sp=0.02 cad=148 reads=54 conv=0 osc=44 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=44 fquiet=0 fnoclaim=0 fother=1
+p3 unit=deg ac=0 sp=0.05 cad=74 reads=108 conv=0 osc=4 moving=94 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=4 fquiet=0 fnoclaim=94 fother=1
 # p3 unit=deg ac=0 sp=0.05 cad=84: moving 43->34, improving 0->9. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=deg ac=0 sp=0.05 cad=84 reads=95 conv=0 osc=52 moving=34 stable=0 equil=0 improving=9 diverging=0 other=0 full=86 fosc=52 fquiet=0 fnoclaim=34 fother=0
 # p3 unit=deg ac=0 sp=0.05 cad=94: moving 23->15, improving 0->8. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
@@ -148,14 +127,10 @@ p3 unit=deg ac=0 sp=0.05 cad=94 reads=85 conv=0 osc=62 moving=15 stable=0 equil=
 p3 unit=deg ac=0 sp=0.05 cad=104 reads=76 conv=0 osc=69 moving=0 stable=0 equil=0 improving=7 diverging=0 other=0 full=67 fosc=67 fquiet=0 fnoclaim=0 fother=0
 # p3 unit=deg ac=0 sp=0.05 cad=114: moving 10->0, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=deg ac=0 sp=0.05 cad=114 reads=70 conv=0 osc=60 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=61 fosc=60 fquiet=0 fnoclaim=0 fother=1
-# p3 unit=deg ac=0 sp=0.05 cad=124: moving 12->2, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=deg ac=0 sp=0.05 cad=124 reads=64 conv=0 osc=52 moving=2 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=52 fquiet=0 fnoclaim=2 fother=1
-# p3 unit=deg ac=0 sp=0.05 cad=134: moving 24->14, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=deg ac=0 sp=0.05 cad=134 reads=59 conv=0 osc=35 moving=14 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=35 fquiet=0 fnoclaim=14 fother=1
-# p3 unit=deg ac=0 sp=0.05 cad=148: moving 20->10, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=deg ac=0 sp=0.05 cad=148 reads=54 conv=0 osc=34 moving=10 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=34 fquiet=0 fnoclaim=10 fother=1
-# p3 unit=deg ac=1 sp=0.02 cad=74: moving 108->98, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=deg ac=1 sp=0.02 cad=74 reads=108 conv=0 osc=0 moving=98 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=0 fquiet=0 fnoclaim=98 fother=1
+p3 unit=deg ac=0 sp=0.05 cad=124 reads=64 conv=0 osc=54 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=54 fquiet=0 fnoclaim=0 fother=1
+p3 unit=deg ac=0 sp=0.05 cad=134 reads=59 conv=0 osc=49 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=49 fquiet=0 fnoclaim=0 fother=1
+p3 unit=deg ac=0 sp=0.05 cad=148 reads=54 conv=0 osc=44 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=44 fquiet=0 fnoclaim=0 fother=1
+p3 unit=deg ac=1 sp=0.02 cad=74 reads=108 conv=0 osc=4 moving=94 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=4 fquiet=0 fnoclaim=94 fother=1
 # p3 unit=deg ac=1 sp=0.02 cad=84: moving 43->34, improving 0->9. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=deg ac=1 sp=0.02 cad=84 reads=95 conv=0 osc=52 moving=34 stable=0 equil=0 improving=9 diverging=0 other=0 full=86 fosc=52 fquiet=0 fnoclaim=34 fother=0
 # p3 unit=deg ac=1 sp=0.02 cad=94: moving 23->15, improving 0->8. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
@@ -164,14 +139,10 @@ p3 unit=deg ac=1 sp=0.02 cad=94 reads=85 conv=0 osc=62 moving=15 stable=0 equil=
 p3 unit=deg ac=1 sp=0.02 cad=104 reads=76 conv=0 osc=69 moving=0 stable=0 equil=0 improving=7 diverging=0 other=0 full=67 fosc=67 fquiet=0 fnoclaim=0 fother=0
 # p3 unit=deg ac=1 sp=0.02 cad=114: moving 10->0, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=deg ac=1 sp=0.02 cad=114 reads=70 conv=0 osc=60 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=61 fosc=60 fquiet=0 fnoclaim=0 fother=1
-# p3 unit=deg ac=1 sp=0.02 cad=124: moving 12->2, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=deg ac=1 sp=0.02 cad=124 reads=64 conv=0 osc=52 moving=2 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=52 fquiet=0 fnoclaim=2 fother=1
-# p3 unit=deg ac=1 sp=0.02 cad=134: moving 24->14, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=deg ac=1 sp=0.02 cad=134 reads=59 conv=0 osc=35 moving=14 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=35 fquiet=0 fnoclaim=14 fother=1
-# p3 unit=deg ac=1 sp=0.02 cad=148: moving 20->10, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=deg ac=1 sp=0.02 cad=148 reads=54 conv=0 osc=34 moving=10 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=34 fquiet=0 fnoclaim=10 fother=1
-# p3 unit=deg ac=1 sp=0.05 cad=74: moving 108->98, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=deg ac=1 sp=0.05 cad=74 reads=108 conv=0 osc=0 moving=98 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=0 fquiet=0 fnoclaim=98 fother=1
+p3 unit=deg ac=1 sp=0.02 cad=124 reads=64 conv=0 osc=54 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=54 fquiet=0 fnoclaim=0 fother=1
+p3 unit=deg ac=1 sp=0.02 cad=134 reads=59 conv=0 osc=49 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=49 fquiet=0 fnoclaim=0 fother=1
+p3 unit=deg ac=1 sp=0.02 cad=148 reads=54 conv=0 osc=44 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=44 fquiet=0 fnoclaim=0 fother=1
+p3 unit=deg ac=1 sp=0.05 cad=74 reads=108 conv=0 osc=4 moving=94 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=4 fquiet=0 fnoclaim=94 fother=1
 # p3 unit=deg ac=1 sp=0.05 cad=84: moving 43->34, improving 0->9. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=deg ac=1 sp=0.05 cad=84 reads=95 conv=0 osc=52 moving=34 stable=0 equil=0 improving=9 diverging=0 other=0 full=86 fosc=52 fquiet=0 fnoclaim=34 fother=0
 # p3 unit=deg ac=1 sp=0.05 cad=94: moving 23->15, improving 0->8. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
@@ -180,14 +151,10 @@ p3 unit=deg ac=1 sp=0.05 cad=94 reads=85 conv=0 osc=62 moving=15 stable=0 equil=
 p3 unit=deg ac=1 sp=0.05 cad=104 reads=76 conv=0 osc=69 moving=0 stable=0 equil=0 improving=7 diverging=0 other=0 full=67 fosc=67 fquiet=0 fnoclaim=0 fother=0
 # p3 unit=deg ac=1 sp=0.05 cad=114: moving 10->0, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=deg ac=1 sp=0.05 cad=114 reads=70 conv=0 osc=60 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=61 fosc=60 fquiet=0 fnoclaim=0 fother=1
-# p3 unit=deg ac=1 sp=0.05 cad=124: moving 13->3, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=deg ac=1 sp=0.05 cad=124 reads=64 conv=0 osc=51 moving=3 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=51 fquiet=0 fnoclaim=3 fother=1
-# p3 unit=deg ac=1 sp=0.05 cad=134: moving 24->14, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=deg ac=1 sp=0.05 cad=134 reads=59 conv=0 osc=35 moving=14 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=35 fquiet=0 fnoclaim=14 fother=1
-# p3 unit=deg ac=1 sp=0.05 cad=148: moving 19->9, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=deg ac=1 sp=0.05 cad=148 reads=54 conv=0 osc=35 moving=9 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=35 fquiet=0 fnoclaim=9 fother=1
-# p3 unit=mrad ac=0 sp=0.02 cad=74: moving 108->98, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=mrad ac=0 sp=0.02 cad=74 reads=108 conv=0 osc=0 moving=98 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=0 fquiet=0 fnoclaim=98 fother=1
+p3 unit=deg ac=1 sp=0.05 cad=124 reads=64 conv=0 osc=54 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=54 fquiet=0 fnoclaim=0 fother=1
+p3 unit=deg ac=1 sp=0.05 cad=134 reads=59 conv=0 osc=49 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=49 fquiet=0 fnoclaim=0 fother=1
+p3 unit=deg ac=1 sp=0.05 cad=148 reads=54 conv=0 osc=44 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=44 fquiet=0 fnoclaim=0 fother=1
+p3 unit=mrad ac=0 sp=0.02 cad=74 reads=108 conv=0 osc=5 moving=93 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=5 fquiet=0 fnoclaim=93 fother=1
 # p3 unit=mrad ac=0 sp=0.02 cad=84: moving 43->34, improving 0->9. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=mrad ac=0 sp=0.02 cad=84 reads=95 conv=0 osc=52 moving=34 stable=0 equil=0 improving=9 diverging=0 other=0 full=86 fosc=52 fquiet=0 fnoclaim=34 fother=0
 # p3 unit=mrad ac=0 sp=0.02 cad=94: moving 23->15, improving 0->8. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
@@ -196,14 +163,10 @@ p3 unit=mrad ac=0 sp=0.02 cad=94 reads=85 conv=0 osc=62 moving=15 stable=0 equil
 p3 unit=mrad ac=0 sp=0.02 cad=104 reads=76 conv=0 osc=69 moving=0 stable=0 equil=0 improving=7 diverging=0 other=0 full=67 fosc=67 fquiet=0 fnoclaim=0 fother=0
 # p3 unit=mrad ac=0 sp=0.02 cad=114: moving 10->0, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=mrad ac=0 sp=0.02 cad=114 reads=70 conv=0 osc=60 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=61 fosc=60 fquiet=0 fnoclaim=0 fother=1
-# p3 unit=mrad ac=0 sp=0.02 cad=124: moving 13->3, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=mrad ac=0 sp=0.02 cad=124 reads=64 conv=0 osc=51 moving=3 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=51 fquiet=0 fnoclaim=3 fother=1
-# p3 unit=mrad ac=0 sp=0.02 cad=134: moving 24->14, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=mrad ac=0 sp=0.02 cad=134 reads=59 conv=0 osc=35 moving=14 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=35 fquiet=0 fnoclaim=14 fother=1
-# p3 unit=mrad ac=0 sp=0.02 cad=148: moving 20->10, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=mrad ac=0 sp=0.02 cad=148 reads=54 conv=0 osc=34 moving=10 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=34 fquiet=0 fnoclaim=10 fother=1
-# p3 unit=mrad ac=0 sp=0.05 cad=74: moving 108->98, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=mrad ac=0 sp=0.05 cad=74 reads=108 conv=0 osc=0 moving=98 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=0 fquiet=0 fnoclaim=98 fother=1
+p3 unit=mrad ac=0 sp=0.02 cad=124 reads=64 conv=0 osc=54 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=54 fquiet=0 fnoclaim=0 fother=1
+p3 unit=mrad ac=0 sp=0.02 cad=134 reads=59 conv=0 osc=49 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=49 fquiet=0 fnoclaim=0 fother=1
+p3 unit=mrad ac=0 sp=0.02 cad=148 reads=54 conv=0 osc=44 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=44 fquiet=0 fnoclaim=0 fother=1
+p3 unit=mrad ac=0 sp=0.05 cad=74 reads=108 conv=0 osc=4 moving=94 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=4 fquiet=0 fnoclaim=94 fother=1
 # p3 unit=mrad ac=0 sp=0.05 cad=84: moving 43->34, improving 0->9. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=mrad ac=0 sp=0.05 cad=84 reads=95 conv=0 osc=52 moving=34 stable=0 equil=0 improving=9 diverging=0 other=0 full=86 fosc=52 fquiet=0 fnoclaim=34 fother=0
 # p3 unit=mrad ac=0 sp=0.05 cad=94: moving 23->15, improving 0->8. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
@@ -212,14 +175,10 @@ p3 unit=mrad ac=0 sp=0.05 cad=94 reads=85 conv=0 osc=62 moving=15 stable=0 equil
 p3 unit=mrad ac=0 sp=0.05 cad=104 reads=76 conv=0 osc=69 moving=0 stable=0 equil=0 improving=7 diverging=0 other=0 full=67 fosc=67 fquiet=0 fnoclaim=0 fother=0
 # p3 unit=mrad ac=0 sp=0.05 cad=114: moving 10->0, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=mrad ac=0 sp=0.05 cad=114 reads=70 conv=0 osc=60 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=61 fosc=60 fquiet=0 fnoclaim=0 fother=1
-# p3 unit=mrad ac=0 sp=0.05 cad=124: moving 12->2, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=mrad ac=0 sp=0.05 cad=124 reads=64 conv=0 osc=52 moving=2 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=52 fquiet=0 fnoclaim=2 fother=1
-# p3 unit=mrad ac=0 sp=0.05 cad=134: moving 24->14, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=mrad ac=0 sp=0.05 cad=134 reads=59 conv=0 osc=35 moving=14 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=35 fquiet=0 fnoclaim=14 fother=1
-# p3 unit=mrad ac=0 sp=0.05 cad=148: moving 20->10, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=mrad ac=0 sp=0.05 cad=148 reads=54 conv=0 osc=34 moving=10 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=34 fquiet=0 fnoclaim=10 fother=1
-# p3 unit=mrad ac=1 sp=0.02 cad=74: moving 108->98, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=mrad ac=1 sp=0.02 cad=74 reads=108 conv=0 osc=0 moving=98 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=0 fquiet=0 fnoclaim=98 fother=1
+p3 unit=mrad ac=0 sp=0.05 cad=124 reads=64 conv=0 osc=54 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=54 fquiet=0 fnoclaim=0 fother=1
+p3 unit=mrad ac=0 sp=0.05 cad=134 reads=59 conv=0 osc=49 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=49 fquiet=0 fnoclaim=0 fother=1
+p3 unit=mrad ac=0 sp=0.05 cad=148 reads=54 conv=0 osc=44 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=44 fquiet=0 fnoclaim=0 fother=1
+p3 unit=mrad ac=1 sp=0.02 cad=74 reads=108 conv=0 osc=4 moving=94 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=4 fquiet=0 fnoclaim=94 fother=1
 # p3 unit=mrad ac=1 sp=0.02 cad=84: moving 43->34, improving 0->9. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=mrad ac=1 sp=0.02 cad=84 reads=95 conv=0 osc=52 moving=34 stable=0 equil=0 improving=9 diverging=0 other=0 full=86 fosc=52 fquiet=0 fnoclaim=34 fother=0
 # p3 unit=mrad ac=1 sp=0.02 cad=94: moving 23->15, improving 0->8. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
@@ -228,14 +187,10 @@ p3 unit=mrad ac=1 sp=0.02 cad=94 reads=85 conv=0 osc=62 moving=15 stable=0 equil
 p3 unit=mrad ac=1 sp=0.02 cad=104 reads=76 conv=0 osc=69 moving=0 stable=0 equil=0 improving=7 diverging=0 other=0 full=67 fosc=67 fquiet=0 fnoclaim=0 fother=0
 # p3 unit=mrad ac=1 sp=0.02 cad=114: moving 10->0, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=mrad ac=1 sp=0.02 cad=114 reads=70 conv=0 osc=60 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=61 fosc=60 fquiet=0 fnoclaim=0 fother=1
-# p3 unit=mrad ac=1 sp=0.02 cad=124: moving 12->2, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=mrad ac=1 sp=0.02 cad=124 reads=64 conv=0 osc=52 moving=2 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=52 fquiet=0 fnoclaim=2 fother=1
-# p3 unit=mrad ac=1 sp=0.02 cad=134: moving 24->14, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=mrad ac=1 sp=0.02 cad=134 reads=59 conv=0 osc=35 moving=14 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=35 fquiet=0 fnoclaim=14 fother=1
-# p3 unit=mrad ac=1 sp=0.02 cad=148: moving 20->10, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=mrad ac=1 sp=0.02 cad=148 reads=54 conv=0 osc=34 moving=10 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=34 fquiet=0 fnoclaim=10 fother=1
-# p3 unit=mrad ac=1 sp=0.05 cad=74: moving 108->98, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=mrad ac=1 sp=0.05 cad=74 reads=108 conv=0 osc=0 moving=98 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=0 fquiet=0 fnoclaim=98 fother=1
+p3 unit=mrad ac=1 sp=0.02 cad=124 reads=64 conv=0 osc=54 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=54 fquiet=0 fnoclaim=0 fother=1
+p3 unit=mrad ac=1 sp=0.02 cad=134 reads=59 conv=0 osc=49 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=49 fquiet=0 fnoclaim=0 fother=1
+p3 unit=mrad ac=1 sp=0.02 cad=148 reads=54 conv=0 osc=44 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=44 fquiet=0 fnoclaim=0 fother=1
+p3 unit=mrad ac=1 sp=0.05 cad=74 reads=108 conv=0 osc=4 moving=94 stable=0 equil=0 improving=10 diverging=0 other=0 full=99 fosc=4 fquiet=0 fnoclaim=94 fother=1
 # p3 unit=mrad ac=1 sp=0.05 cad=84: moving 43->34, improving 0->9. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=mrad ac=1 sp=0.05 cad=84 reads=95 conv=0 osc=52 moving=34 stable=0 equil=0 improving=9 diverging=0 other=0 full=86 fosc=52 fquiet=0 fnoclaim=34 fother=0
 # p3 unit=mrad ac=1 sp=0.05 cad=94: moving 23->15, improving 0->8. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
@@ -244,12 +199,9 @@ p3 unit=mrad ac=1 sp=0.05 cad=94 reads=85 conv=0 osc=62 moving=15 stable=0 equil
 p3 unit=mrad ac=1 sp=0.05 cad=104 reads=76 conv=0 osc=69 moving=0 stable=0 equil=0 improving=7 diverging=0 other=0 full=67 fosc=67 fquiet=0 fnoclaim=0 fother=0
 # p3 unit=mrad ac=1 sp=0.05 cad=114: moving 10->0, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
 p3 unit=mrad ac=1 sp=0.05 cad=114 reads=70 conv=0 osc=60 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=61 fosc=60 fquiet=0 fnoclaim=0 fother=1
-# p3 unit=mrad ac=1 sp=0.05 cad=124: moving 13->3, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=mrad ac=1 sp=0.05 cad=124 reads=64 conv=0 osc=51 moving=3 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=51 fquiet=0 fnoclaim=3 fother=1
-# p3 unit=mrad ac=1 sp=0.05 cad=134: moving 24->14, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=mrad ac=1 sp=0.05 cad=134 reads=59 conv=0 osc=35 moving=14 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=35 fquiet=0 fnoclaim=14 fother=1
-# p3 unit=mrad ac=1 sp=0.05 cad=148: moving 19->9, improving 0->10. D2 uses recent significant lower bests; analytical modal truth remains a live oscillation, so these remain regression fingerprints of its finite-window misreads.
-p3 unit=mrad ac=1 sp=0.05 cad=148 reads=54 conv=0 osc=35 moving=9 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=35 fquiet=0 fnoclaim=9 fother=1
+p3 unit=mrad ac=1 sp=0.05 cad=124 reads=64 conv=0 osc=54 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=55 fosc=54 fquiet=0 fnoclaim=0 fother=1
+p3 unit=mrad ac=1 sp=0.05 cad=134 reads=59 conv=0 osc=49 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=50 fosc=49 fquiet=0 fnoclaim=0 fother=1
+p3 unit=mrad ac=1 sp=0.05 cad=148 reads=54 conv=0 osc=44 moving=0 stable=0 equil=0 improving=10 diverging=0 other=0 full=45 fosc=44 fquiet=0 fnoclaim=0 fother=1
 # p3mono kind=decay_slow unit=rad cad=94: D2 replaces contraction with running lower bests. The exponential controls decay monotonically (improving); the ramp/noise controls retain their independently generated trajectories and their full-window populations.
 p3mono kind=decay_slow unit=rad cad=94 full=75 fosc=0 conv=0 stable=0 moving=0 improving=75 diverging=0 equil=0
 # p3mono kind=decay_slow unit=rad cad=104: D2 replaces contraction with running lower bests. The exponential controls decay monotonically (improving); the ramp/noise controls retain their independently generated trajectories and their full-window populations.
@@ -340,18 +292,18 @@ p3nc unit=deg cad=94 full=76 fosc=0
 p3nc unit=deg cad=104 full=67 fosc=0
 p3nc unit=mrad cad=94 full=76 fosc=0
 p3nc unit=mrad cad=104 full=67 fosc=0
-p3ph ac=0 cad=74 phase=0 full=99 fosc=0
-p3ph ac=0 cad=74 phase=7 full=99 fosc=0
-p3ph ac=0 cad=74 phase=18 full=98 fosc=0
-p3ph ac=0 cad=74 phase=37 full=98 fosc=1
-p3ph ac=0 cad=74 phase=55 full=98 fosc=0
-p3ph ac=0 cad=74 phase=66 full=98 fosc=0
-p3ph ac=1 cad=74 phase=0 full=99 fosc=0
-p3ph ac=1 cad=74 phase=7 full=99 fosc=1
-p3ph ac=1 cad=74 phase=18 full=98 fosc=0
-p3ph ac=1 cad=74 phase=37 full=98 fosc=1
-p3ph ac=1 cad=74 phase=55 full=98 fosc=0
-p3ph ac=1 cad=74 phase=66 full=98 fosc=0
+p3ph ac=0 cad=74 phase=0 full=99 fosc=4
+p3ph ac=0 cad=74 phase=7 full=99 fosc=5
+p3ph ac=0 cad=74 phase=18 full=98 fosc=5
+p3ph ac=0 cad=74 phase=37 full=98 fosc=5
+p3ph ac=0 cad=74 phase=55 full=98 fosc=4
+p3ph ac=0 cad=74 phase=66 full=98 fosc=5
+p3ph ac=1 cad=74 phase=0 full=99 fosc=4
+p3ph ac=1 cad=74 phase=7 full=99 fosc=4
+p3ph ac=1 cad=74 phase=18 full=98 fosc=5
+p3ph ac=1 cad=74 phase=37 full=98 fosc=5
+p3ph ac=1 cad=74 phase=55 full=98 fosc=4
+p3ph ac=1 cad=74 phase=66 full=98 fosc=5
 p3n n=2 sp=0.05 cad=94 reads=170 alerts=124 per_ac_permille=729 sweeps=85 firing=62 fleet_permille=729 fsweeps=76 ffiring=61 ffleet_permille=803 first=8 last=84 per=[62, 62]
 p3n n=4 sp=0.05 cad=94 reads=340 alerts=248 per_ac_permille=729 sweeps=85 firing=62 fleet_permille=729 fsweeps=76 ffiring=61 ffleet_permille=803 first=8 last=84 per=[62, 62, 62, 62]
 p3n n=8 sp=0.05 cad=94 reads=680 alerts=496 per_ac_permille=729 sweeps=85 firing=62 fleet_permille=729 fsweeps=76 ffiring=61 ffleet_permille=803 first=8 last=84 per=[62, 62, 62, 62, 62, 62, 62, 62]
@@ -360,7 +312,7 @@ P3ROWS
 # Pin the original literal-row population: comments cannot disable an expectation.
 [ "$EXPECTED_P3_ROWS" -eq 164 ] || { echo "FAIL: P3 exact-row expectation population $EXPECTED_P3_ROWS, expected 164"; exit 1; }
 grep -q '^p3 total reads across the sweep: 7332$' "$OUT" || { echo "FAIL: P3 sweep population changed"; exit 1; }
-grep -q '^p3ph total detections across the phase sweep: 3$' "$OUT" || { echo "FAIL: P3 phase-sweep population changed"; exit 1; }
+grep -q '^p3ph total detections across the phase sweep: 55$' "$OUT" || { echo "FAIL: P3 phase-sweep population changed"; exit 1; }
 grep -q '^p3nc total detections on the equilibrium aircraft: 0$' "$OUT" || { echo "FAIL: negative-control population changed"; exit 1; }
 grep -q '^p3mono total detections on monotone channels: 0$' "$OUT" || { echo "FAIL: monotone-control population changed"; exit 1; }
 grep -q '^p3mono minimum detections on the aperiodic-noise channel: 44$' "$OUT" || { echo "FAIL: noise-control detection changed"; exit 1; }

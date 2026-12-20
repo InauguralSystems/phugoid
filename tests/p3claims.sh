@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # p3claims.sh -- P3's CLAIM assertions, as one shared implementation.
-# IDs: P3.truth.alive, P3.rows, P3.blind74, P3.unitdep, P3.phase,
+# IDs: P3.truth.alive, P3.rows, P3.detect74, P3.unitdep, P3.phase,
 # P3.partition, P3.control, P3.monotone, P3.noise, P3.profile, P3.nuisance,
 # P3.monoclass, P3.unitid, P3.truth.unit, P3.tail, P3.nfleet.
 # (Round 37: this list declared 11 while the file emitted 16 -- the
@@ -38,13 +38,8 @@
 # (fquiet/full) is the dangerous direction. Both are graded, and the unit
 # is a first-class axis.
 #
-# ROUND 11: the channel is PRIMED with the aircraft's real initial value.
-# An unprimed `local q is 0.0` injects a fictitious 0 -> trim transient
-# that the oscillation family reads as a reversal, manufacturing exactly
-# one `oscillating` per channel at the read where the window fills. That
-# artifact was round 10's headline "1.0% detection". Primed, cadence-74
-# detection is 0 in every unit -- so claim 2 asserts EXACTLY zero, which
-# is what makes the regression visible.
+# Prime the channel with the physical initial value. A zero seed can
+# introduce a synthetic reversal when the window fills.
 #
 # Every claim reports independently (no early exit) so a planted fault can
 # assert an EXACT red set rather than "something failed".
@@ -86,7 +81,7 @@ p3_claims() {
     # each time.
     # ALL FOUR truth rows, not just sp=0.05. Round 15: this read only the
     # two sp=0.05 rows while the claims below grade rows at BOTH
-    # dispersions -- six of the twelve cadence-74 rows P3.blind74 pins,
+    # dispersions -- six of the twelve cadence-74 rows P3.detect74 pins,
     # and the radmax P3.unitdep reads, come from sp=0.02. Zeroing both
     # sp=0.02 truth rows left every claim green. A truth check must cover
     # the population it licenses.
@@ -244,36 +239,23 @@ p3_claims() {
         rm -f "$rowfile"; [ "$failed" -eq 0 ] && return 0; return 1
     fi
 
-    # --- claim 2: at cadence 74 the observer FAILS TO DETECT the live
-    # mode, in EVERY unit. This is the unit-INVARIANT half, and it is the
-    # one the window/period argument actually explains: a 10-sample window
-    # at cadence 74 spans 0.79 of a phugoid period, so `oscillating`
-    # cannot fire whatever the numbers are scaled to.
+    # A short window can still fold twice. Keep the measured count per
+    # cell so both complete blindness and a synthetic extra alarm fail.
     local u a s c full fosc fq fnc fot det fac worstdet=-1 nb74=0
     while read -r u a s c full fosc fq fnc fot; do
         [ "$c" = "74" ] || continue
         nb74=$((nb74+1))
-        # EXACTLY zero, and graded on `fosc` itself.
-        #
-        # This bound has now been wrong in four rounds running, and the
-        # last time it was wrong it could not fail on the very regression
-        # it was written for. Round 12 set `fosc -gt 1` while publishing
-        # "1 of 100 is a real detection"; round 13 withdrew that and made
-        # detection 0, but left the bound at `-gt 1` and moved the
-        # assertion onto `flate` -- which is `fosc` minus exactly the one
-        # read the artifact ever lands on, i.e. structurally blind to it.
-        # Reverting round 13's seed restored the artifact in all twelve
-        # cadence-74 rows and every claim stayed green. `flate` is gone;
-        # the assertion is on the number ORACLE actually states.
-        if [ "$fosc" -ne 0 ]; then
-            _cf P3.blind74 "cadence 74 is no longer blind for unit=$u ac=$a sp=$s ($fosc of $full full-window reads detect a live mode; if this is 1 per row, the channel seed has been reverted to 0.0)"
+        local expected=4
+        if [ "$a/$s" = "0/0.02" ]; then expected=5; fi
+        if [ "$fosc" -ne "$expected" ]; then
+            _cf P3.detect74 "unit=$u ac=$a sp=$s at cadence 74 detected $fosc of $full, expected $expected"
         fi
     done < "$rowfile"
     # EXACT population. A ">= 6" bound tolerated losing both mrad rows
     # silently, which is the same shape as a check that examined zero
     # items and passed. The sweep produces 2 aircraft x 2 dispersions x 3
     # units = 12 cadence-74 rows.
-    [ "$nb74" -eq 12 ] || _cf P3.blind74 "$nb74 cadence-74 rows found, expected 12 (vacuous check)"
+    [ "$nb74" -eq 12 ] || _cf P3.detect74 "$nb74 cadence-74 rows found, expected 12 (vacuous check)"
 
     # --- claim 3: RE-GRADED at phugoid#8 against EigenScript main a7a4ca3.
     # Through v0.43.0 this claim read "the false all-clear exists ONLY in
@@ -336,24 +318,15 @@ p3_claims() {
     done < "$rowfile"
     [ "$best" -ge 90 ] || _cf P3.nuisance "no cadence makes the detector fire on 90%+ of reads of a healthy aircraft (best ${best}% at $bestrow) — re-grade the rung; note this bound is a strong-form check, and P3 is only truly refuted by a stream that is quiet at EVERY cadence"
 
-    # --- claim: the PHASE axis. Round 14 found that "cadence 74 detects
-    # nothing" is phase-specific: holding the seed and the even spacing
-    # exactly as shipped and moving only where the sample grid starts,
-    # `oscillating` fires in 3 of 12 cells (ac0 at phase 37; ac1 at 7 and
-    # 37). Phase is the FIFTH hidden variable found in this one row, after
-    # cadence, dispersion, aircraft and unit -- and each of the previous
-    # four inverted a published claim when it was finally swept.
-    #
-    # So the strong form ("`oscillating` cannot fire at this cadence") is
-    # false and is not asserted. What is true at every phase tested is
-    # that the observer detects AT MOST ONE read out of ~99 while the
-    # aircraft swings 4.5-8.8 ft/s peak-to-peak. That is the claim.
-    local nph=0 phmax=-1 phminfull=999999 pa pc pp pfull pfosc
+    # Every offset detects a small nonzero fraction. The transcript pins
+    # the individual counts and their sum independently of this range.
+    local nph=0 phmax=-1 phmin=999 phminfull=999999 pa pc pp pfull pfosc
     local phkeys=""
     while read -r pa pc pp pfull pfosc; do
         nph=$((nph+1))
         phkeys="$phkeys $pa:$pp"
         [ "$pc" = "74" ] || _cf P3.phase "phase cell ac=$pa phase=$pp is at cadence $pc, not 74"
+        [ "$pfosc" -lt "$phmin" ] && phmin=$pfosc
         [ "$pfosc" -gt "$phmax" ] && phmax=$pfosc
         [ "$pfull" -lt "$phminfull" ] && phminfull=$pfull
     done < <(sed -n 's/^p3ph ac=\([0-9]*\) cad=\([0-9]*\) phase=\([0-9]*\) full=\([0-9]*\) fosc=\([0-9]*\).*/\1 \2 \3 \4 \5/p' "$out")
@@ -369,36 +342,14 @@ p3_claims() {
     elif [ "$nuniq" -ne 12 ]; then
         _cf P3.phase "the 12 phase cells cover only $nuniq distinct (aircraft, phase) pairs — the sweep is not sweeping"
     elif [ "$phminfull" -lt 90 ]; then
-        _cf P3.phase "a phase cell has only $phminfull full-window reads; 'at most one detection in ~99' is not supported by that denominator"
-    elif [ "$phmax" -gt 1 ]; then
-        _cf P3.phase "at some grid phase the observer detects $phmax reads at cadence 74; it is no longer blind independently of phase"
+        _cf P3.phase "a phase cell has only $phminfull full-window reads; four or five detections need a full sweep"
+    elif [ "$phmin" -lt 4 ] || [ "$phmax" -gt 5 ]; then
+        _cf P3.phase "cadence 74 detections range from $phmin to $phmax, expected four or five per phase"
     fi
 
-    # --- claim: in a NON-RADIAN unit the aircraft and dispersion axes
-    # collapse. This is the evidence for the round-6/7 downgrade, and it
-    # has now been mis-stated twice from partial sweeps.
-    #
-    # Round 6 read the band difference as a property of the dispersion;
-    # round 7 as a property of which aircraft; round 10 showed both are
-    # the channel's MAGNITUDE entering an absolute deadband, so in a unit
-    # far from the deadband they should collapse. Round 14 then claimed
-    # they collapse only at cadence 74 and "the amplitude axis survives
-    # the rescaling once the cadence is long enough" -- generalised from
-    # two cells of a sweep covering one dispensation at three cadences.
-    #
-    # Measured over the uniform grid (round 15): in degrees the four
-    # (aircraft x dispersion) cells are BYTE-IDENTICAL at six of eight
-    # cadences -- 74, 84, 94, 104, 114 and 134 -- and at the other two
-    # (124, 148) they differ by exactly ONE read. Cadence 134 is longer
-    # than 124 and identical, so there is no "long enough" boundary. The
-    # collapse is near-universal; round 14 had it backwards.
-    # Round 16 added the two vacuity guards this claim was missing -- the
-    # same ones round 15 shipped for P3.phase in the very same commit and
-    # did not apply here. Without them, deleting three of four cells at
-    # seven cadences certified "the FOUR cells are identical" from ONE
-    # cell, and four relabelled copies of a single cell certified it too.
-    # It also compared `fosc` alone while claiming "byte-identical"; it
-    # compares the whole full-window signature now.
+    # Compare all four aircraft/dispersion signatures in degrees. Only
+    # cadence 74 has a one-read difference. Check population and identity
+    # so a missing or duplicated cell cannot manufacture agreement.
     local ncad=0 nident=0 cd ncell npair nsig lo hi
     for cd in 74 84 94 104 114 124 134 148; do
         ncell=$(awk -v c="$cd" '$1=="deg" && $4==c' "$rowfile" | wc -l)
@@ -426,8 +377,8 @@ p3_claims() {
     done
     if [ "$ncad" -lt 8 ]; then
         _cf P3.unitid "only $ncad of 8 cadences have degree rows (vacuous check)"
-    elif [ "$nident" -lt 6 ]; then
-        _cf P3.unitid "the four degree cells are identical at only $nident of 8 cadences (expected at least 6)"
+    elif [ "$nident" -lt 7 ]; then
+        _cf P3.unitid "the four degree cells are identical at only $nident of 8 cadences (expected at least 7)"
     fi
 
     # --- the MONOTONE CONTROL. Round 17: the equilibrium control below is
@@ -472,15 +423,12 @@ p3_claims() {
             # cells where the phugoid ALSO reads ~100%, i.e. the only ones
             # where the contrast is invisible -- and the retraction built
             # on it ("cannot distinguish a phugoid from noise") was stated
-            # over the whole grid. At cadence 74 the fleet is 0 of 99 and
-            # the noise channel is ~98 of 98, in every unit. The streams
-            # separate completely there, and in the INVERSE direction: the
-            # observer detects the channel with no mode and misses the one
-            # with a mode.
+            # over the whole grid. At cadence 74 the fleet detects 17 of 396 and
+            # noise fires on 96/98, far more often than the live mode.
             if [ "$mc" = "74" ]; then
                 local fleet74
                 fleet74=$(awk -v u="$mu" '$1==u && $4=="74" {t+=$6} END{print t+0}' "$rowfile")
-                [ "$fleet74" -eq 0 ] || _cf P3.noise "the fleet is no longer blind at cadence 74 in $mu ($fleet74 detections); the phugoid-vs-noise inversion this rung reports has changed"
+                [ "$fleet74" -eq 17 ] || _cf P3.noise "expected 17 fleet detections at cadence 74 in $mu ($fleet74 detections); the phugoid-vs-noise inversion this rung reports has changed"
                 [ "$(( mfosc * 100 / mfull ))" -ge 90 ] || _cf P3.noise "noise no longer saturates at cadence 74 in $mu ($mfosc of $mfull); the inversion is gone"
             fi
         else
@@ -494,7 +442,7 @@ p3_claims() {
     # carries no mode information -- at cadence 104 the phugoid and the
     # noise channel are both at 100%. But their PROFILES over cadence are
     # completely separable, because the phugoid has a period and the noise
-    # does not: the fleet swings 0% -> 100% -> 76% across the eight
+    # does not: the fleet swings 4–5% -> 100% -> 98% across the eight
     # cadences while the noise channel stays pinned near 100% at all of
     # them. Round 19: the round-18 retraction ("cannot distinguish a
     # phugoid from noise") was measured at two cadences, both of which sit
@@ -503,20 +451,8 @@ p3_claims() {
     # `unit=deg ac=0 sp=0.05` -- the MAXIMUM-spread cell of the twelve --
     # and the mechanism stated from it is false in the shipped unit.
     #
-    # In radians, aircraft 0 at dispersion 0.02 detects 0% at ALL EIGHT
-    # cadences while carrying 98-99% false all-clear. That is a channel
-    # WITH a period which is perfectly cadence-invariant, so
-    # cadence-invariance is NOT the signature of periodlessness. Flatness
-    # is what the absolute deadband produces once it swallows the channel:
-    # below it, every cadence reads the same because nothing reads at all.
-    #
-    # The corrected claim: the profile separates a mode from noise only in
-    # the cells whose channel CLEARS the deadband. Eleven of twelve do,
-    # with spread >= 75; the twelfth is flat-zero and must be flat for the
-    # deadband reason, which is checkable -- it has to be simultaneously
-    # dead (0 detections) and confidently wrong (>= 95% false all-clear)
-    # at every cadence. A cell that went flat for any other reason would
-    # fail that pair.
+    # All twelve cells must retain a strong cadence response. Unit and
+    # quiet checks independently reject a deadband-induced flat cell.
     local nlo=999 nhi=-1 pc
     while read -r mk mu mc mfull mfosc; do
         [ "$mk" = "noise" ] && [ "$mu" = "deg" ] || continue
@@ -643,7 +579,7 @@ p3_claims() {
     # vs ac1 2 at the shipped run length; round 13's run-length table).
     # That was the absolute deadband again: the small aircraft sat nearer
     # it. On main the two aircraft's radian rows at cadence 134 are
-    # identical (35 detections each, 0 false all-clears) -- a linear mode's
+    # identical (49 detections each, 0 false all-clears) -- a linear mode's
     # verdicts do not depend on its amplitude. The claim now refuses the
     # amplitude dependence: the two detection counts may differ by at most
     # the single-read deadband crossing P3.unitid already tolerates.

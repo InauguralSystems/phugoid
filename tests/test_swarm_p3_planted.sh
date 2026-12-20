@@ -136,26 +136,19 @@ plant() { # plant <name> <expected-claims> <expected-red-count> <fn> [args...]
 # c1: the phugoid dies before the run ends. Every rate in the rung is
 # void if this is true, so it must red loudest.
 plant c1 'P3.truth.alive P3.truth.unit' 2 f_sed 's/^(p3truth ac=0 sp=0\.05 .*)u_pp_last=[0-9]+/\1u_pp_last=120/'
-# c2: cadence 74 starts detecting the live mode -- the unit-invariant
-# window/period failure would be gone.
-plant c2 'P3.blind74 P3.noise P3.profile P3.unitdep' 4 f_mvdetect '^p3 unit=rad ac=0 sp=0\.05 cad=74 ' 50
+# c2: force frequent detections in one short-window cell.
+plant c2 'P3.detect74 P3.noise P3.profile P3.unitdep' 4 f_mvdetect '^p3 unit=rad ac=0 sp=0\.05 cad=74 ' 50
 
-# c3: the FALSE ALL-CLEAR shrinks below the bound on EVERY radian row.
-# The dangerous direction is what makes P3 a safety finding rather than a
-# curiosity. Round 16: this used to zero cadence 74 alone, which no longer
-# refutes anything now the claim ranges over the whole grid -- the other
-# seven radian cadences still carry it. A claim over 96 rows needs a plant
-# over 96 rows.
-# D2 leaves 19 radian rows with at least 10 moving donor reads (formerly 20).
-# The plant therefore yields 19 false-clear diagnostics plus unit identity.
-plant c3 P3.unitdep 20 f_setbucket '^p3 unit=rad ' fquiet 10
+# Twelve radian rows can donate ten moving reads to a false all-clear.
+# The thirteenth diagnostic is the disagreement with the other units.
+plant c3 P3.unitdep 13 f_setbucket '^p3 unit=rad ' fquiet 10
 # c4: a false all-clear appears in a NON-radian unit, which would refute
 # the deadband attribution (EigenScript#1045) the write-up now rests on.
 plant c4 'P3.unitdep P3.unitid' 3 f_setbucket '^p3 unit=deg ac=0 sp=0\.05 cad=74 ' fquiet 50
 # c5: the detector stops firing on healthy aircraft at EVERY cadence --
 # P3's registered refutation condition ("a clean verdict stream") actually
 # firing. Caps only the high-detection cadences, so the cadence-74
-# blindness claim must stay green and only P3.nuisance may move.
+# low detection claim must stay green and only P3.nuisance may move.
 plant c5 P3.nuisance 1 f_setbucket '^p3 unit=[a-z]+ ac=[01] sp=0\.0[25] cad=(104|114|124|134|148) ' fosc 10
 # c6: the fleet alert rate falls with N -- channels sharing state again,
 # which is rung 4's P4 defect returning.
@@ -166,7 +159,7 @@ plant c7 'P3.truth.alive P3.truth.unit' 4 f_sed '/^p3truth ac=0 sp=0\.05 /d'
 plant c8 P3.rows 1 f_sed '/^p3 unit=/d'
 # c9: THE ROUND-10 REGRESSION GUARD. It reds TWO claims and that is
 # correct: without the deg/mrad rows there are also too few cadence-74
-# rows left for P3.blind74's population check, so the sweep fails on
+# rows left for P3.detect74's population check, so the sweep fails on
 # coverage as well as on the axis. Drop the unit axis and keep only the
 # shipped radian rows -- which is exactly the state rung 4 shipped for ten
 # rounds. The claims must refuse to certify a sweep that cannot see the
@@ -174,20 +167,14 @@ plant c8 P3.rows 1 f_sed '/^p3 unit=/d'
 # (tests/observer_lat_check.eigs); rung 4 did not carry it forward, and
 # nothing noticed until a critic re-expressed the channel in degrees and
 # watched every substantive claim invert while the gate still printed OK.
-plant c9 'P3.blind74 P3.profile P3.unitdep P3.unitid' 12 f_sed '/^p3 unit=(deg|mrad) /d'
-# c10: THE SEED REGRESSION. Restore the one `oscillating` per cadence-74
-# row that reverting the channel seed to 0.0 produces. Round 14 found the
-# previous bound (`fosc -gt 1`, inherited from round 12's withdrawn "1 of
-# 100 is a real detection") could not fail on exactly this, and that the
-# `flate` column it had been moved onto was structurally blind to it --
-# `flate` is `fosc` minus precisely the one read the artifact lands on.
-# Twelve plants existed and none used the value that actually occurred.
-plant c10 'P3.blind74 P3.noise' 15 f_mvdetect 'cad=74 ' 1
+plant c9 'P3.detect74 P3.noise P3.profile P3.unitdep P3.unitid' 14 f_sed '/^p3 unit=(deg|mrad) /d'
+# Add one synthetic detection per cell to mimic a seed artifact.
+plant c10 'P3.detect74 P3.noise' 15 f_mvdetect 'cad=74 ' 1
 
 # c13: the phase axis must not be droppable, and the phase claim must be
 # able to fail. Round 14 found phase was the fifth unswept hidden variable
 # in this row.
-plant c13 P3.phase 1 f_sed 's/^(p3ph ac=1 cad=74 phase=7 .*)fosc=[0-9]+/\1fosc=4/'
+plant c13 P3.phase 1 f_sed 's/^(p3ph ac=1 cad=74 phase=7 .*)fosc=[0-9]+/\1fosc=0/'
 plant c14 P3.phase 1 f_sed '/^p3ph ac=0 /d'
 # c16/c17: the unit-collapse claim -- the sole evidence for the round-6/7
 # downgrade, mis-stated twice from partial sweeps.
@@ -212,9 +199,8 @@ f_nonrad_fac() {
       print s; next
     } { print }'
 }
-# D2 leaves 40 non-radian, non-74 rows with positive moving counts
-# (formerly 48); moving that bucket to quiet yields 40 diagnostics + identity.
-plant c21 P3.unitdep 41 f_nonrad_fac
+# Sixteen non-radian rows outside 74 have moving reads to transfer.
+plant c21 P3.unitdep 17 f_nonrad_fac
 # c22/c23: the vacuity guards P3.unitid was missing -- population, then
 # distinctness. Both are the shape round 15 fixed for P3.phase and did
 # not apply here.
@@ -262,15 +248,9 @@ plant c34 P3.noise 1 f_sed '/^p3mono kind=noise unit=mrad /d'
 # c35/c36: the PROFILE contrast -- the thing that actually distinguishes a
 # mode from noise, since at cadence 104 the two are both at 100%.
 plant c35 'P3.noise P3.profile' 3 f_sed 's/^(p3mono kind=noise unit=deg cad=(84|94) .*)fosc=[0-9]+/\1fosc=9/'
-# c36 reds four claims and all four are genuine: blind74, the unit
-# collapse, the noise inversion and the profile contrast ALL rest on the
-# fleet reading 0 at cadence 74. Partition-preserving so the arithmetic
-# claim does not fire spuriously on top.
-plant c36 'P3.blind74 P3.noise P3.profile P3.unitdep P3.unitid' 6 f_setbucket '^p3 unit=deg ac=0 sp=0\.05 cad=74 ' fosc 90
-# c37: a fleet cell goes flat WITHOUT being deadband-killed. Round 20: the
-# profile claim used to read one hand-picked cell -- the maximum-spread
-# one of twelve -- and the shipped unit contains a cell that is flat at 0%
-# across all eight cadences, which refutes the mechanism it stated.
+# Force one high rate while preserving the bucket partition.
+plant c36 'P3.detect74 P3.noise P3.profile P3.unitdep P3.unitid' 6 f_setbucket '^p3 unit=deg ac=0 sp=0\.05 cad=74 ' fosc 90
+# Flatten a single cell without adding any false all-clears.
 f_flatten_cell() {
     awk '/^p3 unit=deg ac=1 sp=0.05 / {
       for (i=1;i<=NF;i++) { if (split($i,a,"=") < 2) { bare[i]=1; o[i]=$i } else { v[a[1]]=a[2]; o[i]=a[1] } }
@@ -280,24 +260,14 @@ f_flatten_cell() {
       print s; next
     } { print }'
 }
-plant c37 'P3.profile P3.unitdep P3.unitid' 11 f_flatten_cell
+plant c37 'P3.detect74 P3.noise P3.profile P3.unitdep P3.unitid' 14 f_flatten_cell
 # c15: the buckets must partition the full-window count.
 plant c15 'P3.partition P3.unitdep' 2 f_sed 's/^(p3 unit=rad ac=0 sp=0\.05 cad=94 .*)fother=[0-9]+/\1fother=7/'
 
-# c11/c12: the long-cadence tail. The claim is that the amplitude
-# dependence survives at long cadence IN THE FALSE-ALL-CLEAR COLUMN.
-# Round 11 read the tail off `fosc` alone and concluded the dependence
-# vanished; round 13 showed the two assertions that replaced it were true
-# only at the shipped run length.
-# c11/c12 RE-AIMED at the phugoid#8 re-grade: P3.tail now refuses an
-# amplitude dependence in DETECTION at cadence 134 (the old claim pinned
-# one in the false-all-clear column, which #1045 removed). Moving 5 reads
-# into fosc on one aircraft's radian row reds it -- and reds P3.unitdep
-# too, because that row now differs from its degree twin, which is true.
-plant c11 'P3.tail P3.unitdep' 2 f_mvdetect '^p3 unit=rad ac=0 sp=0\.05 cad=134 ' 5
-# c12: the same collapse from the other side -- the large-amplitude
-# aircraft catching up rather than the small one dropping.
-plant c12 'P3.tail P3.unitdep' 2 f_mvdetect '^p3 unit=rad ac=1 sp=0\.05 cad=134 ' 5
+# The no-claim bucket is empty at 134. Move five detections back into
+# it on one aircraft at a time, preserving the full-window partition.
+plant c11 'P3.tail P3.unitdep' 2 f_setbucket '^p3 unit=rad ac=0 sp=0\.05 cad=134 ' fosc 44
+plant c12 'P3.tail P3.unitdep' 2 f_setbucket '^p3 unit=rad ac=1 sp=0\.05 cad=134 ' fosc 44
 
 # u1-u4: THE UNIT CLAIM. Round 37 found P3.truth.unit was the only claim
 # ID in the rung with no planted fault, and structurally unplantable --
@@ -459,7 +429,7 @@ plant n4 'P3.unitdep' 2 awk '{ if ($1=="p3" && $2=="unit=rad" && $3=="ac=1" && $
 # and is gone with it; on EigenScript main there is no false all-clear to
 # remove, so the plant would be vacuous.
 # a zero-full row. This is the plant that found the P3.nuisance vacuity guard UNREACHABLE: an earlier loop divided by the same field unguarded, so the row died as 'division by 0' with the whole library silent
-plant n6 'P3.nuisance P3.partition P3.profile P3.unitdep P3.unitid' 6 awk '{ if ($1=="p3" && $2=="unit=deg" && $5=="cad=74" && $3=="ac=0" && $4=="sp=0.02") sub(/full=[0-9]+/,"full=0"); print }'
+plant n6 'P3.nuisance P3.partition P3.profile P3.unitdep P3.unitid' 6 awk '{ if ($1=="p3" && $2=="unit=deg" && $5=="cad=74" && $3=="ac=0" && $4=="sp=0.05") sub(/full=[0-9]+/,"full=0"); print }'
 # a phase cell at the wrong cadence
 plant n7 'P3.phase' 1 sed -E '0,/^p3ph ac=0 cad=74 /s//p3ph ac=0 cad=84 /'
 # a monotone control cell with too few full-window reads

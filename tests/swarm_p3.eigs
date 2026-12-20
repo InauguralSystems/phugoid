@@ -133,19 +133,8 @@ print of f"p3truth total final-period airspeed swing across the four rows: {trut
 # ---------------------------------------------------------------------
 # The verdict stream, graded against that truth.
 #
-# ROUND 10 -- TWO STRUCTURAL FIXES.
-#
-# (a) THE UNIT IS AN AXIS. The channel carries pitch rate, and the
-# observer's zero-band (`dh_zero`, G5 / EigenScript#1045) is an ABSOLUTE
-# threshold, so the verdict depends on the NUMERIC MAGNITUDE of the
-# channel and not only on its shape. Rung 3 already knew this --
-# tests/observer_lat_check.eigs sweeps rad/deg/mrad for exactly this
-# defect -- and rung 4 did not carry the axis forward. Measured: in
-# degrees the whole cadence-74 row structure disappears (conv/stable/equil
-# all go to 0, moving goes to 104) and aircraft 0 and 1 become
-# byte-identical, which collapses rounds 6 and 7's dispersion and aircraft
-# findings into deadband artifacts of the radian scaling. A claim about
-# the observer that is not stated with its unit is not yet a claim.
+# Sweep units independently. A change of pitch-rate units must preserve
+# each aircraft's verdicts even when two aircraft differ by one read.
 #
 # (b) `div` WAS A THREE-WAY COLLAPSE. Round 8's defect was bucketing five
 # classes into an unlabelled `other`; round 9 expanded the printed buckets
@@ -552,12 +541,8 @@ AMP is 0.02643
 print of "# controls: monotone (implementation) and APERIODIC NOISE (the discriminating one)"
 monf is 0
 noisemin is 999
-# The noise control runs the fleet's OWN eight cadences. Round 19: it had
-# run at 94 and 104 only -- the two cells where the phugoid also reads
-# ~100%, i.e. the only cells where the contrast is invisible. At cadence
-# 74 the fleet is pinned at 0 detections in all twelve rows and the noise
-# channel reads ~100%, which is the sharpest single measurement in the
-# rung and nobody had taken it.
+# Match all eight fleet cadences. At 104 both streams saturate, while
+# at 74 the noise control triggers far more often than the live mode.
 for mk in ["decay_slow", "decay_fast", "ramp", "noise"]:
     for mu in [[1.0, "rad"], [57.29577951308232, "deg"], [1000.0, "mrad"]]:
         local cads is [94, 104]
@@ -582,18 +567,8 @@ for cu in [[1.0, "rad"], [57.29577951308232, "deg"], [1000.0, "mrad"]]:
 print of f"p3nc total detections on the equilibrium aircraft: {ncf}"
 
 # ---------------------------------------------------------------------
-# The PHASE axis. Round 14: cadence-74 detection is 0 at the shipped grid
-# phase, and NOT at every phase -- moving where the sample grid starts,
-# with the seed and the even spacing held exactly as shipped, makes
-# `oscillating` fire in some cells. Phase is the fifth hidden variable
-# found in this one row, after cadence, dispersion, aircraft and unit, and
-# every one of the previous four inverted a published claim when it was
-# finally swept. So it gets swept and pinned rather than assumed away.
-#
-# This is what stops "the observer cannot detect a mode slower than its
-# window" from being stated more strongly than the measurement supports:
-# at cadence 74 the window spans 0.79 of a period, and whether it catches
-# a reversal depends on WHERE in the cycle the samples land.
+# Hold the seed and spacing fixed. A short window can include two
+# reversals depending on where the grid lands within the cycle.
 define p3_phase(idx, cad, ph) as:
     local fleet is fleet_ic of [tr.state, 4, 0.05]
     local s is fleet[idx]

@@ -7,6 +7,92 @@ fault that proves the check can fail. **Tolerances may not be widened without a
 written justification in this file recording the measured discrepancy and why
 it is print-rounding rather than a defect.**
 
+## Observer measurements for EigenScript v0.49.1
+
+These results supersede the earlier observer interpretations below.
+The aircraft equations, truth rows, read populations and tolerances are unchanged.
+
+### Swarm and controls
+
+**Complete blindness at cadence 74 is refuted.** A window spanning
+0.79 period can include two reversals with absolute net movement at
+most 0.35 times the path (EigenScript #3206). Aircraft 0 at spread .02
+detects 5/99. The other three cells detect 4/99 each, giving **17/396**
+in each of rad, deg and mrad. No false all-clear appears in 96 rows.
+All four aircraft/spread signatures agree at seven cadences. Only 74
+differs by one read, refuting both exact collapse there and the old
+differences at 124 and 148.
+
+**The one-detection phase bound is refuted.** At offsets 0, 7, 18, 37,
+55 and 66, aircraft 0 detects 4, 5, 5, 5, 4, 5 and aircraft 1 detects
+4, 4, 5, 5, 4, 5. Each denominator is 99 at the first two offsets
+and 98 elsewhere. All twelve cells detect, for **55/1180** overall.
+
+**Complete separation from noise is refuted.** Both channels trigger
+at 74, though noise triggers much more often. At 104 both saturate.
+The cadence profiles distinguish these inputs. All twelve live cells
+show a strong cadence response, refuting the flat radian exception.
+Quiet trim and monotone controls still give zero detections.
+
+| Full-window detections | 74 | 84 | 94 | 104 | 114 | 124 | 134 | 148 |
+|---|---|---|---|---|---|---|---|---|
+| ac0, .05, degrees | 4/99 | 52/86 | 61/76 | 67/67 | 60/61 | 54/55 | 49/50 | 44/45 |
+| Matched noise | 96/98 | 85/85 | 75/75 | 66/66 | 60/60 | 54/54 | 49/49 | 44/44 |
+
+The shared profile binding mixes aircraft. It produces 0, 5978 and
+23986 oscillations at N=1, 4 and 16. Wider folding accounts for the
+increases. At N=2, ceilingmore produces 1278 because raw-step divergence
+takes precedence on 1717 alternating-drift windows (EigenScript #3208).
+These counts measure interleaving. They do not grade aircraft motion.
+
+### Closed-loop supervision
+
+Each oscillating verdict selects gain for subsequent steps. Restoring
+only the 0.30 cutoff makes the first differing verdict improving instead
+of oscillating on c102, p365 and p370. The totals below measure new
+closed-loop trajectories. Indices and index sums are zero-based.
+
+| Stream | Reads | Oscillating indices | Other verdicts | Runs / longest |
+|---|---:|---|---|---|
+| c010 | 300 | none | 128 diverging, 104 converged, 28 stable, 3 equilibrium, 37 improving | 16 / 75 |
+| c102 | 29 | 12, 15, 16, 17, 18, 19 | 3 diverging, 3 stable, 5 moving, 12 improving | 7 / 12 |
+| p365 | 109 | 16, 29, 106 | 97 moving, 9 improving | 12 / 76 |
+| p370 | 108 | 16, 41, 42, 54, 67, 101, 105 | 92 moving, 9 improving | 18 / 33 |
+
+The blind c102 and first-sighting-at-3.70 s claims are **refuted**.
+c100 and c102 each trigger six times starting at 12. Both phugoid
+cadences trigger at 16 (62.05 and 62.90 s respectively). The sparse
+sweep cannot establish disjoint physical bands. p045 and p100 give no
+oscillations and 365/888 and 118/400 diverging respectively. Inner-loop
+chatter remains refuted with zero engagements and 3941/8000 diverging.
+Matched supervision still flickers 17 times.
+
+Scaling the observed seed and samples by 1000 changes 135, 54 and 3
+labels on c010, c020 and c102 respectively. All SP streams remain
+BELOW-FLOOR. Halving the initial SP excitation changes 4, 43 and 0
+labels respectively. Halving the phugoid excitation changes 4/109 on
+p365 and 6/108 on p370. This refutes p365 invariance. Both are empirical.
+Neither phugoid edge stream changes under unit conversion.
+
+**Sensitivity (EigenScript #3210).** Suppressing the modulated-decay
+veto locally restores c010 to 140 diverging and 92 converged. With the
+v0.49.1 veto (#3207/#3211) the exact baseline is 128/104. Keep the
+physical seed and multiply each observed pitch rate by
+`1 + ε cos(7.1 i)` at zero-based index i. Equivalently, the probe adds
+`q * ε * cos(7.1 i)` to q. At ε of 1e-10, 1e-9 and 1e-8 the counts
+are 128/104, 127/105 and 140/92. Slow modulation with envelope rates
+between 0.96 and 1 can change diverging, stable or converged. The pins
+apply to unperturbed inputs only. c020 reproduces the old 62/15 and
+remains unchanged under these probes.
+
+The AP suite checks 261 assertions, including onset for p365 and
+oscillating index sums for both phugoid edges. All 20 AP plants retain
+exact red sets. P3 checks 72 sites with 64 plants. The moving donors
+for c3 and c21 yield 12 and 16 false-clear diagnostics respectively,
+plus one unit mismatch each. The tail plants return five detections
+to moving because the original donor bucket is empty.
+
+
 **Runtime provenance:** observer verdicts, seeds and timing measurements in
 older rung narratives are historical v0.43.0 results unless explicitly
 re-graded. The final “Re-grade against EigenScript main” section records
@@ -1281,6 +1367,8 @@ cadences `C5.sp.{c010,c020,c040,c102}` (round 18: this enumeration was written a
    G4 escalated from "wrong verdict" to "unsatisfiable requirement", and
    it is the strongest argument EigenScript#1044 will get.
 
+**Historical predictions.** The claimed cadence boundaries below are refuted by the [closed-loop measurements](#closed-loop-supervision).
+
 **Both predictions 1 and 2 were REFUTED by measurement, and the
 refutations are the rung's main result.** Recorded here in full, since a
 pre-registered prediction that survives contact unchanged teaches less
@@ -2533,6 +2621,8 @@ unit. Two things are then graded separately, because round 9's single
   whose numerator and denominator range over different populations is not
   a rate. Claim `P3.partition` now checks the arithmetic on every row.
 
+**Historical P3 analysis.** The zero-detection, phase, amplitude and disjoint-noise claims below are refuted by the [current grid](#swarm-and-controls).
+
 **The unit-INVARIANT half — the detection failure.** At cadence 74 a
 10-sample window spans 0.79 of a phugoid period. Measured, all **twelve**
 cadence-74 rows (2 aircraft x 2 dispersions x 3 units): **detection = 0**,
@@ -3020,7 +3110,7 @@ the other units already read.
 `test_sim_planted`, `test_latsim`, `test_latsim_planted` and
 `test_verdicts` are green on both runtimes and were not touched.
 
-## P3 on main: the radian-only false all-clear is gone
+## Historical P3 on main: the radian-only false all-clear is gone
 
 Rung 4's P3 section above published, as its sharpest finding, that the
 false all-clear exists **only in radians**: a 98-99% peak, 30 of 32 radian
@@ -3030,7 +3120,7 @@ cadence in the false-all-clear column. Each of those was the #1045
 deadband. On main, over the same 96 rows: **zero false all-clears in any
 unit**, every radian row identical to its twins, the monotone decay reads
 `moving` in all three units, and at cadence 134 the two aircraft detect
-35 and 35. P3's truth rows (the observer uninvolved) are unchanged, so the
+35 and 35 (now 49 and 49 on v0.49.1). P3's truth rows (the observer uninvolved) are unchanged, so the
 phugoid is alive on every read and all of this is the observer moving
 toward the physics.
 
@@ -3038,10 +3128,8 @@ toward the physics.
 certifying it. P3.unitdep reds on any false all-clear in any unit and on
 any radian row that differs from its twins. P3.monoclass requires `moving`
 in all three units. P3.tail requires the two aircraft to detect within one
-read of each other at cadence 134. The unit-invariant half of P3 is
-unchanged and still holds on main: cadence 74 detects nothing (P3.blind74),
-and the detector alerts on up to 100% of reads of a healthy aircraft
-(P3.nuisance). So P3's verdict line above stands, on its invariant half.
+read of each other at cadence 134. The zero-detection claim at 74 is refuted (P3.detect74).
+The 100% peak on a healthy aircraft remains (P3.nuisance).
 The fleet rate is 0.803 at N = 2, 4, 8 and 16, up from 0.789, and
 per-aircraft counts are 62 each (on v0.43.0 they were 40/60/60/44 with a
 0 aircraft, the deadband-killed one).
@@ -3064,7 +3152,7 @@ prediction 1's `converged` 4056 (378 on main, with physically seeded
 `diverging` now 3941) and G5's unit triplet (closed upstream). In rung 4: the
 98-99% radian false-all-clear peak, the three-way monotone split and the
 long-cadence amplitude tail, and the 0 / 5533 / 19850 interleave counts
-(0 / 5974 / 21126 on main, re-banked in `tests/test_swarm_profile.sh`).
+(0 / 5974 / 21126 on that snapshot, now 0 / 5978 / 23986).
 
 ## Green on main only
 
@@ -3226,6 +3314,8 @@ mode truth separately checked by W7/P3.
 
 
 ### Physical variations and plant enrollment
+
+**Historical variation table.** The [v0.49.1 measurements](#closed-loop-supervision) supersede the onset and invariance conclusions, including the grade for p365.
 
 The critic's `ap_variants.eigs` was re-run against this tree, replacing
 its zero seeds with `state0[2]`, with unit conversion, and adding a
@@ -3641,7 +3731,7 @@ calibration as well as the other twelve O2 checks (13 in total).
 
 ## Next-runtime autopilot and stored-work regrade (2026-11-19)
 
-The AP regression bank now has258 checks: the original250 plus eight
+This snapshot had 258 AP checks, the original 250 plus eight
 improving-count checks keeping the distributions closed on C4.ph, the
 inner stream, both phugoid edge streams and the four P4 streams. An
 independent implementation of the documented predicates and the controlled
@@ -3663,8 +3753,8 @@ the original live parameter-corruption plant remains mandatory.
 
 The reported P3.unitdep diagnostics were c3’s deliberate corruption,
 printed when its expected diagnostic count drifted. D2 changes which
-rows have a moving donor: c3 has19 eligible radian rows plus one identity
-failure (20, formerly21); c21 has40 eligible non-radian/non-74 rows plus
+rows have a moving donor: c3 had 19 eligible radian rows plus one identity
+failure (20, formerly21); c21 had 40 eligible non-radian/non-74 rows plus
 identity (41, formerly49). c31 now corrupts improving, still exactly one
 monoclass failure. Clean96-row unit identity and zero-false-clear guards
 are unchanged. Independent equations/RK4 plus predicates reproduce all96

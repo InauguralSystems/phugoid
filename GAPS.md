@@ -52,9 +52,12 @@ plateau.
 **Upstreamed: EigenScript#1044 (2026-08-24).**
 **Hit at rung 1 (2026-08-24, observer grading layer).** The value-channel
 predicates classify over a window of the last **10 observed samples**
-(docs/PREDICATES.md), with no per-binding control. A mode slower than ~10
-samples of the consumer's cadence cannot fold inside the window, so the
-verdict is not merely insensitive — it is **confidently wrong**: the
+(docs/reference/PREDICATES.md), with no per-binding control. The claim
+that a mode slower than the window cannot fold is refuted. With two
+reversals and absolute net movement at most 0.35 times the path, the
+window can qualify (EigenScript #3206). At swarm cadence 74 the fleet
+detects 17/396 per unit and noise 96/98. A short window can still
+give a confident false alarm. The
 phugoid (T = 46.9 s) replayed at 1 Hz reads `diverging` on stretches of
 its rising and of its falling quarter-cycles, and `stable` or `equilibrium`
 elsewhere; it never reads `oscillating` (on the next runtime, of 176 samples
@@ -354,3 +357,13 @@ output: D2 changed its donor-bucket population, so its expected diagnostic
 count was stale. The clean producer and direct unit probes pass the
 unchanged guard; the derivation is in `evidence/runtime-next/regrade-2026-11-19.md`
 (section 2) and `evidence/runtime-next/p3-derived-rows.txt`.
+
+
+### Slow modulation near the divergence boundary
+
+EigenScript #3207/#3211 changes the divergence decision on modulated
+decay. The remaining sensitivity described in #3210 matters for
+envelope rates between 0.96 and 1. In C5.sp.c010 the v0.49.1 baseline
+is 128 diverging and 104 converged. A relative perturbation of order
+1e-9 changes it to 127 and 105. These below-floor counts describe the
+exact input only. [Probe and results](ORACLE.md#observer-measurements-for-eigenscript-v0491).
