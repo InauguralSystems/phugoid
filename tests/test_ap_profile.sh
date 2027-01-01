@@ -24,11 +24,9 @@
 # (noread/floor 1.02-1.11 quiet). The +44% is #915's arming penalty, not
 # write cost. Round 10 then published the wrong MECHANISM for that penalty
 # ("per-module"), and round 11 refuted it from the source and the runtime:
-# `obs_needed` is one monotonic flag on EigsState, so arming is
-# PER-INTERPRETER-STATE (one per process for the CLI) -- a verdict read
-# in a dead function, in a different file,
-# or as a bare string constant `"report"` arms bookkeeping for every
-# assignment in every module. GAPS.md G7, EigenScript#1046. Decomposed:
+# The gate is monotonic per interpreter state. A verdict read in a
+# dead function or another loaded file still arms it. The bare string
+# "report" trigger was specific to the old runtime (GAPS.md G7).
 # Round 13: "intrinsic writes ~0" is CIRCULAR -- noread and floor are both
 # states where the entropy walk does not run, so their ratio is a
 # tautology, not a measurement. For a program that reads verdicts at all
@@ -116,21 +114,11 @@ WF_HI=1.50
 # floor collapsing, which is how every fabrication of this ratio so far
 # has presented.
 WF_CEIL=3.0
-# The ARMING penalty (GAPS.md G7): write/noread. Round 10 measured that
-# `write/floor` does not isolate the observed write path at all -- neutering
-# only the four predicate reads inside run_read, a function the `write`
-# variant never enters, drops write/floor from ~1.45 to ~1.03. #915's gate
-# arms PER-INTERPRETER-STATE and monotonically, so one verdict read anywhere in the
-# program re-arms entropy bookkeeping for every assignment in it. This
-# bound is the penalty itself, measured against a separate program that is
-# read-free by construction. NOTE (round 15): because noread/floor is ~1.0
-# by construction, write/noread and write/floor are near-duplicates of one
-# measurement, not two independent arms -- they measured 1.42 and 1.40 in
-# the same run. write/noread is kept because it names the regime (its
-# denominator is an UNARMED program, not an unobserved block) and so its
-# failure is diagnostic of the upstream fix; it is not extra coverage. What the file pin has to defend for that
-# control is "reader-opcode-free AND reader-NAME-free" -- the gate also
-# scans the constant pool, so a bare string `"report"` arms it.
+# Compare numeric writes in an armed state against the same loop in
+# a separate, read-free program. Even the unused predicate reads in
+# run_read arm the state. Both the write and floor variants record
+# numeric samples on the current pin. Only noread omits that history.
+# A bare "report" string leaves the gate closed (GAPS.md G7).
 WA_BOUND=1.15
 
 # The bounds are DATA and get the manifest treatment every tolerance

@@ -2,14 +2,10 @@
 # import: coefficient aerodynamics, the closed-form alpha-dot fold, RK4/Euler,
 # and the central-difference Jacobian.
 #
-# Split out at rung 4 (2026-08-26) for a measured reason, not tidiness.
-# `opcode_is_observer_reader()` returns 1 for OP_IMPORT (src/chunk.c:1167),
-# so ANY import arms the observer for the whole interpreter state --
-# measured at +49% to +84% on a write loop for a single unused
-# `import linalg` (EigenScript#1046). sim.eigs needs linalg in exactly two
-# places (trim_solve, mode_ic), neither of which runs inside a measured
-# loop, so the physics lives here and the linear algebra stays next door.
-# Rung 4's unarmed control cannot exist otherwise.
+# The original control isolated the physics from an import that armed
+# the v0.41.0 observer. A read-free `import linalg` is unarmed on the
+# current pin. Keep the measured workload separate from trim_solve and
+# mode_ic, the two paths in sim.eigs that need linear algebra (#20).
 #
 # sim.eigs still loads this and re-exports everything, so every rung-1/2/3
 # consumer is untouched.

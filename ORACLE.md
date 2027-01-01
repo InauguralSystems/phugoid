@@ -293,6 +293,14 @@ declared constants against RAISING, and a 7-sample refusal row pins the
 between the 5-sample refusal and 8-sample acceptance rows; the round-8
 bin-3 lesson applied to acceptance minimums, both directions).
 
+**Small signals (#20).** The two new manifest rows keep the same
+tolerances as the original cases. `M2.thalf.amp_tiny` starts at
+1e-12 and halves each second for 40 samples spaced 0.1 s apart.
+`M2.envelope.amp_tiny` scales the heavy oscillator to amplitude
+1e-12. On the release pin the old cutoff refused both. P4 moves
+the half-life by 5% and P5 replaces the damping estimate with 0.05.
+Each planted fault must also fail its new row.
+
 *Known-unpinned implementation details (recorded rounds 5–6, deliberate):*
 (a) the span-AVERAGING inside both period and damping estimators,
 (b) the parabolic AMPLITUDE refinement in `find_extrema` (the TIME half
@@ -300,16 +308,13 @@ graduated to PINNED with the round-18 extrema rewrite — its removal now
 reds the 0.1% peaks rows; round-14 had measured it unpinnable under the
 old estimator),
 (c) the `1e-6·hmax` floor in `half_spans` and the `abs` in `sig_absmax`
-(the old `find_peaks` 1e-3 floor left with the round-18 rewrite; the
-`t_half_exp` 1e-9 floor graduated to pinned in round 15), and
+(the old `find_peaks` 1e-3 floor left with the round-18 rewrite),
 (d) `detrend` on the DFT path (round-19: gutting it stays within 0.07%
 even at dc=100 — the Hann window concentrates the offset in bins 0–2 and
 local-max picking ignores it),
-(e) `find_extrema`'s one-sample edge exclusion width, (g) the RELATIVE
-arm of `t_half_exp`'s sample floor (`1e-9·m` — the absolute arm is the
-load-bearing clamp guard; the relative arm is noise-domain hygiene,
-round-26), and (f) the span
-midpoint-vs-endpoint timestamp convention in `half_spans` (round-23:
+(e) `find_extrema`'s one-sample edge exclusion width,
+(f) the relative `1e-9·m` sample floor in `t_half_exp` for noise rejection,
+and (g) the span midpoint-vs-endpoint timestamp convention in `half_spans` (round-23:
 both survive mutation on clean signals — a uniform time shift cancels in
 every slope/ratio consumer; noise rows at rung 1 are the honest pin).
 Removing any of these moves clean-signal errors but keeps them far under
@@ -362,7 +367,7 @@ to work.
 | P1 | Cmα sign flipped in the checker's in-memory dataset before derivation | L1 (Mw), L2, L3, L4, L5 longitudinal chain |
 | P2 | lateral quartic coefficient c1 perturbed +1% before rooting | L4 lateral root match |
 | P3 | root finder gutted (returns its initial guesses) | L4 both |
-| P4 | synthetic generator detuned: time-dilated so period AND decay rates are +5% vs declared truth (ζ preserved) | M1: all grid-row checks, both estimators (the hand-rolled n9 row excepted); all six M2 t½ checks; M1.peaks.min3extrema; M2.logdec.minspans through the refusal arm (the dilated window drops below 3 extrema) |
+| P4 | synthetic generator detuned: time-dilated so period AND decay rates are +5% vs declared truth (ζ preserved) | M1: all grid-row checks, both estimators (the hand-rolled n9 row excepted); all seven M2 t½ checks; M1.peaks.min3extrema; M2.logdec.minspans through the refusal arm (the dilated window drops below 3 extrema) |
 | P5 | the ζ result is replaced by a constant 0.05 after the estimator runs (validates the comparator; estimator-wiring faults are covered by the mutation requirement below) | M2 ζ checks (all grid ζ values are >5% away from 0.05 by construction) |
 | P6 | folding dropped: Mẇ terms omitted from longitudinal A | L2 (A31/A32/A33), L3, L4 phugoid/sp |
 | P7 | every refusal result forced to ok=1 before its check | all 13 M3 refusal checks, nothing else |
@@ -412,7 +417,7 @@ Additional harness rule (mechanical-gates): every test script counts the
 checks it executed and **fails unless the count equals its declared, pinned
 population** (the check set is fixed, so the pin is exact, not a floor), so a
 broken loader or a silently-skipped section cannot print an OK. Pinned:
-`modes_check.eigs` runs exactly 180 checks; `measure_check.eigs` exactly 126;
+`modes_check.eigs` runs exactly 180 checks; `measure_check.eigs` exactly 128;
 `comparator_check.eigs` exactly 15. Check *identities* are pinned by the
 manifest rule above. The residual/Vieta "exact" tolerance is a named
 constant in `tests/checklib.eigs` (`exact_tol`), value-pinned by the
@@ -1299,10 +1304,10 @@ cadences `C5.sp.{c010,c020,c040,c102}` (round 18: this enumeration was written a
   wrong MECHANISM for it — "module-granular" — which round 11 refuted from
   the source and the runtime. `obs_needed` is a single flag on `EigsState`
   (`src/eigenscript.h:561`), set in `compile_ast` and documented there as
-  monotonic. So arming is scoped to the **interpreter state**: a verdict read in a dead
-  function, in a *different file*, or even a bare string constant
-  `"report"` arms bookkeeping for every assignment in every module of the
-  program (GAPS.md **G7**, upstreamed as EigenScript#1046 — whose first
+  monotonic. A read in a dead function or another file can still arm
+  the interpreter state. The bare `"report"` string in the old probe
+  no longer arms an otherwise read-free program (GAPS.md **G7**,
+  upstreamed as EigenScript#1046 — whose first
   version carried round 10's wrong granularity and a workaround, "split
   reads into their own module", that is measurably ineffective).
   Round 13 then showed the "intrinsic write cost is

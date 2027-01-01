@@ -164,16 +164,9 @@ define zeta_logdec(signal, dt) as:
 # omega_d comes from the mean extrema spacing (exactly T/2 for a damped
 # sinusoid). Refuses with fewer than 3 spans.
 define zeta_envelope(signal, dt) as:
-    local all_spans is half_spans of [signal, dt]
-    # Same guard as t_half_exp (round-16: the round-15 log-clamp fix had
-    # been applied to only ONE of the two log-domain estimators): span
-    # heights inside the runtime log-saturation range (< 1e-9, see GAPS.md
-    # G3) are excluded from the fit rather than silently biasing it —
-    # measured at -96% zeta error on tiny-amplitude signals before this.
-    local spans is []
-    for i in range of (len of all_spans):
-        if all_spans[i][1] > 1e-9:
-            append of [spans, all_spans[i]]
+    # half_spans already selects positive heights relative to the peak.
+    # The runtime accepts their logarithms in any amplitude unit (#20).
+    local spans is half_spans of [signal, dt]
     local n is len of spans
     if n < 3:
         return {"ok": 0, "reason": "fewer than 3 usable spans"}
@@ -210,12 +203,9 @@ define t_half_exp(signal, dt) as:
     local count is 0
     for i in range of (len of signal):
         local a is abs of signal[i]
-        # The relative floor alone admitted samples inside the runtime log
-        # saturation range (the log builtin clamps inputs < 1e-10 to
-        # ln(1e-10) - round-15 measured a 4-14% silently-wrong t_half on
-        # amplitude-0.001 decays, inside the written 2% claim; GAPS.md G3).
-        # The absolute floor keeps every fitted sample well above the clamp.
-        if a > 1e-9 * m and a > 1e-9:
+        # Reject the noise tail relative to the peak. A fixed threshold
+        # would change the fit when the signal changes units (#20).
+        if a > 1e-9 * m:
             local t is i * dt
             local y is log of a
             sx is sx + t

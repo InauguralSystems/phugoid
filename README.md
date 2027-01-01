@@ -24,7 +24,7 @@ Rung 0 built and adversarially validated the grader before any model:
 - **`measure.eigs`** — the estimators that will grade rung-1+ trajectories:
   period by extrema-spacing and by Hann-windowed DFT peak, damping by log
   decrement and by envelope fit (both baseline-free, on peak-to-trough
-  spans), aperiodic t½ by exponential fit. 126 pinned checks against
+  spans), aperiodic t½ by exponential fit. 128 pinned checks against
   synthetic truth, with every refusal path pinned — the estimators must
   *refuse* rather than answer when a window can't support the estimate.
 - **`ORACLE.md`** — the quality bar itself: published numbers, stated
@@ -118,7 +118,7 @@ the level-set stress:
 bash tests/test_lint.sh        # every .eigs lints clean (planted-fault validated)
 bash tests/test_comparator.sh  # 15 tolerance boundary self-tests
 bash tests/test_modes.sh       # 180 chain checks vs published values
-bash tests/test_measure.sh     # 126 estimator checks vs synthetic truth
+bash tests/test_measure.sh     # 128 estimator checks vs synthetic truth
 bash tests/test_planted.sh     # 18 plants must each flip exactly their checks
 bash tests/test_sim.sh         # 79 rung-1 model checks vs the rung-0 chain
 bash tests/test_sim_planted.sh # 22 rung-1 plants, exact red sets + manifest

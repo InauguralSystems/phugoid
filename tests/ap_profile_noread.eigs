@@ -1,16 +1,11 @@
 # ap_profile_noread.eigs — the C6 control variant.
 # Run: eigenscript tests/ap_profile_noread.eigs
 #
-# The same observed write loop as ap_profile.eigs's `write` variant, in a
-# program that contains NO predicate read and NO observer NAME anywhere.
-# That difference alone is the measurement: EigenScript#915's write-path
-# gate arms PER-INTERPRETER-STATE and monotonically -- `obs_needed` is one flag on
-# EigsState -- so a single verdict read anywhere in the program (a dead
-# function, a different file, an eagerly-resolved load_file target) arms
-# entropy bookkeeping for every assignment in every module. The gate also
-# scans the constant pool for bare names, so a string literal "report"
-# arms it just as well; this file must stay free of BOTH. That is what
-# `file_pin` in tests/test_ap_profile.sh enforces.
+# Repeat the write loop from ap_profile.eigs in an interpreter state
+# with no reader. Even a verdict read inside a never-called function
+# arms that state. A string literal "report" and a read-free import
+# both leave the gate closed on the current pin (GAPS.md G7).
+# file_pin in tests/test_ap_profile.sh protects the workload identity.
 #
 # This is what an observed write costs when nothing in the program reads a
 # verdict, and it is the floor the `write` variant should have been
