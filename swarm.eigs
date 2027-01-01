@@ -447,20 +447,16 @@ define make_channel(v0) as:
 # tests/test_swarm_profile.sh; round 9 added the helper here and CI
 # correctly rejected it as workload drift (240 -> 246 code lines). A
 # test-only helper does not belong in the file whose cost is the finding.
-# Its #1049 construction rule (never build a channel inside `unobserved:`)
-# applies wherever it is defined.
+# The two drivers use the same channel construction for comparison.
 
 define run_closure_n(n, frames, dt, spread, cadence, tstate, P, sched) as:
     local fleet is fleet_ic of [tstate, n, spread]
     local chans is []
     local counts is []
     local i is 0
-    # NOT wrapped in `unobserved:`, and that is load-bearing. A binding
-    # initialised inside an unobserved block is missing that sample from
-    # its window for up to WINDOW_N subsequent reads, so wrapping this construction -- the
-    # obvious thing to do, since building N channels is setup -- shifted
-    # every channel's verdict count by one and broke agreement with
-    # run_solo ([0,16,16,0] against [1,17,17,1] at the dispersion then in use). EigenScript#1049.
+    # The original #1049 failure lost a numeric initializer when the
+    # constructor ran inside `unobserved:`. That sample is retained on
+    # this pin. Keep channel setup identical to the W6 comparison.
     loop while i < n:
         append of [chans, make_channel of (fleet[i][2])]
         append of [counts, 0]

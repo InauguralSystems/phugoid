@@ -52,8 +52,8 @@ PERIOD is 940
 # Same mechanism as make_channel, but it returns the VERDICT LABEL rather
 # than a count of `oscillating`. Round 9 needed this: grading a read
 # `agree`/`divergence` against a physics truth requires the label, and a
-# hit-counter can only ever see one of the seven classes. Construction is
-# likewise NOT inside `unobserved:` -- EigenScript#1049, see run_closure_n in swarm.eigs.
+# hit-counter can only ever see one of the seven classes. Construct
+# channels just as run_closure_n does in swarm.eigs.
 define make_vchannel(v0) as:
     # PRIMED for the same reason p3_row is (round 11): a 0.0 first sample
     # is a fictitious transient that the oscillation family reads as a
@@ -306,7 +306,8 @@ print of f"p3 total reads across the sweep: {rows}"
 # Each aircraft gets its OWN closure channel (make_vchannel), because the
 # rung's P4 finding is that N aircraft sharing one loop-local binding
 # makes the window the round-robin interleave and MANUFACTURES verdicts.
-# Construction stays outside `unobserved:` -- EigenScript#1049.
+# EigenScript#1049 restored numeric samples for initializers inside
+# `unobserved:`. The driver keeps the same setup for comparison.
 #
 # Two rates, because they answer different questions:
 #   per_ac  -- mean fraction of per-aircraft reads that alert. fleet_ic

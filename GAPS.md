@@ -5,53 +5,36 @@ this consumer hits get RECORDED here and upstreamed — never silently worked
 around. Each entry says what was needed, what exists today, and what was done
 locally in the meantime.
 
-## Open
+## Status on EigenScript v0.49.2
 
-### G1 — no polynomial root-finder or general eigenvalue routine in the stdlib
-**Upstreamed: EigenScript#1042 (2026-08-24).**
-**Hit at rung 0 (2026-08-23).** Extracting flight modes needs the eigenvalues
-of a 4×4 state matrix (equivalently the roots of its characteristic quartic).
-`lib/linalg.eigs` stops at `eigenvalues_2x2`; `lib/numerics.eigs` has
-`power_iteration` (dominant eigenvalue only, and not complex). phugoid
-hand-rolled Faddeev–LeVerrier (characteristic polynomial from a matrix) and
-a Durand–Kerner complex root-finder in `modes.eigs` — both are generic and
-belong in `lib/linalg`/`lib/numerics`, validated here against published
-eigenvalues (Caughey eq. 5.54/5.95) and by residual/Vieta identities.
-**Candidate upstream API:** `charpoly of A` and `poly_roots of coeffs`
-(complex roots as [re, im] pairs), or a direct `eigenvalues of A`.
+### G1 — Characteristic polynomials and eigenvalues are available
 
-### G2 — no complex-number support in the stdlib
-**Upstreamed: EigenScript#1043 (2026-08-24).**
-**Hit at rung 0 (2026-08-23).** Mode analysis is intrinsically complex-valued.
-phugoid represents complex numbers as `[re, im]` lists with hand-rolled
-`cadd/csub/cmul/cdiv/cmag` (`modes.eigs`), all five unit-checked directly against
-hand-computed values (the CU check family — the root-finding oracles alone
-are structurally blind to these helpers; a halved cdiv survived them). Workable, but every consumer doing
-signal processing or root-finding will re-roll the same five functions
-(lib/engineering.eigs's own `dft` already returns `[re, im]` pairs with no
-shared arithmetic on them). **Candidate upstream API:** a `lib/complex.eigs`
-with the arithmetic + polar helpers, adopted by `engineering.dft`.
+EigenScript#1042 addressed the gap found when extracting the B747 modes.
+`modes.eigs` uses `linalg.charpoly` and `complex.poly_roots_tuned`. The
+library also offers `linalg.eigenvalues`. For a diagonal matrix with
+entries 2, 3 and 4, the pin returned the coefficients `[-9, 26, -24]`
+after the leading one and recovered all three roots to roundoff.
 
-### G3 — `log` builtin saturates below 1e-10, silently
-**Upstreamed: EigenScript#1041 (2026-08-24).**
-**Hit at rung 0 (2026-08-23, round-15 blind review).** The runtime clamps
-`log` inputs below 1e-10 to ln(1e-10) = -23.0259 (verified:
-`log of 1e-15 == log of 1e-10`; 2e-10 and up compute correctly). This is
-presumably the finite-by-construction design (no -inf), but it is a SILENT
-plateau: numeric code fitting log-domain data (our exponential-decay
-estimator) got a confidently wrong answer — 4-14% off, measured — when a
-small-amplitude signal decayed through the clamp range, because the
-relative sample floor admitted clamped samples. Local mitigation: an
-absolute 1e-9 sample floor in `t_half_exp` plus an amplitude-0.001 grid
-row. **Upstream question:** is the clamp documented semantics, and should
-it be? A lint hint or doc note for log-of-tiny would have saved the hunt;
-consumers doing likelihoods or entropies in log space will hit the same
-plateau.
+### G2 — Complex arithmetic is available
 
-### G4 — observer value-channel window is a fixed 10 samples; a slow mode under a fast cadence reads `diverging`, confidently
+EigenScript#1043 added the operations the model needs on `[re, im]`
+pairs. The local helpers in `modes.eigs` delegate to `lib/complex.eigs`,
+including `complex.complex_add`. The CU checks still test the helpers
+directly because the polynomial checks alone missed a faulty division.
+
+### G3 — The positive logarithm clamp is gone
+
+The runtime once flattened positive inputs below 1e-10 to the same
+logarithm (EigenScript#1041). On v0.49.2, `log of 1e-15` returns
+`-34.538776394910684`. The former 1e-9 absolute cutoff rejected entire
+decays at amplitude 1e-12. Both estimators now select positive data
+relative to the signal peak or largest span. The old regression cases
+and two amplitude-1e-12 cases are in `tests/measure_check.eigs` (#20).
+
+### G4 — Live predicates still use a fixed ten-step window
 **Upstreamed: EigenScript#1044 (2026-08-24).**
 **Hit at rung 1 (2026-08-24, observer grading layer).** The value-channel
-predicates classify over a window of the last **10 observed samples**
+predicates classify over **10 steps** spanning 11 numeric values
 (docs/reference/PREDICATES.md), with no per-binding control. The claim
 that a mode slower than the window cannot fold is refuted. With two
 reversals and absolute net movement at most 0.35 times the path, the
@@ -110,25 +93,24 @@ roll mode (t½ = 0.56 s) reads `stable` mid-decay when the 10-sample
 window spans only 0.36 t½, and `improving` correctly when the cadence
 puts ~3.6 t½ in the window (`O2.roll.fast` / `O2.roll.matched`).
 
-### G6 — `linalg.solve_linear` returns null on a singular system, silently
-**Hit at rung 3 (2026-08-25).** Building the "controller inert" plant by
-zeroing the sim's control derivatives crashed the rung-1 trim solver with
-`cannot index null` at `x[j] is x[j] + step[j]` — three frames away from
-the cause. Root: with the elevator column of the trim Jacobian identically
-zero the system is singular, and `lib/linalg.solve_linear` returns **null**
-rather than raising (verified directly: a 3x3 with a zero row returns null,
-no error). The caller then indexes it. Same silent-null family as W4, but
-in a numeric routine where the caller cannot distinguish "singular" from
-"bug in my matrix construction". **Candidate upstream API:** raise, or
-return a result carrying an `ok` flag like this repo's own estimators do —
-a solver that cannot say "singular" forces every caller to re-detect it.
-Local mitigation: the plant was rebuilt to zero the GAIN instead (which is
-the more faithful inert-controller fault anyway); `trim_solve` still does
-not check, which is recorded here rather than silently patched, because
-the honest fix is upstream.
-Upstreamed as **EigenScript#1047**.
+### G6 — Singular systems raise at the solve
 
-### G7 — #915's write-path gate arms PER-INTERPRETER-STATE and monotonically; a bare string arms it
+Before EigenScript#1047, zeroing the elevator column of the trim Jacobian
+made `linalg.solve_linear` return null. The caller then failed when it
+indexed the missing step. On this pin, a matrix with proportional rows
+throws a string beginning `solve_linear: singular system`. The controller
+test still zeroes the gain to model an inert controller.
+
+### G7 — A verdict read still arms the interpreter state
+
+On v0.49.2, `EIGS_OBS_GATE_STATS=1` reports `unobserved` both for
+`msg is "report"` and for a read-free program importing `linalg`. A
+never-called function containing `report of z` produces `observed`
+even with zero calls. Loading the string-only file in that same state
+then reports `observed` too. This is the remaining part of
+EigenScript#1046. Splitting modules alone cannot isolate the reader.
+The bare string and unconditional import triggers below are historical.
+
 **2026-11-30 status on phase2-consumers-3 / eeaa3d12:** the state-wide
 gate remains; this gap is not closed. The entropy cost attribution below
 is **HISTORICAL v0.41.0 / 301026d**. Phase2 d5104997 removed scalar numeric
@@ -156,10 +138,9 @@ interpreter state (one per process for the CLI; an embedder running
 several `EigsState`s gets one each, which the header stresses was "a real
 bug when it was not"). So:
 
-**One verdict read anywhere in the process — in a dead function, in a
-different file, in an eagerly-resolved `load_file` target
-(`obs_gate_resolve_static_loads`), or as a bare string constant — arms
-entropy bookkeeping for every assignment in every module of that program.**
+**Historical v0.41.0 triggers.** Reads inside dead functions and
+loaded files armed bookkeeping. At that time a bare constant such as
+`"report"` could arm it as well.
 
 Reproduction. `wlib.eigs` is a 200k-frame observed write loop containing
 no observer construct of any kind. It is loaded from four different mains.
@@ -222,18 +203,10 @@ ORACLE current-runtime ledger):
   The one re-measure before failing is the only mitigation; if it flakes on
   CI, re-justify or widen the bound from a measurement, never silently.
 
-What a fix has to cover, which is more than "make it per-binding": the
-single `EigsState` bit, `obs_gate_resolve_static_loads`'s eager
-resolution, the always-conservative `OP_IMPORT` path, and the constant-pool
-name scan. Splitting observer-reading code into its own module — round
-10's suggested workaround, and what EigenScript#1046 originally
-recommended — **does not work**; row B measures it not working.
-
-This strengthens rung 3's upstream argument rather than weakening it: the
-reason #915's gate cannot help an autopilot is not only that reads
-dominate, but that a single read anywhere in the program disarms the write
-optimisation everywhere. `unobserved:` remains the workaround, and is what
-rung 3's `sup_run` already does.
+The open question is how to narrow the state-wide cost when only a
+few bindings need history. The old constant-pool and unconditional
+import triggers have been removed. The C6 control continues to compare
+a program without a reader to one containing a reader.
 
 ## Watch (not yet blocking)
 
@@ -248,17 +221,13 @@ numeric-code authors habitually write `x ^ 2` and get a silent wrong number
 (caught here in the first probe script). A lint hint for `^` between float
 operands might be worth an upstream issue if it bites again.
 
-### W3 — no ODE integrator in the stdlib; second consumer re-roll
-`lib/calculus.eigs` has quadrature only. `dynamics` hand-rolled
-semi-implicit Euler (`physics.eigs step`); phugoid has now hand-rolled
-RK4 + Euler twice (`sim.eigs`, and `latsim.eigs` at rung 2 — the
-integrator can't be shared without function-valued plumbing the rungs
-don't otherwise need), validated by the S0/T0 parity and dt-invariance
-checks. Two consumers re-rolling the same numerics is the G1/G2 shape one
-rung earlier. Candidate upstream API: `lib/ode.eigs` with `rk4_step` /
-`semi_implicit_step` over a user derivative function. Upstream when a
-third consumer rolls one, or when rung 4's swarm makes integrator cost a
-measured concern.
+### W3 — The calculus library now includes ODE integrators
+
+`calculus.euler_method` and `calculus.rk4_method` integrate scalar
+equations. `calculus.rk4_system` integrates vectors. On the pin, two
+RK4 steps over [0, 1] with zero initial values and derivatives
+`[2*t, 1]` gave `[1, 1]`. The flight simulators retain their own
+fixed-step implementations, covered by the S0/T0 parity checks.
 
 ### W4 — missing dict-field access is a silent null
 `d.k` on a dict without `k` returns null silently (v0.41.0; exit 0).
@@ -283,11 +252,10 @@ refuted by closures, which do it with ordinary lintable source. Each was a
 NEGATIVE claim published after testing a handful of forms. The entry now
 states the mechanism, from which every case follows.
 
-**The mechanism.** Observer trajectory is keyed to an environment slot:
-`env_obs_slot(Env *e, int idx)` returns `e->obs[idx]`
-(`src/eigenscript.h:1352`), and line 346 says outright *"The Value carries
-no observer state."* A per-entity channel therefore needs a persistent env
-slot per entity.
+**The mechanism.** On v0.49.2, `env_obs_slot` finds a binding's history
+by environment and slot index. A value in a container still carries
+no independent trajectory. Each aircraft needs a persistent binding
+of its own.
 
 | form | persistent env slot? | trajectory |
 |---|---|---|
@@ -313,13 +281,14 @@ assignment carry trajectory keyed by (container identity, key) — with
 closures available this is convenience, not necessity, but it is the form
 consumers reach for first and its absence fails silently.
 
-### G9 — `unobserved:` is not semantically neutral
-Found at rung-4 blind-critic round 4, 2026-08-26. Upstreamed as
-**EigenScript#1049**. The missing numeric-initializer history described
-below is an archived finding, subsequently repaired by #1049. Current
-armed unobserved writes retain numeric samples; stored entropy/dH folding
-is still elided, and nonnumeric behavior needs its own contract. The
-current profile work checker distinguishes these channels explicitly.
+### G9 — Numeric initializers now agree across observation modes
+
+EigenScript#1049 fixed the loss of an initial numeric sample in an
+armed `unobserved:` block. On v0.49.2 two closure channels initialized
+inside and outside that block produced identical `report` labels on
+all 60 updates of a damped cosine. This comparison covers numeric
+samples only. Entropy recording still differs. The W6 checks continue
+to compare the closure and named-local implementations.
 
 Historical behavior: `unobserved:` is documented and used as a PERFORMANCE tool, but an
 assignment inside it is not merely uncounted — it is absent from the
@@ -341,11 +310,9 @@ The only difference was that the closure form built its channels inside
 restored agreement exactly. This rung's fleet-vs-solo oracle is what
 caught it, and `W6.closure.eq.named.*` is now the standing tripwire.
 
-**Why it matters beyond this repo:** `unobserved:` is the sanctioned
-workaround for G7/#1046 (any import arms the observer, so it is the only
-elision tool available) — and the recommended mitigation is not
-verdict-preserving. A consumer wrapping setup for speed silently changes
-what the observer later says, with no diagnostic.
+That discrepancy made the scope of `unobserved:` matter to this
+workload on the old pin. The current cost experiments distinguish
+armed numeric history from an entirely unarmed control (G7).
 
 ### Next-runtime regrade note (2026-11-19)
 The O2 spiral unit triplet now reads improving in every unit (agree): a

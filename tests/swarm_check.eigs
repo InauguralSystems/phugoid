@@ -75,10 +75,9 @@ FR is 200
 DT is 0.0166667
 SP is 0.05
 
-# W1 — the pinned trim literals in the unarmed control MUST match the
-# solver. They exist only because `trim_solve` needs `import linalg` and
-# any import arms the observer (EigenScript#1046), so the control cannot
-# call it. That is a real constraint, but it must not become a place
+# W1 checks that the pinned trim matches the solver. The current runtime
+# can import linalg unarmed, but this control still omits the solve.
+# This check keeps the pinned input from becoming a place
 # where the control quietly flies a different aircraft.
 # w3 perturbs the ARTIFACT -- the pinned literals themselves -- not the
 # comparator. Round 4 found the previous version injecting into
@@ -197,9 +196,9 @@ loop while i < NA:
 # this rung published and retracted (a runtime-sized population CAN be
 # observed per-entity, with ordinary lintable source); round 4 found it
 # reported as "verified at N = 32" in ORACLE while living in no shipped
-# code at all. It also carries the EigenScript#1049 tripwire: building the
-# channels inside `unobserved:` shifts every count by one, and this check
-# is what caught that.
+# code at all. W6 caught missing numeric initializer samples in
+# `unobserved:` on older runtimes. EigenScript#1049 fixed that loss.
+# W6 still guards agreement across these two representations.
 # W5 — the verdict stream, which round 1 found PRINTED AND NEVER ASSERTED.
 # Every arm above reads all N aircraft through one loop-local binding, so
 # their `hits` is an interleave artifact (a monotonically decaying
